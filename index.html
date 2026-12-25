@@ -881,6 +881,15 @@
         </div>
 <div class="prayers" id="prayerGrid"></div>
         <p class="loc-note">مواقيت الصلاة بتوقيت أم القرى — <button id="locateBtn" type="button">استخدم موقعي</button> لتحديثها حسب مدينتك.</p>
+<div class="card" id="wdHomeCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
+  <span style="font-size:28px">📗</span>
+  <div style="flex:1">
+    <div style="font-weight:800">وردي اليومي</div>
+    <div class="muted" id="wdHomeTxt" style="font-size:13.5px; margin-bottom:6px">…</div>
+    <div class="progress-line" style="margin:0"><i id="wdHomeBar"></i></div>
+  </div>
+  <button class="btn primary" type="button" data-goto="wird">افتح</button>
+</div>
 <div class="card daily-card ayah-banner" style="margin:0">
             <p style="font-weight:800; margin:0 0 6px">🌤️ آية اليوم</p>
             <div class="txt" id="dailyAyahTxt">…</div>
@@ -1426,6 +1435,20 @@
       <section class="view" id="view-wird">
         <h2 class="sec-title"><span class="bar"></span>📗 <span data-i18n="wirdTitle">الورد اليومي والختمة</span></h2>
         <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 4px">🌿 وردي اليومي — عبادات اليوم</p>
+          <p class="muted" style="margin:0 0 6px">علّم على ما أتممتَه اليوم. «الصلوات الخمس» تُقرأ تلقائيًا من جدول «متابعة الصلوات».</p>
+          <div id="wdTodayList"></div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 4px">📊 التزامي</p>
+          <div id="wdStats"></div>
+          <button class="btn gold" id="wdShareBtn" type="button" style="width:100%; justify-content:center; margin-top:10px">🖼️ بطاقة إنجازي الأسبوعية</button>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 8px">⚙️ عباداتي — اختر وردك اليومي</p>
+          <div id="wdCatalog"></div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
           <p style="font-weight:800; margin:0 0 4px" data-i18n="khatmaT">ختمة المصحف (٦٠٤ صفحات)</p>
           <div class="progress-line"><i id="khatmaBar"></i></div>
           <p class="muted" id="khatmaLbl" style="margin:0 0 10px">…</p>
@@ -1472,6 +1495,16 @@
             </label>
             <button class="btn primary" id="planSetBtn" type="button">ابدأ الخطة</button>
           </div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 4px">💾 نسخة احتياطية من بياناتي</p>
+          <p class="muted" style="margin:0 0 10px">بياناتك (الورد، الختمة، المفضلة، الإعدادات…) محفوظة على هذا الجهاز فقط. صدّر نسخة واحتفظ بها، واستوردها عند تغيير الجهاز.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px">
+            <button class="btn primary" id="bkExportBtn" type="button">⬇️ تصدير نسخة احتياطية</button>
+            <label class="btn" style="cursor:pointer">📂 استيراد من ملف<input type="file" id="bkFile" accept=".json,application/json" style="display:none" /></label>
+            <button class="btn" id="bkImportBtn" type="button">استيراد من النص</button>
+          </div>
+          <textarea id="bkText" rows="4" placeholder="نص النسخة الاحتياطية يظهر هنا عند التصدير — أو الصق نسخة سابقة هنا ثم اضغط «استيراد من النص»" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:12.5px; direction:ltr; text-align:left"></textarea>
         </div>
       </section>
 
@@ -1803,7 +1836,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.20";
+    var APP_VERSION = "3.21";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -6201,6 +6234,334 @@ audio.addEventListener("error", function(){
 document.querySelectorAll('[data-goto="live"]').forEach(function(el){
   el.addEventListener("click", function(){ liveLoad().then(liveRender).catch(function(){ toast("تعذّر تحميل البث المباشر"); }); });
 });
+</script>
+
+<script>
+/* ===== Wave A (v3.21): وردي اليومي + النسخة الاحتياطية + بطاقة الإنجاز الأسبوعية =====
+   Self-contained block. Top level only defines functions and registers
+   listeners; cross-block helpers (lsGet/lsSet/go/shareCard/toast/toArDigits)
+   are called inside functions/handlers only. */
+(function(){
+  "use strict";
+  var WD_KEY = "kr_wird";
+  var FIVE = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+  var DAYN = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+  function wd$(id){ return document.getElementById(id); }
+  function pad2(n){ return ("0" + n).slice(-2); }
+  function wdKey(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function todayKey(){ return wdKey(new Date()); }
+  function arNum(n){ try { return toArDigits(String(n)); } catch(e){ return String(n); } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function say(msg){ if (typeof toast === "function") toast(msg); }
+
+  /* ---------------- data ---------------- */
+  function wdLoad(){
+    var w = lsGet(WD_KEY, null);
+    if (!w || typeof w !== "object") w = {};
+    if (!w.config || typeof w.config !== "object") w.config = {};
+    var c = w.config;
+    if (c.prayers === undefined) c.prayers = true;
+    if (c.quranOn === undefined) c.quranOn = true;
+    if (!c.quranPages) c.quranPages = 5;
+    if (c.azkarSabah === undefined) c.azkarSabah = true;
+    if (c.azkarMasr === undefined) c.azkarMasr = true;
+    if (c.istighfarOn === undefined) c.istighfarOn = true;
+    if (!c.istighfar) c.istighfar = 100;
+    if (c.kahf === undefined) c.kahf = true;
+    if (!c.fastDays) c.fastDays = [1, 4];
+    if (c.sadaqa === undefined) c.sadaqa = true;
+    if (c.hifz === undefined) c.hifz = false;
+    if (c.hifzNote === undefined) c.hifzNote = "";
+    if (!w.days || typeof w.days !== "object") w.days = {};
+    return w;
+  }
+  function wdSave(w){ lsSet(WD_KEY, w); }
+  function dayRec(w, key){
+    if (!w.days[key] || typeof w.days[key] !== "object") w.days[key] = { done: [], istighfar: 0, quran: 0 };
+    if (!Array.isArray(w.days[key].done)) w.days[key].done = [];
+    return w.days[key];
+  }
+  function wdItems(w, date){
+    var c = w.config, dow = date.getDay(), items = [];
+    if (c.prayers) items.push({ id: "prayers", label: "🕌 الصلوات الخمس", type: "prayers" });
+    if (c.quranOn) items.push({ id: "quran", label: "📖 ورد القرآن — هدف " + arNum(c.quranPages) + " صفحات", type: "quran" });
+    if (c.azkarSabah) items.push({ id: "azkarSabah", label: "🌅 أذكار الصباح", type: "check" });
+    if (c.azkarMasr) items.push({ id: "azkarMasr", label: "🌆 أذكار المساء", type: "check" });
+    if (c.istighfarOn) items.push({ id: "istighfar", label: "🤲 الاستغفار — هدف " + arNum(c.istighfar), type: "istighfar" });
+    if (c.kahf && dow === 5) items.push({ id: "kahf", label: "📗 سورة الكهف (الجمعة)", type: "check" });
+    if (c.fastDays && c.fastDays.indexOf(dow) >= 0) items.push({ id: "fasting", label: "🌙 صيام اليوم", type: "check" });
+    if (c.sadaqa) items.push({ id: "sadaqa", label: "💝 صدقة اليوم", type: "check" });
+    if (c.hifz) items.push({ id: "hifz", label: "🧠 ورد الحفظ" + (c.hifzNote ? " — " + esc(c.hifzNote) : ""), type: "check" });
+    return items;
+  }
+  function prayersDone(key){
+    var tr = lsGet("kr_tracker", {});
+    var r = tr ? tr[key] : null;
+    if (!r) return false;
+    return FIVE.every(function(p){ return !!r[p]; });
+  }
+  function wdDayPct(w, date){
+    var key = wdKey(date), items = wdItems(w, date);
+    if (!items.length) return { done: 0, total: 0, pct: 0 };
+    var d = w.days[key] || { done: [], istighfar: 0, quran: 0 };
+    var doneList = Array.isArray(d.done) ? d.done : [];
+    var done = 0;
+    items.forEach(function(it){
+      if (it.type === "prayers"){ if (prayersDone(key)) done++; }
+      else if (it.type === "quran"){ if ((d.quran || 0) >= w.config.quranPages) done++; }
+      else if (it.type === "istighfar"){ if ((d.istighfar || 0) >= w.config.istighfar) done++; }
+      else if (doneList.indexOf(it.id) >= 0) done++;
+    });
+    return { done: done, total: items.length, pct: done / items.length };
+  }
+  function wdStreak(w){
+    var streak = 0, d = new Date(), guard = 0;
+    var t = wdDayPct(w, d);
+    if (t.total && t.pct < 0.8) d.setDate(d.getDate() - 1);
+    while (guard++ < 3660){
+      var r = wdDayPct(w, d);
+      if (r.total && r.pct >= 0.8){ streak++; d.setDate(d.getDate() - 1); }
+      else break;
+    }
+    return streak;
+  }
+
+  /* ---------------- rendering ---------------- */
+  function checkBtn(it, isDone, interactive){
+    var style = "flex:0 0 auto; width:36px; height:36px; border-radius:50%; border:2px solid var(--gold); font-size:19px; line-height:1; display:inline-flex; align-items:center; justify-content:center; cursor:" + (interactive ? "pointer" : "default") + "; background:" + (isDone ? "var(--brand)" : "transparent") + "; color:" + (isDone ? "#fff" : "var(--gold)");
+    if (interactive) return '<button type="button" data-wd-toggle="' + it.id + '" aria-label="إتمام: ' + esc(it.label) + '" style="' + style + '">' + (isDone ? "✓" : "") + "</button>";
+    return '<span style="' + style + '">' + (isDone ? "✓" : "") + "</span>";
+  }
+  function rowHtml(it, isDone, extra, interactive){
+    return '<div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line)">'
+      + checkBtn(it, isDone, interactive)
+      + '<div style="flex:1; font-weight:700' + (isDone ? "; opacity:.6" : "") + '">' + it.label + "</div>"
+      + (extra || "") + "</div>";
+  }
+  function wdRenderToday(){
+    var box = wd$("wdTodayList"); if (!box) return;
+    var w = wdLoad(), now = new Date(), key = todayKey();
+    var d = dayRec(w, key);
+    var items = wdItems(w, now);
+    if (!items.length){
+      box.innerHTML = '<p class="muted" style="margin:0">فعّل عبادة واحدة على الأقل من قائمة «عباداتي» بالأسفل.</p>';
+      return;
+    }
+    var html = "";
+    items.forEach(function(it){
+      if (it.type === "prayers"){
+        html += rowHtml(it, prayersDone(key), '<button type="button" class="btn" data-wd-open="tracker" style="padding:6px 12px">افتح جدول الصلوات</button>', false);
+      } else if (it.type === "quran"){
+        var q = d.quran || 0;
+        var ex = '<span style="display:inline-flex; gap:6px; align-items:center">'
+          + '<button type="button" class="btn" data-wd-q="-1" style="padding:6px 12px" aria-label="إنقاص صفحة">−</button>'
+          + "<b>" + arNum(q) + " / " + arNum(w.config.quranPages) + "</b>"
+          + '<button type="button" class="btn" data-wd-q="1" style="padding:6px 12px" aria-label="إضافة صفحة">+</button></span>';
+        html += rowHtml(it, q >= w.config.quranPages, ex, false);
+      } else if (it.type === "istighfar"){
+        var n = d.istighfar || 0;
+        var ex2 = '<span style="display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap">'
+          + '<button type="button" class="btn primary" data-wd-ist="10" style="padding:6px 12px">+١٠</button>'
+          + '<button type="button" class="btn" data-wd-ist="100" style="padding:6px 12px">+١٠٠</button>'
+          + "<b>" + arNum(n) + " / " + arNum(w.config.istighfar) + "</b>"
+          + '<button type="button" class="btn" data-wd-ist="0" style="padding:6px 12px">تصفير</button></span>';
+        html += rowHtml(it, n >= w.config.istighfar, ex2, false);
+      } else {
+        html += rowHtml(it, d.done.indexOf(it.id) >= 0, "", true);
+      }
+    });
+    box.innerHTML = html;
+  }
+  function wdRenderStats(){
+    var box = wd$("wdStats"); if (!box) return;
+    var w = wdLoad(), streak = wdStreak(w);
+    var html = '<p style="font-weight:800; margin:0 0 8px">🔥 سلسلة الالتزام (إتمام ٨٠٪ فأكثر): ' + arNum(streak) + " يوم</p>";
+    html += '<div style="display:flex; gap:6px; align-items:flex-end">';
+    for (var i = 6; i >= 0; i--){
+      var d = new Date(); d.setDate(d.getDate() - i);
+      var r = wdDayPct(w, d), pct = Math.round(r.pct * 100);
+      html += '<div style="flex:1; text-align:center">'
+        + '<div style="height:56px; display:flex; align-items:flex-end; background:var(--bg-soft); border:1px solid var(--line); border-radius:8px; overflow:hidden"><i style="display:block; width:100%; height:' + pct + '%; background:linear-gradient(180deg,var(--gold),var(--brand))"></i></div>'
+        + '<div style="font-size:11px; margin-top:4px; font-weight:700">' + DAYN[d.getDay()] + "</div>"
+        + '<div style="font-size:11px" class="muted">' + arNum(pct) + "٪</div></div>";
+    }
+    html += "</div>";
+    box.innerHTML = html;
+  }
+  function swHtml(attr, on){
+    return '<input type="checkbox" ' + attr + (on ? " checked" : "") + ' style="width:24px; height:24px; accent-color:#0d6a45; flex:0 0 auto" />';
+  }
+  function numHtml(attr, val, max){
+    return '<input type="number" ' + attr + ' value="' + val + '" min="1" max="' + max + '" inputmode="numeric" style="width:72px; padding:8px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:700; flex:0 0 auto" />';
+  }
+  function catRow(label, desc, control){
+    return '<div style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line)">'
+      + '<div style="flex:1"><div style="font-weight:700">' + label + "</div>"
+      + (desc ? '<div class="muted" style="font-size:12.5px">' + desc + "</div>" : "") + "</div>"
+      + control + "</div>";
+  }
+  function wdRenderCatalog(){
+    var box = wd$("wdCatalog"); if (!box) return;
+    var c = wdLoad().config;
+    var fastCtl = '<span style="display:inline-flex; gap:10px; align-items:center">'
+      + '<label style="font-weight:700; font-size:13.5px; display:inline-flex; gap:5px; align-items:center"><input type="checkbox" data-wd-fast="1"' + (c.fastDays.indexOf(1) >= 0 ? " checked" : "") + ' style="width:21px; height:21px; accent-color:#0d6a45" /> الاثنين</label>'
+      + '<label style="font-weight:700; font-size:13.5px; display:inline-flex; gap:5px; align-items:center"><input type="checkbox" data-wd-fast="4"' + (c.fastDays.indexOf(4) >= 0 ? " checked" : "") + ' style="width:21px; height:21px; accent-color:#0d6a45" /> الخميس</label></span>';
+    var hifzCtl = '<span style="display:inline-flex; gap:8px; align-items:center">'
+      + '<input type="text" data-wd-note value="' + esc(c.hifzNote) + '" placeholder="ماذا تحفظ؟" style="width:120px; padding:8px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:700" />'
+      + swHtml('data-wd-cfg="hifz"', c.hifz) + "</span>";
+    box.innerHTML =
+      catRow("🕌 الصلوات الخمس", "تُتابَع من جدول الصلوات", swHtml('data-wd-cfg="prayers"', c.prayers))
+      + catRow("📖 ورد القرآن", "هدف الصفحات يوميًا", numHtml('data-wd-num="quranPages"', c.quranPages, 604) + swHtml('data-wd-cfg="quranOn"', c.quranOn))
+      + catRow("🌅 أذكار الصباح", "", swHtml('data-wd-cfg="azkarSabah"', c.azkarSabah))
+      + catRow("🌆 أذكار المساء", "", swHtml('data-wd-cfg="azkarMasr"', c.azkarMasr))
+      + catRow("🤲 الاستغفار", "العدد المستهدف يوميًا", numHtml('data-wd-num="istighfar"', c.istighfar, 100000) + swHtml('data-wd-cfg="istighfarOn"', c.istighfarOn))
+      + catRow("📗 سورة الكهف", "تظهر في قائمة اليوم يوم الجمعة فقط", swHtml('data-wd-cfg="kahf"', c.kahf))
+      + catRow("🌙 الصيام", "يظهر في قائمة اليوم في الأيام المختارة", fastCtl)
+      + catRow("💝 صدقة اليوم", "", swHtml('data-wd-cfg="sadaqa"', c.sadaqa))
+      + catRow("🧠 ورد الحفظ", "اكتب ما تحفظه حاليًا", hifzCtl);
+  }
+  function wdRenderHome(){
+    var bar = wd$("wdHomeBar"), txt = wd$("wdHomeTxt");
+    if (!bar || !txt) return;
+    var w = wdLoad(), r = wdDayPct(w, new Date());
+    bar.style.width = Math.round(r.pct * 100) + "%";
+    txt.textContent = r.total
+      ? "أنجزت " + arNum(r.done) + " من " + arNum(r.total) + " من عبادات اليوم — " + arNum(Math.round(r.pct * 100)) + "٪"
+      : "فعّل عباداتك اليومية وابدأ سلسلة التزامك";
+  }
+  function wdRenderAll(){ wdRenderToday(); wdRenderCatalog(); wdRenderStats(); wdRenderHome(); }
+  function wdRenderProgress(){ wdRenderToday(); wdRenderStats(); wdRenderHome(); }
+
+  /* ---------------- weekly share card ---------------- */
+  function wdShareWeek(){
+    var w = wdLoad(), activeDays = 0, sum = 0, counted = 0;
+    for (var i = 0; i < 7; i++){
+      var d = new Date(); d.setDate(d.getDate() - i);
+      var r = wdDayPct(w, d);
+      if (r.total){ counted++; sum += r.pct; if (r.done > 0) activeDays++; }
+    }
+    var avg = counted ? Math.round(sum / counted * 100) : 0;
+    var streak = wdStreak(w);
+    var text = "إنجازي هذا الأسبوع في «خير رفيق» 🌿 أيام النشاط: " + arNum(activeDays) + " من " + arNum(7)
+      + " • متوسط إتمام وردي اليومي: " + arNum(avg) + "٪"
+      + " • سلسلة الالتزام: " + arNum(streak) + " يوم 🔥";
+    try {
+      var kh = lsGet("kr_khatma", { pages: 0 }) || {};
+      var pages = kh.pages || 0;
+      if (pages > 0) text += " • ختمتي: قرأت " + arNum(pages) + " من " + arNum(604) + " صفحة (" + arNum(Math.min(100, Math.round(pages / 604 * 100))) + "٪)";
+    } catch(e){}
+    if (typeof shareCard === "function") shareCard({ text: text, ref: "بطاقة إنجازي الأسبوعية — وردي اليومي", font: 40 });
+    else say("المشاركة غير متاحة حاليًا");
+  }
+
+  /* ---------------- backup ---------------- */
+  function bkExport(){
+    var out = { app: "khair-rafeeq", exportedAt: new Date().toISOString(), data: {} };
+    var count = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (k && k.indexOf("kr_") === 0){ out.data[k] = localStorage.getItem(k); count++; }
+      }
+    } catch(e){}
+    var txt = JSON.stringify(out);
+    var ta = wd$("bkText"); if (ta) ta.value = txt;
+    try {
+      var blob = new Blob([txt], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "khair-rafeeq-backup.json";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try { URL.revokeObjectURL(a.href); a.remove(); } catch(e){} }, 600);
+    } catch(e){}
+    say("تم إنشاء النسخة الاحتياطية (" + arNum(count) + " عنصر) ✓");
+  }
+  function bkImportData(obj){
+    var data = (obj && typeof obj === "object" && obj.data && typeof obj.data === "object") ? obj.data : obj;
+    if (!data || typeof data !== "object"){ say("النسخة غير صالحة"); return; }
+    var keys = Object.keys(data).filter(function(k){ return k.indexOf("kr_") === 0; });
+    if (!keys.length){ say("لا توجد بيانات صالحة في هذه النسخة"); return; }
+    if (!window.confirm("سيتم استبدال بياناتك الحالية ببيانات النسخة الاحتياطية (" + keys.length + " عنصر). هل تريد المتابعة؟")) return;
+    keys.forEach(function(k){
+      try { localStorage.setItem(k, typeof data[k] === "string" ? data[k] : JSON.stringify(data[k])); } catch(e){}
+    });
+    say("تمت الاستعادة بنجاح — يُعاد تحميل التطبيق");
+    setTimeout(function(){ location.reload(); }, 700);
+  }
+
+  /* ---------------- events (delegated) ---------------- */
+  document.addEventListener("click", function(e){
+    if (!e.target || !e.target.closest) return;
+    var nav = e.target.closest('[data-goto="wird"], [data-nav="wird"]');
+    if (nav){ setTimeout(wdRenderAll, 80); return; }
+    var t = e.target.closest("[data-wd-toggle], [data-wd-q], [data-wd-ist], [data-wd-open]");
+    if (!t) return;
+    if (t.hasAttribute("data-wd-open")){ go(t.getAttribute("data-wd-open")); return; }
+    var w = wdLoad(), key = todayKey(), d = dayRec(w, key);
+    if (t.hasAttribute("data-wd-toggle")){
+      var id = t.getAttribute("data-wd-toggle"), ix = d.done.indexOf(id);
+      if (ix >= 0) d.done.splice(ix, 1); else d.done.push(id);
+    } else if (t.hasAttribute("data-wd-q")){
+      d.quran = Math.max(0, (d.quran || 0) + parseInt(t.getAttribute("data-wd-q"), 10));
+    } else if (t.hasAttribute("data-wd-ist")){
+      var v = parseInt(t.getAttribute("data-wd-ist"), 10);
+      d.istighfar = (v === 0) ? 0 : (d.istighfar || 0) + v;
+    }
+    wdSave(w);
+    wdRenderProgress();
+  });
+  document.addEventListener("change", function(e){
+    var t = e.target;
+    if (!t || !t.hasAttribute) return;
+    var isCfg = t.hasAttribute("data-wd-cfg"), isFast = t.hasAttribute("data-wd-fast"),
+        isNum = t.hasAttribute("data-wd-num"), isNote = t.hasAttribute("data-wd-note");
+    if (!isCfg && !isFast && !isNum && !isNote) return;
+    var w = wdLoad(), c = w.config;
+    if (isCfg){ c[t.getAttribute("data-wd-cfg")] = !!t.checked; }
+    else if (isFast){
+      var day = parseInt(t.getAttribute("data-wd-fast"), 10), ix = c.fastDays.indexOf(day);
+      if (t.checked && ix < 0) c.fastDays.push(day);
+      if (!t.checked && ix >= 0) c.fastDays.splice(ix, 1);
+    }
+    else if (isNum){
+      var nv = parseInt(t.value, 10);
+      if (nv && nv > 0) c[t.getAttribute("data-wd-num")] = nv;
+    }
+    else if (isNote){ c.hifzNote = t.value || ""; }
+    wdSave(w);
+    wdRenderProgress();
+    if (isCfg || isFast) wdRenderCatalog();
+  });
+
+  /* ---------------- boot ---------------- */
+  function boot(){
+    var sb = wd$("wdShareBtn"); if (sb) sb.addEventListener("click", wdShareWeek);
+    var eb = wd$("bkExportBtn"); if (eb) eb.addEventListener("click", bkExport);
+    var ib = wd$("bkImportBtn");
+    if (ib) ib.addEventListener("click", function(){
+      var ta = wd$("bkText"), v = ta ? ta.value.trim() : "";
+      if (!v){ say("الصق نص النسخة الاحتياطية أولًا أو اختر ملفًا"); return; }
+      try { bkImportData(JSON.parse(v)); }
+      catch(e){ say("النص الملصوق ليس نسخة احتياطية صالحة"); }
+    });
+    var fi = wd$("bkFile");
+    if (fi) fi.addEventListener("change", function(){
+      var f = fi.files && fi.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function(){
+        try { bkImportData(JSON.parse(String(r.result))); }
+        catch(e){ say("الملف المختار ليس نسخة احتياطية صالحة"); }
+      };
+      r.readAsText(f);
+    });
+    wdRenderAll();
+    setInterval(wdRenderHome, 30000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
 </script>
 </body>
 </html>
