@@ -403,45 +403,78 @@
       .inapp-note.show{ display:block; }
       #installCard.ios-prominent{ border:2px solid var(--gold); background:linear-gradient(180deg, var(--gold-soft), var(--card) 72%); box-shadow:var(--shadow); }
       #installCard.ios-prominent h3{ color:var(--gold-ink); font-size:19px; }
+
+      /* ---------- Mushaf pages ---------- */
+      .mushaf-modes{ display:flex; gap:8px; margin-bottom:12px; }
+      .msh-mode{ flex:1; padding:11px; border-radius:12px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font-weight:800; font-size:15px; cursor:pointer; }
+      .msh-mode.on{ background:var(--brand-2); color:#fff; border-color:var(--brand-2); }
+      .mushaf-colors{ display:flex; gap:9px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
+      .msh-swatch{ width:42px; height:42px; border-radius:50%; border:2px solid var(--line); cursor:pointer; padding:0; flex:0 0 42px; }
+      .msh-swatch.on{ border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-soft); }
+      .msh-swatch.sw-light{ background:#ffffff; }
+      .msh-swatch.sw-sepia{ background:#f3e5c3; }
+      .msh-swatch.sw-dark{ background:#101613; }
+      .msh-swatch.sw-green{ background:#dcead8; }
+      .msh-chip.on{ background:var(--gold); border-color:var(--gold); color:#231a00; }
+      .mushaf-info{ text-align:center; font-weight:800; margin:2px 0 10px; font-size:15.5px; }
+      .mushaf-imgwrap{ text-align:center; }
+      .mushaf-imgwrap img{ max-width:100%; border-radius:10px; box-shadow:0 4px 18px rgba(0,0,0,.25); background:#fff; }
+      .mushaf-imgwrap img.sepia{ filter:sepia(.38) contrast(.97) brightness(1.02); }
+      .mushaf-txtwrap{ border-radius:14px; padding:20px 18px; border:1px solid var(--line); }
+      .mushaf-txtwrap.t-white{ background:#ffffff; color:#191919; }
+      .mushaf-txtwrap.t-cream{ background:#f7ecd2; color:#3a2c14; }
+      .mushaf-txtwrap.t-green{ background:#e6f1e2; color:#14301c; }
+      .mushaf-txtwrap.t-dark{ background:#0c130e; color:#e9f2e9; }
+      .mushaf-text{ font-family:"Amiri Quran","Amiri",serif; line-height:2.25; text-align:justify; direction:rtl; }
+      .mushaf-text .msh-surah-head{ display:block; text-align:center; font-weight:800; background:rgba(180,140,40,.16); border:1px solid rgba(180,140,40,.45); border-radius:10px; padding:6px 10px; margin:14px 0 10px; font-size:.8em; }
+      .mushaf-text .msh-basmala{ display:block; text-align:center; margin:4px 0 8px; }
+      .mushaf-text .msh-ayah-end{ color:#a07d1c; font-size:.76em; white-space:nowrap; }
+      .mushaf-txtwrap.t-dark .msh-ayah-end{ color:var(--gold); }
+      .mushaf-fontrow{ display:flex; gap:8px; justify-content:center; margin-top:14px; }
+      .mushaf-nav{ display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:12px; }
+      .mushaf-jump{ display:flex; gap:6px; align-items:center; }
+      .mushaf-jump input{ width:76px; text-align:center; padding:9px; border-radius:10px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font-weight:700; }
+
       /* ---------- Audio player bar ---------- */
       .player{
-        position:fixed; right:0; left:0; z-index:55;
-        bottom: calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        background:color-mix(in srgb, var(--brand-2) 94%, transparent); color:#fff;
-        backdrop-filter:blur(8px); border-top:1px solid rgba(255,255,255,.15);
+        position:fixed; right:10px; left:10px; z-index:55;
+        bottom: calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 10px);
+        background:color-mix(in srgb, var(--brand-2) 96%, transparent); color:#fff;
+        backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.18); border-radius:20px;
+        box-shadow:0 10px 30px rgba(0,0,0,.35);
         display:none;
       }
       .player.show{ display:block; }
-      .player .in{ max-width:860px; margin:0 auto; padding:10px 14px 8px; display:flex; flex-direction:column; gap:2px; }
-      .player .row-top{ display:flex; align-items:center; gap:10px; width:100%; }
+      .player .in{ max-width:860px; margin:0 auto; padding:14px 16px 12px; display:flex; flex-direction:column; gap:6px; }
+      .player .row-top{ display:flex; align-items:center; gap:12px; width:100%; }
       .player .info{ flex:1; min-width:0; }
-      .player .info .t{ font-weight:800; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .player .info .s{ font-size:12px; opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .player .info .t{ font-weight:800; font-size:16.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .player .info .s{ font-size:13.5px; opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .player button{
-        width:44px; height:44px; flex:0 0 44px; border-radius:50%; border:1px solid rgba(255,255,255,.35);
-        background:rgba(255,255,255,.12); color:#fff; font-size:17px; cursor:pointer; display:grid; place-items:center;
+        width:52px; height:52px; flex:0 0 52px; border-radius:50%; border:1px solid rgba(255,255,255,.35);
+        background:rgba(255,255,255,.12); color:#fff; font-size:20px; cursor:pointer; display:grid; place-items:center;
       }
-      .player button.main{ background:var(--gold); border-color:var(--gold); color:#231a00; font-size:19px; }
-      .player .seek-row{ display:flex; align-items:center; gap:8px; width:100%; direction:ltr; }
-      .player .time{ font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; min-width:38px; text-align:center; opacity:.92; }
+      .player button.main{ width:62px; height:62px; flex:0 0 62px; background:var(--gold); border-color:var(--gold); color:#231a00; font-size:25px; }
+      .player .seek-row{ display:flex; align-items:center; gap:10px; width:100%; direction:ltr; }
+      .player .time{ font-size:13.5px; font-weight:700; font-variant-numeric:tabular-nums; min-width:46px; text-align:center; opacity:.92; }
       .player button.skip{
-        width:38px; height:38px; flex:0 0 38px; font-size:11px; font-weight:800; line-height:1.15;
+        width:48px; height:48px; flex:0 0 48px; font-size:12.5px; font-weight:800; line-height:1.15;
         display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
       }
-      .player button.skip .arr{ font-size:14px; line-height:1; }
+      .player button.skip .arr{ font-size:17px; line-height:1; }
       .player input[type="range"].seek{
-        flex:1; min-width:0; height:32px; margin:0; background:transparent; cursor:pointer;
+        flex:1; min-width:0; height:42px; margin:0; background:transparent; cursor:pointer;
         -webkit-appearance:none; appearance:none; direction:ltr; touch-action:pan-y;
       }
-      .player input[type="range"].seek::-webkit-slider-runnable-track{ height:6px; border-radius:99px; background:rgba(255,255,255,.28); }
+      .player input[type="range"].seek::-webkit-slider-runnable-track{ height:8px; border-radius:99px; background:rgba(255,255,255,.28); }
       .player input[type="range"].seek::-webkit-slider-thumb{
-        -webkit-appearance:none; appearance:none; width:20px; height:20px; border-radius:50%;
-        background:var(--gold); border:2px solid #fff; margin-top:-7px; box-shadow:0 1px 5px rgba(0,0,0,.4);
+        -webkit-appearance:none; appearance:none; width:27px; height:27px; border-radius:50%;
+        background:var(--gold); border:2px solid #fff; margin-top:-9.5px; box-shadow:0 1px 5px rgba(0,0,0,.4);
       }
-      .player input[type="range"].seek::-moz-range-track{ height:6px; border-radius:99px; background:rgba(255,255,255,.28); }
-      .player input[type="range"].seek::-moz-range-progress{ height:6px; border-radius:99px; background:var(--gold); }
+      .player input[type="range"].seek::-moz-range-track{ height:8px; border-radius:99px; background:rgba(255,255,255,.28); }
+      .player input[type="range"].seek::-moz-range-progress{ height:8px; border-radius:99px; background:var(--gold); }
       .player input[type="range"].seek::-moz-range-thumb{
-        width:16px; height:16px; border-radius:50%; background:var(--gold); border:2px solid #fff; box-shadow:0 1px 5px rgba(0,0,0,.4);
+        width:23px; height:23px; border-radius:50%; background:var(--gold); border:2px solid #fff; box-shadow:0 1px 5px rgba(0,0,0,.4);
       }
       .player input[type="range"].seek:disabled{ opacity:.45; cursor:default; }
       .toast{
@@ -729,6 +762,7 @@
         <div class="grid2">
           <button class="tile" data-goto="reciters" type="button"><span class="ic">🎙️</span><span class="tt">القرّاء</span><div class="ds">اختر شيخك بالصورة والاسم — والضغط عليه يفتح المصحف بصوته</div></button>
           <button class="tile" data-goto="quran" type="button"><span class="ic">📖</span><span class="tt">المصحف الكامل</span><div class="ds">١١٤ سورة — قراءة واستماع</div></button>
+          <button class="tile" data-goto="mushaf" type="button"><span class="ic">📖</span><span class="tt">المصحف بالصفحات</span><div class="ds">مصحف المدينة ٦٠٤ صفحة — مصوّر ونصّي وبألوان مريحة للعين</div></button>
           <button class="tile" data-goto="azkar" type="button"><span class="ic">🌅</span><span class="tt">الأذكار</span><div class="ds">الصباح والمساء وبعد الصلاة</div></button>
           <button class="tile" data-goto="tasbih" type="button"><span class="ic">📿</span><span class="tt">السبحة الإلكترونية</span><div class="ds">عدّاد تسبيح بلمسة واحدة</div></button>
           <button class="tile" data-goto="more" type="button"><span class="ic">🕋</span><span class="tt">القبلة ورمضان</span><div class="ds">اتجاه القبلة وعدّاد رمضان</div></button>
@@ -796,6 +830,7 @@
         <div id="surahListBox">
           <h2 class="sec-title"><span class="bar"></span>المصحف الشريف — ١١٤ سورة</h2>
           <button class="btn gold" type="button" data-open-reciters style="width:100%; justify-content:center; margin:0 0 12px">🎙️ القارئ الحالي: <span id="curReciterName">مشاري راشد العفاسي</span> — اضغط لتغييره من معرض الشيوخ بالصور</button>
+          <button class="btn" type="button" data-goto="mushaf" style="width:100%; justify-content:center; margin:0 0 12px">📖 قراءة بالصفحات — مصحف المدينة (٦٠٤ صفحة)</button>
           <div class="toolbar">
             <input type="search" id="surahSearch" placeholder="ابحث باسم السورة أو رقمها…" aria-label="بحث في السور" />
           </div>
@@ -833,6 +868,55 @@
             <button class="btn" id="prevSurah" type="button">السورة السابقة</button>
             <button class="btn" id="nextSurah" type="button">السورة التالية ←</button>
           </div>
+        </div>
+      </section>
+
+      <!-- ================= MUSHAF PAGES ================= -->
+      <section class="view" id="view-mushaf">
+        <h2 class="sec-title"><span class="bar"></span>📖 المصحف بالصفحات — مصحف المدينة المنورة</h2>
+        <div class="card" style="margin-bottom:14px">
+          <div class="mushaf-modes">
+            <button type="button" class="msh-mode on" id="mshModeImg">🖼️ المصحف المصوّر</button>
+            <button type="button" class="msh-mode" id="mshModeTxt">✍️ المصحف النصّي</button>
+          </div>
+          <div id="mshImgOpts">
+            <div class="mushaf-colors">
+              <span class="muted" style="font-weight:700">لون الصفحة:</span>
+              <button type="button" class="msh-swatch sw-light" data-imgtheme="light" aria-label="فاتح"></button>
+              <button type="button" class="msh-swatch sw-sepia" data-imgtheme="sepia" aria-label="كريمي"></button>
+              <button type="button" class="msh-swatch sw-dark" data-imgtheme="dark" aria-label="ليلي"></button>
+              <span class="muted" style="font-weight:700">النسخة:</span>
+              <button type="button" class="btn msh-chip on" id="mshStyleMadani">عادية</button>
+              <button type="button" class="btn msh-chip" id="mshStyleTajweed">🌈 تجويد ملوّن</button>
+            </div>
+          </div>
+          <div id="mshTxtOpts" style="display:none">
+            <div class="mushaf-colors">
+              <span class="muted" style="font-weight:700">لون الصفحة:</span>
+              <button type="button" class="msh-swatch sw-light" data-txttheme="white" aria-label="أبيض"></button>
+              <button type="button" class="msh-swatch sw-sepia" data-txttheme="cream" aria-label="كريمي"></button>
+              <button type="button" class="msh-swatch sw-green" data-txttheme="green" aria-label="أخضر فاتح"></button>
+              <button type="button" class="msh-swatch sw-dark" data-txttheme="dark" aria-label="ليلي"></button>
+            </div>
+          </div>
+          <div class="mushaf-info" id="mshInfo">الصفحة ١ من ٦٠٤</div>
+          <div class="mushaf-imgwrap" id="mshImgWrap">
+            <img id="mshImg" alt="صفحة من مصحف المدينة المنورة">
+            <p class="muted" id="mshImgErr" style="display:none">تعذّر تحميل صورة الصفحة — الصور تُجلب من الإنترنت، تحقق من الاتصال ثم قلّب الصفحة.</p>
+          </div>
+          <div class="mushaf-txtwrap t-white" id="mshTxtWrap" style="display:none">
+            <div class="mushaf-text" id="mshTxt"></div>
+            <div class="mushaf-fontrow">
+              <button type="button" class="btn" id="mshFontMinus">A− تصغير الخط</button>
+              <button type="button" class="btn" id="mshFontPlus">A+ تكبير الخط</button>
+            </div>
+          </div>
+          <div class="mushaf-nav">
+            <button type="button" class="btn" id="mshPrev">الصفحة السابقة</button>
+            <span class="mushaf-jump"><input id="mshJump" type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة"><button type="button" class="btn" id="mshGo">اذهب</button></span>
+            <button type="button" class="btn" id="mshNext">الصفحة التالية</button>
+          </div>
+          <p class="muted" style="text-align:center; margin:10px 0 0">اسحب بإصبعك يمينًا أو يسارًا لتقليب الصفحات — وآخر صفحة وقفت عندها بتتحفظ لوحدها.</p>
         </div>
       </section>
 
@@ -1181,9 +1265,22 @@
           <div class="set-row">
             <div class="grow"><div class="t" data-i18n="adhanVoiceT">صوت الأذان</div><div class="d" data-i18n="adhanVoiceD">اختر المؤذن واستمع لمعاينته. يُستخدم نفس الصوت لكل الصلوات المفعّلة.</div></div>
             <select id="adhanVoiceSel" aria-label="صوت الأذان">
-              <option value="azan1">الأذان — النغمة الأولى</option>
-              <option value="azan2">الأذان — النغمة الثانية</option>
-              <option value="azan3">الأذان — النغمة الثالثة</option>
+              <option value="makkah">أذان الحرم المكي — الشيخ علي أحمد ملا</option>
+              <option value="madina">أذان الحرم المدني — المسجد النبوي</option>
+              <option value="aqsa">أذان المسجد الأقصى — القدس</option>
+              <option value="alafasy">مشاري راشد العفاسي</option>
+              <option value="rifaat">محمد رفعت</option>
+              <option value="toubar">نصر الدين طوبار</option>
+              <option value="toubarfajr">نصر الدين طوبار — أذان الفجر</option>
+              <option value="naqshbandi">الشيخ سيد النقشبندي</option>
+              <option value="abdulbasit">عبد الباسط عبد الصمد</option>
+              <option value="mustafaismail">مصطفى إسماعيل</option>
+              <option value="minshawi">محمد صديق المنشاوي</option>
+              <option value="banna">محمود علي البنا</option>
+              <option value="shuaisha">أبو العينين شعيشع</option>
+              <option value="naina">أحمد نعينع</option>
+              <option value="qatami">ناصر القطامي</option>
+              <option value="dosari">ياسر الدوسري</option>
             </select>
             <button class="btn" id="adhanPreviewBtn" type="button">▶ <span data-i18n="preview">معاينة</span></button>
           </div>
@@ -1238,7 +1335,7 @@
 
       <footer>
         «خير رفيق» — مصحف كامل بالرسم العثماني وتلاوات صوتية.<br />
-        نص المصحف والصوتيات من شبكة AlQuran Cloud وmp3quran، ومواقيت الصلاة من Aladhan، وحلقات السيرة الصوتية من مواقع أصحابها الرسمية وبودكاست السيرة النبوية، ومقاطع «أجمل المقاطع الصوتية» من أرشيف الإنترنت archive.org، وصور القرّاء من ويكيميديا كومنز. صدقة جارية — لا تنسونا من دعائكم.
+        نص المصحف والصوتيات من شبكة AlQuran Cloud وmp3quran، ومواقيت الصلاة من Aladhan، وحلقات السيرة الصوتية من مواقع أصحابها الرسمية وبودكاست السيرة النبوية، ومقاطع «أجمل المقاطع الصوتية» من أرشيف الإنترنت archive.org، وصور القرّاء من ويكيميديا كومنز، وصفحات المصحف المصوّرة من أرشيف صفحات مصحف المدينة (KFGQPC) عبر GitHub، وأصوات الأذان من أرشيف المؤذنين على GitHub وislamcan. صدقة جارية — لا تنسونا من دعائكم.
       </footer>
     </div>
 
@@ -1361,7 +1458,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "2.4";
+    var APP_VERSION = "2.7";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -1448,28 +1545,28 @@
        surahs (optional): verified list of surah numbers this reciter actually has —
        any surah outside it is shown as unavailable for that reciter, never guessed. */
     var RECITERS = {
-      alafasy:      { name:"مشاري راشد العفاسي",            edition:"ar.alafasy",            br:128, full:"https://server8.mp3quran.net/afs/" },
-      abdulbasit:   { name:"عبد الباسط عبد الصمد (مرتل)",  edition:"ar.abdulbasitmurattal", br:64,  full:"https://server7.mp3quran.net/basit/" },
-      husary:       { name:"محمود خليل الحصري (مرتل)",     edition:"ar.husary",             br:128, full:"https://server13.mp3quran.net/husr/" },
-      minshawi:     { name:"محمد صديق المنشاوي (مرتل)",    edition:"ar.minshawi",           br:128, full:"https://server10.mp3quran.net/minsh/" },
-      sudais:       { name:"عبد الرحمن السديس",             edition:"ar.abdurrahmaansudais", br:64,  full:"https://server11.mp3quran.net/sds/" },
-      maher:        { name:"ماهر المعيقلي",                 edition:"ar.mahermuaiqly",       br:128, full:"https://server12.mp3quran.net/maher/" },
-      ajamy:        { name:"أحمد بن علي العجمي",            edition:"ar.ahmedajamy",         br:128, full:"https://server10.mp3quran.net/ajm/" },
-      hudhaify:     { name:"علي الحذيفي",                   edition:"ar.hudhaify",           br:128, full:"https://server9.mp3quran.net/hthfi/" },
-      hanirifai:    { name:"هاني الرفاعي",                  edition:"ar.hanirifai",          br:64,  full:"https://server8.mp3quran.net/hani/" },
-      basfar:       { name:"عبد الله بصفر",                 edition:"ar.abdullahbasfar",     br:64,  full:"https://server6.mp3quran.net/bsfr/" },
-      ayyoub:       { name:"محمد أيوب",                     edition:"ar.muhammadayyoub",     br:128, full:"https://server8.mp3quran.net/ayyub/" },
+      alafasy:      { name:"مشاري راشد العفاسي",            edition:"ar.alafasy",            br:128, full:"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/" },
+      abdulbasit:   { name:"عبد الباسط عبد الصمد (مرتل)",  edition:"ar.abdulbasitmurattal", br:64,  full:"https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/" },
+      husary:       { name:"محمود خليل الحصري (مرتل)",     edition:"ar.husary",             br:128, full:"https://cdn.mp3quran.net/audio/mahmoud-husary/r1/" },
+      minshawi:     { name:"محمد صديق المنشاوي (مرتل)",    edition:"ar.minshawi",           br:128, full:"https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/" },
+      sudais:       { name:"عبد الرحمن السديس",             edition:"ar.abdurrahmaansudais", br:64,  full:"https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/" },
+      maher:        { name:"ماهر المعيقلي",                 edition:"ar.mahermuaiqly",       br:128, full:"https://cdn.mp3quran.net/audio/maher-muaiqly/r1/" },
+      ajamy:        { name:"أحمد بن علي العجمي",            edition:"ar.ahmedajamy",         br:128, full:"https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/" },
+      hudhaify:     { name:"علي الحذيفي",                   edition:"ar.hudhaify",           br:128, full:"https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/" },
+      hanirifai:    { name:"هاني الرفاعي",                  edition:"ar.hanirifai",          br:64,  full:"https://cdn.mp3quran.net/audio/hani-rifai/r1/" },
+      basfar:       { name:"عبد الله بصفر",                 edition:"ar.abdullahbasfar",     br:64,  full:"https://cdn.mp3quran.net/audio/abdullah-basfar/r1/" },
+      ayyoub:       { name:"محمد أيوب",                     edition:"ar.muhammadayyoub",     br:128, full:"https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/" },
       jibreel:      { name:"محمد جبريل",                    edition:"ar.muhammadjibreel",    br:128, full:"https://cdn.mp3quran.net/audio/muhammad-jibreel/r1/" },
-      husarymujawwad:  { name:"محمود خليل الحصري (مجوّد)",  edition:"ar.husarymujawwad",     br:128, full:"https://server6.mp3quran.net/husr_mjwd/" },
-      minshawimujawwad:{ name:"محمد صديق المنشاوي (مجوّد)", edition:"ar.minshawimujawwad",   br:64,  full:"https://server10.mp3quran.net/minsh_mjwd/" },
-      shuraim:      { name:"سعود الشريم",                   edition:null, br:0, full:"https://server7.mp3quran.net/shur/" },
-      ghamdi:       { name:"سعد الغامدي",                   edition:null, br:0, full:"https://server7.mp3quran.net/s_gmd/" },
-      dosari:       { name:"ياسر الدوسري",                  edition:null, br:0, full:"https://server11.mp3quran.net/yasser/" },
-      qatami:       { name:"ناصر القطامي",                  edition:null, br:0, full:"https://server6.mp3quran.net/qtm/" },
-      fares:        { name:"فارس عباد",                     edition:null, br:0, full:"https://server8.mp3quran.net/frs_a/" },
-      akhdar:       { name:"إبراهيم الأخضر",                edition:null, br:0, full:"https://server6.mp3quran.net/akdr/" },
-      matroud:      { name:"عبد الله مطرود",                edition:null, br:0, full:"https://server8.mp3quran.net/mtrod/" },
-      juhany:       { name:"عبد الله عواد الجهني",          edition:null, br:0, full:"https://server13.mp3quran.net/jhn/" },
+      husarymujawwad:  { name:"محمود خليل الحصري (مجوّد)",  edition:"ar.husarymujawwad",     br:128, full:"https://cdn.mp3quran.net/audio/mahmoud-husary/r2/" },
+      minshawimujawwad:{ name:"محمد صديق المنشاوي (مجوّد)", edition:"ar.minshawimujawwad",   br:64,  full:"https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/" },
+      shuraim:      { name:"سعود الشريم",                   edition:null, br:0, full:"https://cdn.mp3quran.net/audio/saud-shuraim/r1/" },
+      ghamdi:       { name:"سعد الغامدي",                   edition:null, br:0, full:"https://cdn.mp3quran.net/audio/saad-ghamdi/r1/" },
+      dosari:       { name:"ياسر الدوسري",                  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/yasser-dosari/r1/" },
+      qatami:       { name:"ناصر القطامي",                  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/nasser-qatami/r1/" },
+      fares:        { name:"فارس عباد",                     edition:null, br:0, full:"https://cdn.mp3quran.net/audio/fares-abbad/r1/" },
+      akhdar:       { name:"إبراهيم الأخضر",                edition:null, br:0, full:"https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/" },
+      matroud:      { name:"عبد الله مطرود",                edition:null, br:0, full:"https://cdn.mp3quran.net/audio/abdullah-matrood/r1/" },
+      juhany:       { name:"عبد الله عواد الجهني",          edition:null, br:0, full:"https://cdn.mp3quran.net/audio/abdullah-juhani/r1/" },
       raadkurdi:    { name:"رعد محمد الكردي",               edition:null, br:0, full:"https://cdn.mp3quran.net/audio/raad-kurdi/r1/" },
       banna:        { name:"محمود علي البنا (مرتل)",        edition:null, br:0, full:"https://cdn.mp3quran.net/audio/mahmoud-banna/r1/" },
       bannamujawwad:{ name:"محمود علي البنا (المصحف المجود)", edition:null, br:0, full:"https://cdn.mp3quran.net/audio/mahmoud-banna/r2/" },
@@ -1485,7 +1582,18 @@
       hazzabalushi: { name:"هزاع البلوشي",                  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/hazza-balushi/r1/",
                       surahs:[1,6,8,12,13,14,15,17,18,19,20,21,22,25,29,30,31,32,34,35,36,37,38,39,40,41,42,43,44,45,46,47,49,50,51,52,53,54,55,56,57,61,63,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114] },
       refaat:       { name:"محمد رفعت",                     edition:null, br:0, full:"https://cdn.mp3quran.net/audio/muhammad-refaat/r1/",
-                      surahs:[1,10,11,12,17,18,19,20,48,54,55,56,69,72,73,75,76,77,78,79,81,82,83,85,86,87,88,89,96,98,100] }
+                      surahs:[1,10,11,12,17,18,19,20,48,54,55,56,69,72,73,75,76,77,78,79,81,82,83,85,86,87,88,89,96,98,100] },
+      alijaber:     { name:"علي جابر",                       edition:null, br:0, full:"https://cdn.mp3quran.net/audio/ali-jaber/r1/" },
+      budair:       { name:"صلاح البدير",                    edition:null, br:0, full:"https://cdn.mp3quran.net/audio/salah-budair/r1/" },
+      kalbani:      { name:"عادل الكلباني",                  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/adel-kalbani/r1/" },
+      qasim:        { name:"عبد المحسن القاسم",              edition:null, br:0, full:"https://cdn.mp3quran.net/audio/abdulmohsen-qasim/r1/" },
+      luhaidan:     { name:"محمد اللحيدان",                  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/muhammad-luhaidan/r1/" },
+      jalil:        { name:"خالد الجليل",                    edition:null, br:0, full:"https://cdn.mp3quran.net/audio/khalid-jalil/r1/" },
+      abkar:        { name:"إدريس أبكر",                     edition:null, br:0, full:"https://cdn.mp3quran.net/audio/idrees-abkar/r1/" },
+      badrturki:    { name:"بدر التركي",                     edition:null, br:0, full:"https://cdn.mp3quran.net/audio/badr-turki/r1/" },
+      hassansaleh:  { name:"حسن صالح",                       edition:null, br:0, full:"https://cdn.mp3quran.net/audio/hassan-saleh/r1/" },
+      mousa:        { name:"عبد الله الموسى",                edition:null, br:0, full:"https://cdn.mp3quran.net/audio/abdullah-mousa/r1/" },
+      buaijan:      { name:"عبد الله البعيجان",              edition:null, br:0, full:"https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/" }
     };
     var reciterKey = "alafasy";
 
@@ -1651,7 +1759,21 @@
       mustafaismail: "assets/reciters/mustafaismail.jpg",
       naina: "assets/reciters/naina.jpg",
       hazzabalushi: "assets/reciters/hazzabalushi.jpg",
-      refaat: "assets/reciters/refaat.jpg"
+      refaat: "assets/reciters/refaat.jpg",
+      ajamy: "assets/reciters/ajamy.jpg",
+      hanirifai: "assets/reciters/hanirifai.jpg",
+      basfar: "assets/reciters/basfar.jpg",
+      ayyoub: "assets/reciters/ayyoub.jpg",
+      fares: "assets/reciters/fares.jpg",
+      akhdar: "assets/reciters/akhdar.jpg",
+      tablawi: "assets/reciters/tablawi.jpg",
+      qahtani: "assets/reciters/qahtani.jpg",
+      wadee: "assets/reciters/wadee.jpg",
+      islamsobhi: "assets/reciters/islamsobhi.jpg",
+      alijaber: "assets/reciters/alijaber.jpg",
+      budair: "assets/reciters/budair.jpg",
+      kalbani: "assets/reciters/kalbani.jpg",
+      qasim: "assets/reciters/qasim.jpg"
     };
     /* Home strip: one entry per sheikh (first riwaya key), photo + name,
        horizontally scrollable under the hero. Tap = pickReciter, same as gallery. */
@@ -1737,6 +1859,121 @@
       b.addEventListener("click", function(){ renderReciters(); go("reciters"); });
     });
     renderReciters();
+
+
+    /* ============ Mushaf pages (images + text, colour themes) ============ */
+    var MSH = {
+      mode: lsGet("kr_msh_mode", "img"),
+      page: Math.min(604, Math.max(1, parseInt(lsGet("kr_msh_page", 1), 10) || 1)),
+      imgTheme: lsGet("kr_msh_imgtheme", "light"),
+      style: lsGet("kr_msh_style", "madani"),
+      txtTheme: lsGet("kr_msh_txttheme", "white"),
+      font: parseInt(lsGet("kr_msh_font", 27), 10) || 27,
+      pages: null, started: false
+    };
+    var _mshP = null;
+    function loadMushafPages(){
+      if (!_mshP) _mshP = fetchJsonAsset("assets/mushaf-pages.json").catch(function(e){ _mshP = null; throw e; });
+      return _mshP;
+    }
+    function mshImgUrls(page){
+      var repo = MSH.style === "tajweed" ? "mushaf-tajweed-cdn" : "mushaf-madani-cdn";
+      var theme = MSH.imgTheme === "dark" ? "dark" : "light";
+      return {
+        js: "https://cdn.jsdelivr.net/gh/SakinaDevGroup/" + repo + "@main/" + theme + "/p" + page + ".png",
+        raw: "https://raw.githubusercontent.com/SakinaDevGroup/" + repo + "/main/" + theme + "/p" + page + ".png"
+      };
+    }
+    function mshRender(){
+      var entry = MSH.pages ? MSH.pages[MSH.page - 1] : null;
+      var surahName = entry ? SURAHS[entry.seg[0][0] - 1][0] : "";
+      $("mshInfo").textContent = "الصفحة " + toArDigits(MSH.page) + " من ٦٠٤" + (entry ? " — الجزء " + toArDigits(entry.j) + " — سورة " + surahName : "");
+      $("mshModeImg").classList.toggle("on", MSH.mode === "img");
+      $("mshModeTxt").classList.toggle("on", MSH.mode === "txt");
+      $("mshImgOpts").style.display = MSH.mode === "img" ? "" : "none";
+      $("mshTxtOpts").style.display = MSH.mode === "txt" ? "" : "none";
+      $("mshImgWrap").style.display = MSH.mode === "img" ? "" : "none";
+      $("mshTxtWrap").style.display = MSH.mode === "txt" ? "" : "none";
+      document.querySelectorAll("[data-imgtheme]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-imgtheme") === MSH.imgTheme); });
+      document.querySelectorAll("[data-txttheme]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-txttheme") === MSH.txtTheme); });
+      $("mshStyleMadani").classList.toggle("on", MSH.style === "madani");
+      $("mshStyleTajweed").classList.toggle("on", MSH.style === "tajweed");
+      if (MSH.mode === "img"){
+        var u = mshImgUrls(MSH.page), img = $("mshImg");
+        $("mshImgErr").style.display = "none";
+        img.classList.toggle("sepia", MSH.imgTheme === "sepia");
+        img.onerror = function(){
+          if (img.src !== u.raw){ img.src = u.raw; }
+          else { $("mshImgErr").style.display = ""; }
+        };
+        img.src = u.js;
+        [MSH.page - 1, MSH.page + 1].forEach(function(p){
+          if (p >= 1 && p <= 604){ var pre = new Image(); pre.src = mshImgUrls(p).js; }
+        });
+      } else {
+        mshRenderText();
+      }
+      lsSet("kr_msh_page", MSH.page);
+    }
+    function mshRenderText(){
+      var wrap = $("mshTxtWrap"), box = $("mshTxt");
+      wrap.className = "mushaf-txtwrap t-" + MSH.txtTheme;
+      box.style.fontSize = MSH.font + "px";
+      if (!MSH.pages){ box.textContent = "جارٍ التحميل…"; return; }
+      var entry = MSH.pages[MSH.page - 1];
+      loadQuranText().then(function(Q){
+        var out = "";
+        entry.seg.forEach(function(seg){
+          var sn = seg[0], from = seg[1], to = seg[2];
+          if (from === 1){
+            out += '<span class="msh-surah-head">سورة ' + SURAHS[sn - 1][0] + '</span>';
+            if (sn !== 1 && sn !== 9) out += '<span class="msh-basmala">' + Q.s[0][0] + '</span>';
+          }
+          for (var a = from; a <= to; a++){
+            out += Q.s[sn - 1][a - 1] + ' <span class="msh-ayah-end">﴿' + toArDigits(a) + '﴾</span> ';
+          }
+        });
+        box.innerHTML = out;
+      }).catch(function(){ box.textContent = "تعذّر تحميل نص المصحف — تحقق من الاتصال."; });
+    }
+    function mshGo(page){
+      MSH.page = Math.min(604, Math.max(1, page));
+      mshRender();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function initMushaf(){
+      if (MSH.started){ mshRender(); return; }
+      MSH.started = true;
+      $("mshModeImg").addEventListener("click", function(){ MSH.mode = "img"; lsSet("kr_msh_mode", "img"); mshRender(); });
+      $("mshModeTxt").addEventListener("click", function(){ MSH.mode = "txt"; lsSet("kr_msh_mode", "txt"); mshRender(); });
+      document.querySelectorAll("[data-imgtheme]").forEach(function(b){
+        b.addEventListener("click", function(){ MSH.imgTheme = b.getAttribute("data-imgtheme"); lsSet("kr_msh_imgtheme", MSH.imgTheme); mshRender(); });
+      });
+      document.querySelectorAll("[data-txttheme]").forEach(function(b){
+        b.addEventListener("click", function(){ MSH.txtTheme = b.getAttribute("data-txttheme"); lsSet("kr_msh_txttheme", MSH.txtTheme); mshRender(); });
+      });
+      $("mshStyleMadani").addEventListener("click", function(){ MSH.style = "madani"; lsSet("kr_msh_style", "madani"); mshRender(); });
+      $("mshStyleTajweed").addEventListener("click", function(){ MSH.style = "tajweed"; lsSet("kr_msh_style", "tajweed"); mshRender(); });
+      $("mshPrev").addEventListener("click", function(){ mshGo(MSH.page - 1); });
+      $("mshNext").addEventListener("click", function(){ mshGo(MSH.page + 1); });
+      $("mshGo").addEventListener("click", function(){ var v = parseInt($("mshJump").value, 10); if (v) mshGo(v); });
+      $("mshFontPlus").addEventListener("click", function(){ MSH.font = Math.min(44, MSH.font + 2); lsSet("kr_msh_font", MSH.font); mshRenderText(); });
+      $("mshFontMinus").addEventListener("click", function(){ MSH.font = Math.max(18, MSH.font - 2); lsSet("kr_msh_font", MSH.font); mshRenderText(); });
+      var sx = null;
+      ["mshImgWrap", "mshTxtWrap"].forEach(function(id){
+        var el = $(id);
+        el.addEventListener("touchstart", function(e){ sx = e.changedTouches[0].clientX; }, { passive: true });
+        el.addEventListener("touchend", function(e){
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx; sx = null;
+          if (dx <= -48) mshGo(MSH.page + 1);
+          else if (dx >= 48) mshGo(MSH.page - 1);
+        }, { passive: true });
+      });
+      loadMushafPages().then(function(P){ MSH.pages = P; mshRender(); }).catch(function(){});
+      mshRender();
+    }
+    document.querySelectorAll('[data-goto="mushaf"]').forEach(function(b){ b.addEventListener("click", initMushaf); });
 
     /* ============ Audio player ============ */
     var audio = $("audioEl");
@@ -2760,7 +2997,7 @@
       { s:"إسلام صبحي", t:"سورة الكهف كاملة", u:"https://archive.org/download/islam-sobhi-___2023__mp3/221.%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%87%D9%81%20%28%D9%83%D8%A7%D9%85%D9%84%D8%A9%29%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D8%B5%D8%A8%D8%AD%D9%8A%20%20-%20%D8%B5%D9%88%D8%AA%D9%8A%20%20%20mp3%20.mp3" },
       { s:"إسلام صبحي", t:"سورة مريم كاملة", u:"https://archive.org/download/islam-sobhi-___2023__mp3/170.%20Quran%20Surat%20Maryam%20%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20%28%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%29%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D8%B5%D8%A8%D8%AD%D9%8A%20%20-%20%D8%B5%D9%88%D8%AA%D9%8A%20%20%20mp3%20.mp3" },
       { s:"سعد الغامدي", t:"سورة البقرة كاملة — المصحف المرتل", u:"https://cdn.mp3quran.net/audio/saad-ghamdi/r1/002.mp3" },
-      { s:"محمود علي البنا", t:"سورة يوسف — المصحف المجود", u:"https://server8.mp3quran.net/bna/Almusshaf-Al-Mojawwad/012.mp3" },
+      { s:"محمود علي البنا", t:"سورة يوسف — المصحف المجود", u:"https://cdn.mp3quran.net/audio/mahmoud-banna/r2/012.mp3" },
       { s:"هزاع البلوشي", t:"سورة الكهف كاملة", u:"https://archive.org/download/Hazza_Al-Balushi/018.mp3" },
       { s:"محمد رفعت", t:"سورة الرحمن كاملة — من تسجيلاته الخالدة", u:"https://archive.org/download/muhammet-rifat/Rahman%20(1-78)%20-%20Muhammet%20Rifat.mp3" },
       { s:"مصطفى إسماعيل", t:"مقطع سورة الشمس الشهير — حفل الإسكندرية 1969 (مع مقاطع من البقرة والعلق والفاتحة)", u:"https://archive.org/download/MustafaIsmail_741/Baqarah151-158_Shams_Alaq_Fatihah_Baqarah1-5285-286_1969_Alexandria.mp3" },
@@ -2768,8 +3005,8 @@
       { s:"كامل يوسف البهتيمي", t:"سورة الحج كاملة", u:"https://archive.org/download/kamel-yousef-al-bahtimi/022.mp3" },
       { s:"محمد الليثي", t:"التلاوة المشهورة من سورة غافر — التي بحث عنها كل محبيه", u:"https://archive.org/download/110-mp-3_202203/110%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%A7%D9%84%D9%85%D8%B4%D9%87%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%D9%87%D8%A7%20%D9%83%D9%84%20%D9%85%D8%AD%D8%A8%D9%8A%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%84%D9%8A%D8%AB%D9%8A%20%20%D8%BA%D8%A7%D9%81%D8%B1%20%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%86%D9%82%D9%8A%D8%A9%20%20%D8%B5%D9%88%D8%AA%D9%8A%20mp3.mp3" },
       { s:"الشحات محمد أنور", t:"سورة النساء — تلاوة مجودة", u:"https://archive.org/download/ShahatMuhammadAnwar-SuraNisa/ShahatMuhammadAnwar-SuraNisa.mp3" },
-      { s:"ماهر المعيقلي", t:"سورة الكهف كاملة", u:"https://server12.mp3quran.net/maher/018.mp3" },
-      { s:"مشاري راشد العفاسي", t:"سورة الكهف كاملة", u:"https://server8.mp3quran.net/afs/018.mp3" }
+      { s:"ماهر المعيقلي", t:"سورة الكهف كاملة", u:"https://cdn.mp3quran.net/audio/maher-muaiqly/r1/018.mp3" },
+      { s:"مشاري راشد العفاسي", t:"سورة الكهف كاملة", u:"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/018.mp3" }
     ];
     function markClipPlaying(){
       document.querySelectorAll(".clip-card").forEach(function(c){
@@ -3388,15 +3625,54 @@
 
     /* ---------- Notifications + adhan scheduler ---------- */
     var ADHAN_URLS = {
+      makkah: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Ali_Ibn_Ahmad_Mala_1_-_Al_Haram_Al_Maki_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3",
+      madina: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Adhan_Al_Haram_Al_Madani_-_Al_Madinah_1_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A_-_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9%29.mp3",
+      aqsa: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Adhan_Al_Aqsa_-_Jerusalem_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89_-_%D8%A7%D9%84%D9%82%D8%AF%D8%B3%29.mp3",
+      alafasy: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Mishary_Al_Afasy_-_HQ_%28%D9%85%D8%B4%D8%A7%D8%B1%D9%8A_%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A%29.mp3",
+      rifaat: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Muhammad_Refaat_-_Cairo_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      toubar: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Nasreddine_Toubar_%28%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%29.mp3",
+      toubarfajr: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Fajr_Adhan_by_Nasreddine_Toubar_%28%D8%A7%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A8%D8%B5%D9%88%D8%AA_%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%29.mp3",
+      naqshbandi: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Sheikh_Al_Naqshbandi_%28%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%A7%D9%84%D9%86%D9%82%D8%B4%D8%A8%D9%86%D8%AF%D9%89%29.mp3",
+      abdulbasit: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Abdulbasit_Abdusamad_1_-_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      mustafaismail: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Mustafa_Ismail_-_Egypt_%28%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      minshawi: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Mohamed_Siddiq_El-Minshawi_-_Egypt_1_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      banna: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Mahmoud_Ali_Al_Banna_-_Cairo_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D9%84%D9%8A_%D8%A7%D9%84%D8%A8%D9%86%D8%A7_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      shuaisha: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Abul_Ainain_Shuaisha_-_Cairo_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D8%B9%D9%8A%D9%86%D9%8A%D9%86_%D8%B4%D8%B9%D9%8A%D8%B4%D8%B9_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      naina: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Ahmed_Nuinaa_1_-_Egypt_%28%D8%A3%D8%AD%D9%85%D8%AF_%D9%86%D8%B9%D9%8A%D9%86%D8%B9_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      qatami: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Nasser_Al_Qatami_-_HQ_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A%29.mp3",
+      dosari: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Yasser_Al-Dosari_-_Saudi_Arabia_%28%D9%8A%D8%A7%D8%B3%D8%B1_%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D8%B1%D9%8A_-_%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3",
       azan1: "https://www.islamcan.com/audio/adhan/azan1.mp3",
       azan2: "https://www.islamcan.com/audio/adhan/azan2.mp3",
       azan3: "https://www.islamcan.com/audio/adhan/azan3.mp3"
     };
+    var ADHAN_ALT = {
+      makkah: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Ali_Ibn_Ahmad_Mala_1_-_Al_Haram_Al_Maki_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3",
+      madina: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Adhan_Al_Haram_Al_Madani_-_Al_Madinah_1_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A_-_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9%29.mp3",
+      aqsa: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Adhan_Al_Aqsa_-_Jerusalem_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89_-_%D8%A7%D9%84%D9%82%D8%AF%D8%B3%29.mp3",
+      alafasy: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mishary_Al_Afasy_-_HQ_%28%D9%85%D8%B4%D8%A7%D8%B1%D9%8A_%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A%29.mp3",
+      rifaat: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Muhammad_Refaat_-_Cairo_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      toubar: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Nasreddine_Toubar_%28%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%29.mp3",
+      toubarfajr: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Fajr_Adhan_by_Nasreddine_Toubar_%28%D8%A7%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A8%D8%B5%D9%88%D8%AA_%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%29.mp3",
+      naqshbandi: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Sheikh_Al_Naqshbandi_%28%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%A7%D9%84%D9%86%D9%82%D8%B4%D8%A8%D9%86%D8%AF%D9%89%29.mp3",
+      abdulbasit: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Abdulbasit_Abdusamad_1_-_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      mustafaismail: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mustafa_Ismail_-_Egypt_%28%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      minshawi: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mohamed_Siddiq_El-Minshawi_-_Egypt_1_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      banna: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mahmoud_Ali_Al_Banna_-_Cairo_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D9%84%D9%8A_%D8%A7%D9%84%D8%A8%D9%86%D8%A7_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      shuaisha: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Abul_Ainain_Shuaisha_-_Cairo_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D8%B9%D9%8A%D9%86%D9%8A%D9%86_%D8%B4%D8%B9%D9%8A%D8%B4%D8%B9_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      naina: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Ahmed_Nuinaa_1_-_Egypt_%28%D8%A3%D8%AD%D9%85%D8%AF_%D9%86%D8%B9%D9%8A%D9%86%D8%B9_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      qatami: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Nasser_Al_Qatami_-_HQ_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A%29.mp3",
+      dosari: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Yasser_Al-Dosari_-_Saudi_Arabia_%28%D9%8A%D8%A7%D8%B3%D8%B1_%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D8%B1%D9%8A_-_%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3"
+    };
+    var _adhanKey = null;
     var NOTIF = lsGet("kr_notif", null) || {
       pre: { Fajr: 10, Dhuhr: 10, Asr: 10, Maghrib: 10, Isha: 10 },
       adhan: { Fajr: true, Dhuhr: false, Asr: false, Maghrib: true, Isha: false },
-      voice: "azan1", morning: true, evening: true, wird: true, wirdTime: "21:00", kahf: true, fast: true
+      voice: "makkah", morning: true, evening: true, wird: true, wirdTime: "21:00", kahf: true, fast: true
     };
+    if (NOTIF.voice === "azan1") NOTIF.voice = "makkah";
+    else if (NOTIF.voice === "azan2") NOTIF.voice = "madina";
+    else if (NOTIF.voice === "azan3") NOTIF.voice = "aqsa";
+    if (!ADHAN_URLS[NOTIF.voice]) NOTIF.voice = "makkah";
     function saveNotif(){ lsSet("kr_notif", NOTIF); }
     var PRAYER_EN = { Fajr:"Fajr", Sunrise:"Sunrise", Dhuhr:"Dhuhr", Asr:"Asr", Maghrib:"Maghrib", Isha:"Isha" };
     function prayerName(key){
@@ -3412,9 +3688,16 @@
       } catch(e){}
     }
     var adhanEl = $("adhanEl");
+    adhanEl.addEventListener("error", function(){
+      if (_adhanKey && ADHAN_ALT[_adhanKey] && adhanEl.src !== ADHAN_ALT[_adhanKey]){
+        adhanEl.src = ADHAN_ALT[_adhanKey];
+        adhanEl.play().catch(function(){});
+      }
+    });
     function playAdhan(key){
       try { if (audio && !audio.paused) audio.pause(); } catch(e){}
-      adhanEl.src = ADHAN_URLS[NOTIF.voice] || ADHAN_URLS.azan1;
+      _adhanKey = ADHAN_URLS[NOTIF.voice] ? NOTIF.voice : "makkah";
+      adhanEl.src = ADHAN_URLS[_adhanKey];
       $("adhanBannerTxt").textContent = (KR_LANG === "en" ? "It is time for " : "حان الآن وقت صلاة ") + prayerName(key) + (KR_LANG === "en" ? " prayer" : "");
       $("adhanBanner").classList.add("show");
       adhanEl.play().catch(function(){
@@ -3567,7 +3850,8 @@
       if (previewOn){ stopAdhan(); previewOn = false; this.innerHTML = "▶ " + T("preview"); return; }
       previewOn = true;
       this.innerHTML = "⏸ " + (KR_LANG === "en" ? "Stop" : "إيقاف");
-      adhanEl.src = ADHAN_URLS[NOTIF.voice] || ADHAN_URLS.azan1;
+      _adhanKey = ADHAN_URLS[NOTIF.voice] ? NOTIF.voice : "makkah";
+      adhanEl.src = ADHAN_URLS[_adhanKey];
       adhanEl.play().catch(function(){ toast(KR_LANG === "en" ? "Preview needs an internet connection" : "المعاينة تحتاج اتصالًا بالإنترنت"); });
       adhanEl.onended = function(){ previewOn = false; var b = $("adhanPreviewBtn"); if (b) b.innerHTML = "▶ " + T("preview"); };
     });
