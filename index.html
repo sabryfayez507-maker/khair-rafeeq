@@ -949,6 +949,8 @@
           <button class="tile" data-goto="cards" type="button"><span class="ic">🎉</span><span class="tt">بطاقات المناسبات</span><div class="ds">بطاقة تهنئة باسم من تحب — جمعة، رمضان، عيد…</div></button>
           <button class="tile" data-goto="parents" id="tileParents" type="button"><span class="ic">👴</span><span class="tt">وضع الوالدين</span><div class="ds">خط كبير وأزرار ضخمة — قرآن وأذكار ومواقيت الصلاة ببساطة</div></button>
           <button class="tile" data-goto="kids" type="button"><span class="ic">🧒</span><span class="tt">ركن الأطفال</span><div class="ds">قصص الأنبياء وأذكار اليوم وتسبيح ممتع بالنجوم</div></button>
+          <button class="tile" data-goto="year" type="button"><span class="ic">📖</span><span class="tt">سنتك مع القرآن</span><div class="ds">ملخص نشاطك: أيام الالتزام والاستماع والقراءة والأذكار — وبطاقة مشاركة</div></button>
+          <button class="tile" data-goto="ask" type="button"><span class="ic">❓</span><span class="tt">اسأل المصحف</span><div class="ds">ماذا يقول القرآن عن الصبر والرزق والهم والتوبة؟ آيات مع التفسير الميسّر</div></button>
           <button class="tile" data-goto="settings" type="button"><span class="ic">⚙️</span><span class="tt" data-i18n="tSettings">الإعدادات والتنبيهات والأذان</span><div class="ds" data-i18n="tSettingsD">الوضع الليلي • اللغة • تنبيهات الصلاة والأذان • العمل دون إنترنت • مصادر المحتوى</div></button>
         </div>
 
@@ -1585,6 +1587,44 @@
       </section>
 
       <!-- ================= HAJJ & UMRAH ================= -->
+      <!-- ================= YEAR RECAP (سنتك مع القرآن) ================= -->
+      <section class="view" id="view-year">
+        <h2 class="sec-title"><span class="bar"></span>📖 سنتك مع القرآن</h2>
+        <p class="muted" style="margin:0 0 10px">ملخص نشاطك الحقيقي المسجّل على جهازك: استماع وقراءة وأذكار والتزام. لا يُحسب إلا ما تمّ فعلًا.</p>
+        <div class="chips" style="margin-bottom:12px">
+          <button class="chipbtn" type="button" data-yr-period="month">هذا الشهر</button>
+          <button class="chipbtn on" type="button" data-yr-period="year">هذا العام</button>
+          <button class="chipbtn" type="button" data-yr-period="all">الكل</button>
+        </div>
+        <div class="card" id="yrEmpty" style="display:none; text-align:center; padding:22px 16px">
+          <p style="font-size:17px; font-weight:800; margin:0 0 6px">🌱 لسه بنجمع نشاطك</p>
+          <p class="muted" style="margin:0">استخدم التطبيق — استمع لسورة، اقرأ في المصحف، ردّد الأذكار — وارجع هنا هتلاقي ملخصك بيكبر يوم بعد يوم.</p>
+        </div>
+        <div id="yrWrap">
+          <div class="b1grid" id="yrStats">
+            <div class="b1stat"><b id="yrDays">٠</b><span>أيام النشاط</span></div>
+            <div class="b1stat"><b id="yrListen">٠</b><span>وقت الاستماع</span></div>
+            <div class="b1stat"><b id="yrRead">٠</b><span>جلسات القراءة</span></div>
+            <div class="b1stat"><b id="yrAzkar">٠</b><span>الأذكار والتسابيح</span></div>
+            <div class="b1stat"><b id="yrSalawat">٠</b><span>الصلوات على النبي ﷺ</span></div>
+            <div class="b1stat"><b id="yrStreak">٠</b><span>أطول سلسلة التزام (يوم)</span></div>
+          </div>
+          <button class="btn gold" type="button" id="yrShare" style="width:100%; justify-content:center; margin-top:12px; min-height:54px; font-size:17px">🖼️ شارك بطاقتي</button>
+        </div>
+      </section>
+
+      <!-- ================= ASK THE MUSHAF (اسأل المصحف) ================= -->
+      <section class="view" id="view-ask">
+        <h2 class="sec-title"><span class="bar"></span>❓ اسأل المصحف</h2>
+        <p class="muted" style="margin:0 0 6px">اكتب سؤالك أو اختر موضوعًا، واعرض ما قاله القرآن الكريم فيه مع التفسير الميسّر.</p>
+        <p style="margin:0 0 12px; font-weight:700; color:var(--brand)">إجابات من آيات القرآن وتفسير الميسر فقط — ليست فتوى</p>
+        <input id="askQ" type="search" placeholder="ابحث: الصبر، الرزق، الهم، التوبة…" autocomplete="off"
+          style="width:100%; padding:13px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:16px; margin-bottom:10px" />
+        <div class="chips" id="askChips" style="margin-bottom:12px"></div>
+        <p class="muted" id="askLoad" style="display:none; margin:0 0 10px">جارٍ تحميل نصوص القرآن…</p>
+        <div id="askResults"></div>
+      </section>
+
       <section class="view" id="view-hajj">
         <h2 class="sec-title"><span class="bar"></span>🕋 <span data-i18n="hajjTitle">مناسك الحج والعمرة</span></h2>
         <div class="seg" role="tablist" aria-label="اختر النسك">
@@ -1912,7 +1952,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.22";
+    var APP_VERSION = "3.23";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -6873,6 +6913,389 @@ body.parents-on .sec-title{ font-size:1.32em; }
   window.KR_WAVE_A2 = {
     stories: KID_STORIES, duas: KID_DUAS, parSurahs: PAR_SURAHS,
     isFriday: isFriday, salawatStep: salawatStep, starsFor: starsFor
+  };
+})();
+</script>
+
+<style>
+/* ===== Wave B1 (v3.23): سنتك مع القرآن + اسأل المصحف ===== */
+.b1grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.b1stat{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 6px; text-align:center; }
+.b1stat b{ display:block; font-size:19px; color:var(--brand); margin-bottom:4px; }
+.b1stat span{ font-size:12.5px; color:var(--ink-soft); font-weight:700; }
+.ask-ayah{ font-family:"Amiri",serif; font-size:20px; line-height:2.1; margin:0 0 6px; }
+.ask-taf{ font-size:14.5px; line-height:1.95; color:var(--ink-soft); margin:0 0 4px; }
+.ask-ref{ font-weight:800; color:var(--brand); margin:10px 0 4px; }
+</style>
+
+<script>
+/* ===== Wave B1 (v3.23): سجل النشاط + سنتك مع القرآن + اسأل المصحف =====
+   Self-contained block. Top level only defines functions, registers
+   listeners and assigns window.krLog / window.KR_WAVE_B1. Cross-block
+   helpers (lsGet/lsSet/go/toast/toArDigits/shareCard/loadQuranText/
+   loadTafsir/openSurah/SURAHS) are called inside functions/handlers
+   only, each behind typeof/try guards. Instrumentation is defensive:
+   any failure silently no-ops and never breaks the app. */
+(function(){
+  "use strict";
+
+  /* ---------------- safe wrappers ---------------- */
+  function $(id){ return document.getElementById(id); }
+  function lsG(k, d){ try { var v = lsGet(k, d); return (v === undefined || v === null) ? d : v; } catch(e){ return d; } }
+  function lsS(k, v){ try { lsSet(k, v); } catch(e){} }
+  function say(m){ try { if (typeof toast === "function") toast(m); } catch(e){} }
+  function arN(n){ try { return toArDigits(String(n)); } catch(e){ return String(n); } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function goSafe(v){ try { go(v); } catch(e){} }
+  function pad2(n){ return ("0" + n).slice(-2); }
+  function dayKey(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function normKey(k){
+    var p = String(k).split("-"); if (p.length !== 3) return null;
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !m || !d) return null;
+    return y + "-" + pad2(m) + "-" + pad2(d);
+  }
+
+  /* ================= activity log (kr_actlog) ================= */
+  var LOG_KINDS = { listen: 1, read: 1, azkar: 1, salawat: 1 };
+  function emptyDay(){ return { listen: 0, read: 0, azkar: 0, salawat: 0 }; }
+  function loadLog(){
+    var L = lsG("kr_actlog", null);
+    if (!L || typeof L !== "object") L = {};
+    return L;
+  }
+  function addToLog(L, key, kind, n){
+    if (!LOG_KINDS[kind]) return L;
+    if (!L[key] || typeof L[key] !== "object") L[key] = emptyDay();
+    L[key][kind] = (L[key][kind] || 0) + (n || 0);
+    return L;
+  }
+  function krLog(kind, n){
+    try {
+      if (!LOG_KINDS[kind]) return;
+      var v = (typeof n === "number" && isFinite(n)) ? n : 1;
+      if (v <= 0) return;
+      var L = loadLog();
+      addToLog(L, dayKey(new Date()), kind, v);
+      lsS("kr_actlog", L);
+    } catch(e){}
+  }
+  window.krLog = krLog;
+
+  /* ---- passive hook 1: listening seconds via #audioEl polling ---- */
+  var lastTick = Date.now();
+  function listenTick(){
+    try {
+      var now = Date.now();
+      var el = $("audioEl");
+      if (el && !el.paused && !el.ended){
+        var dt = Math.round((now - lastTick) / 1000);
+        if (dt > 0) krLog("listen", Math.min(dt, 20));
+      }
+      lastTick = now;
+    } catch(e){}
+  }
+
+  /* ---- passive hook 2: read sessions via visibility transitions ---- */
+  var readVis = {};
+  function visOf(el){
+    if (!el) return false;
+    if (el.id === "mshReader") return !el.hidden;
+    return !!(el.classList && el.classList.contains("active"));
+  }
+  function checkRead(id){
+    var el = $(id); if (!el) return;
+    var v = visOf(el), was = !!readVis[id];
+    readVis[id] = v;
+    if (v && !was) krLog("read", 1);
+  }
+  function initReadWatch(){
+    ["view-quran", "view-mushaf", "mshReader"].forEach(function(id){
+      var el = $(id); if (!el) return;
+      readVis[id] = visOf(el);
+      try {
+        var mo = new MutationObserver(function(){ checkRead(id); });
+        mo.observe(el, { attributes: true, attributeFilter: ["class", "hidden", "style"] });
+      } catch(e){}
+    });
+  }
+
+  /* ================= سنتك مع القرآن (recap) ================= */
+  function inPeriod(key, mode, refKey){
+    if (mode === "all") return true;
+    if (mode === "year") return key.slice(0, 4) === refKey.slice(0, 4);
+    return key.slice(0, 7) === refKey.slice(0, 7);
+  }
+  function longestStreakFromKeys(keys){
+    var set = {}, arr = [];
+    (keys || []).forEach(function(k){
+      var n = normKey(k);
+      if (n && !set[n]){ set[n] = 1; arr.push(n); }
+    });
+    arr.sort();
+    var best = 0, run = 0, prev = null;
+    arr.forEach(function(k){
+      if (prev){
+        var a = new Date(prev + "T12:00:00"), b = new Date(k + "T12:00:00");
+        run = (Math.round((b - a) / 86400000) === 1) ? run + 1 : 1;
+      } else run = 1;
+      if (run > best) best = run;
+      prev = k;
+    });
+    return best;
+  }
+  function fmtListen(sec){
+    sec = Math.max(0, Math.round(sec || 0));
+    if (sec < 60) return "أقل من دقيقة";
+    var h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+    if (m === 60){ h++; m = 0; }
+    if (h && m) return arN(h) + " ساعة و" + arN(m) + " دقيقة";
+    if (h) return arN(h) + " ساعة";
+    return arN(m) + " دقيقة";
+  }
+  function collectStats(mode){
+    var ref = dayKey(new Date());
+    var L = loadLog(), act = lsG("kr_act", {}), w = lsG("kr_wird", null);
+    var days = {}, listen = 0, read = 0, azkar = 0, salawat = 0, any = false;
+    Object.keys(L).forEach(function(k){
+      var nk = normKey(k); if (!nk) return;
+      var d = L[k] || {};
+      var tot = (d.listen || 0) + (d.read || 0) + (d.azkar || 0) + (d.salawat || 0);
+      if (tot > 0) days[nk] = 1;
+      if (inPeriod(nk, mode, ref)){
+        listen += d.listen || 0; read += d.read || 0;
+        azkar += d.azkar || 0; salawat += d.salawat || 0;
+        if (tot > 0) any = true;
+      }
+    });
+    if (act && typeof act === "object"){
+      Object.keys(act).forEach(function(k){
+        var nk = normKey(k); if (!nk) return;
+        days[nk] = 1;
+        if (inPeriod(nk, mode, ref)) any = true;
+      });
+    }
+    /* salawat also live in kr_wird days (Friday card counter) */
+    if (w && w.days && typeof w.days === "object"){
+      Object.keys(w.days).forEach(function(k){
+        var nk = normKey(k); if (!nk) return;
+        if (inPeriod(nk, mode, ref)) salawat += (w.days[k] && w.days[k].salawat) || 0;
+      });
+    }
+    var activeInPeriod = 0;
+    Object.keys(days).forEach(function(k){ if (inPeriod(k, mode, ref)) activeInPeriod++; });
+    return {
+      activeDays: activeInPeriod, listen: listen, read: read, azkar: azkar,
+      salawat: salawat, streak: longestStreakFromKeys(Object.keys(days)), any: any
+    };
+  }
+  var yrMode = "year";
+  function setTxt(id, v){ var el = $(id); if (el) el.textContent = v; }
+  function renderYear(){
+    if (!$("yrStats")) return;
+    var st = collectStats(yrMode);
+    var empty = $("yrEmpty"), wrap = $("yrWrap");
+    var isEmpty = !st.any && st.activeDays === 0;
+    if (empty) empty.style.display = isEmpty ? "" : "none";
+    if (wrap) wrap.style.display = isEmpty ? "none" : "";
+    if (isEmpty) return;
+    setTxt("yrDays", arN(st.activeDays));
+    setTxt("yrListen", fmtListen(st.listen));
+    setTxt("yrRead", arN(st.read));
+    setTxt("yrAzkar", arN(st.azkar));
+    setTxt("yrSalawat", arN(st.salawat));
+    setTxt("yrStreak", arN(st.streak));
+  }
+  function shareYear(){
+    var st = collectStats(yrMode);
+    var lbl = yrMode === "month" ? "هذا الشهر" : (yrMode === "year" ? "هذا العام" : "منذ البداية");
+    var text = "سنتك مع القرآن في «خير رفيق» 📖 (" + lbl + ") أيام النشاط: " + arN(st.activeDays)
+      + " • وقت الاستماع: " + fmtListen(st.listen)
+      + " • جلسات القراءة: " + arN(st.read)
+      + " • الأذكار والتسابيح: " + arN(st.azkar)
+      + " • الصلوات على النبي ﷺ: " + arN(st.salawat)
+      + " • أطول سلسلة التزام: " + arN(st.streak) + " يوم 🔥";
+    try {
+      if (typeof shareCard === "function"){ shareCard({ text: text, ref: "بطاقتي — سنتك مع القرآن", font: 40 }); return; }
+    } catch(e){}
+    say("المشاركة غير متاحة حاليًا");
+  }
+
+  /* ================= اسأل المصحف (local thematic index) ================= */
+  var ASK_INDEX = [
+    { q: "ما الذي يعينني على الصبر على البلاء؟", topic: "الصبر", refs: [[2,153,153],[2,155,157]], note: "الاستعانة بالصبر والصلاة، وبشارة الصابرين عند المصيبة." },
+    { q: "ماذا يحدث إذا شكرت الله على نعمه؟", topic: "الشكر", refs: [[14,7,7],[2,152,152]], note: "وعد الله الشاكرين بالزيادة، وربط الذكر والشكر بالذكر منه سبحانه." },
+    { q: "أنا قلق على رزقي، ماذا يقول القرآن؟", topic: "الرزق", refs: [[65,2,3],[51,58,58]], note: "التقوى مفتاح المخرج والرزق من حيث لا يحتسب العبد، والله هو الرزاق." },
+    { q: "أشعر بالهم وضيق الصدر، ما العلاج في القرآن؟", topic: "الهم والحزن", refs: [[94,5,6],[3,139,139]], note: "مع العسر يسرا، ونهيٌ عن الوهن والحزن للمؤمنين." },
+    { q: "أذنبت كثيرًا، هل يقبل الله توبتي؟", topic: "التوبة", refs: [[66,8,8],[25,70,71]], note: "دعوة إلى توبة نصوح، وأن التائب الصادق تُبدَّل سيئاته حسنات." },
+    { q: "ما حق الوالدين عليّ في القرآن؟", topic: "بر الوالدين", refs: [[17,23,24],[46,15,15]], note: "الإحسان إلى الوالدين مقرون بعبادة الله، وخفض جناح الرحمة لهما." },
+    { q: "لماذا نصلي؟ وما أثر الصلاة؟", topic: "الصلاة", refs: [[29,45,45],[11,114,114]], note: "الصلاة تنهى عن الفحشاء والمنكر، والحسنات يُذهبن السيئات." },
+    { q: "ما ثمرة ذكر الله؟", topic: "الذكر", refs: [[13,28,28],[33,41,42]], note: "بذكر الله تطمئن القلوب، والأمر بالإكثار من الذكر والتسبيح." },
+    { q: "ما نعيم الجنة الذي وعد الله به المؤمنين؟", topic: "الجنة", refs: [[18,107,108],[9,72,72]], note: "جنات الفردوس نزلًا خالدين فيها، ورضوان الله أكبر النعيم." },
+    { q: "كيف حذّر القرآن من النار؟", topic: "النار", refs: [[66,6,6],[25,65,66]], note: "وقاية النفس والأهل من النار، ووصف عذاب جهنم للتحذير والاعتبار." },
+    { q: "ماذا يقول القرآن عن الموت؟", topic: "الموت", refs: [[3,185,185],[67,2,2]], note: "كل نفس ذائقة الموت، والحياة والموت ابتلاء ليظهر أحسن العمل." },
+    { q: "ما الذي يحدث بعد الموت وفي البرزخ؟", topic: "القبر", refs: [[40,45,46],[102,1,2]], note: "من أشهر ما يُستدل به على حال البرزخ: عرض آل فرعون على النار غدوًا وعشيًا." },
+    { q: "كيف يصف القرآن أهوال يوم القيامة؟", topic: "يوم القيامة", refs: [[22,1,2],[99,6,8]], note: "زلزلة الساعة شيء عظيم، ويومئذ يرى الناس أعمالهم ولو مثقال ذرة." },
+    { q: "هل يستجيب الله دعائي؟", topic: "الدعاء المستجاب", refs: [[2,186,186],[40,60,60]], note: "الله قريب مجيب دعوة الداعي، وأمر بالدعاء ووعد بالإجابة." },
+    { q: "ظلمني الناس، ماذا يقول القرآن عن الظالمين؟", topic: "الظلم", refs: [[14,42,42],[42,42,42]], note: "الله لا يغفل عن الظالمين وإن أمهلهم، والسبيل على من يظلم الناس." },
+    { q: "ما موقف القرآن من العدل بين الناس؟", topic: "العدل", refs: [[16,90,90],[5,8,8]], note: "الأمر بالعدل والإحسان، والعدل واجب ولو مع من نبغض لأنه أقرب للتقوى." },
+    { q: "ما مدى رحمة الله بعباده؟", topic: "الرحمة", refs: [[7,156,156],[21,107,107]], note: "رحمة الله وسعت كل شيء، والنبي ﷺ رحمة للعالمين." },
+    { q: "ذنوبي كثيرة، هل يغفر الله لي؟", topic: "المغفرة", refs: [[39,53,53],[3,135,135]], note: "نهيٌ عن القنوط من رحمة الله، فهو يغفر الذنوب جميعًا لمن تاب واستغفر." },
+    { q: "كيف أتوكل على الله حق التوكل؟", topic: "التوكل", refs: [[3,159,159],[65,3,3]], note: "العزم ثم التوكل، ومن يتوكل على الله فهو حسبه." },
+    { q: "ما ثواب من خاف مقام ربه؟", topic: "الخوف من الله", refs: [[55,46,46],[79,40,41]], note: "لمن خاف مقام ربه جنتان، ونهي النفس عن الهوى ثوابه الجنة." },
+    { q: "ما فضل قراءة القرآن وتدبره؟", topic: "فضل قراءة القرآن", refs: [[35,29,30],[73,20,20]], note: "تلاوة الكتاب تجارة لن تبور، والأمر بقراءة ما تيسّر من القرآن." },
+    { q: "لماذا نقرأ سورة الكهف يوم الجمعة؟", topic: "سورة الكهف يوم الجمعة", refs: [[18,9,10],[18,110,110]], note: "فضل قراءتها يوم الجمعة ثابت في السنة النبوية، وهذه آيات من السورة نفسها." },
+    { q: "ما فضل ليلة القدر؟", topic: "ليلة القدر", refs: [[97,1,5],[44,3,4]], note: "ليلة خير من ألف شهر، أُنزل فيها القرآن، تتنزل فيها الملائكة والروح." },
+    { q: "ما فضل الاستغفار وثمرته؟", topic: "الاستغفار", refs: [[71,10,12],[11,52,52]], note: "الاستغفار باب للمغفرة والرزق والمطر والقوة والمتاع الحسن." }
+  ];
+  var askQ = null, askTF = null, askStarted = false, askFilter = "";
+  function surahName(s){
+    try { if (typeof SURAHS !== "undefined" && SURAHS[s - 1]) return SURAHS[s - 1][0]; } catch(e){}
+    return "سورة رقم " + s;
+  }
+  function surahBase(Q, s){
+    var b = 0;
+    for (var i = 0; i < s - 1; i++) b += (Q.s[i] || []).length;
+    return b;
+  }
+  function validRefs(Q, refs){
+    var out = [];
+    (refs || []).forEach(function(r){
+      if (!r) return;
+      var s = r[0], f = r[1], t = r[2];
+      if (Q && Q.s && Q.s[s - 1] && f >= 1 && t >= f && t <= Q.s[s - 1].length) out.push(r);
+    });
+    return out;
+  }
+  function loadAskData(){
+    if (askStarted) return;
+    askStarted = true;
+    var ld = $("askLoad"); if (ld) ld.style.display = "";
+    try {
+      if (typeof loadQuranText === "function"){
+        loadQuranText().then(function(Q){ askQ = Q; var l2 = $("askLoad"); if (l2) l2.style.display = "none"; renderAsk(); })
+          .catch(function(){ var l2 = $("askLoad"); if (l2) l2.textContent = "تعذّر تحميل نصوص القرآن — تحقق من الاتصال وحاول مجددًا."; });
+      }
+      if (typeof loadTafsir === "function"){
+        loadTafsir().then(function(TF){ if (Array.isArray(TF)) askTF = TF; renderAsk(); }).catch(function(){});
+      }
+    } catch(e){}
+  }
+  function entryMatches(e, f){
+    if (!f) return true;
+    return (e.q.indexOf(f) >= 0) || (e.topic.indexOf(f) >= 0) || (e.note.indexOf(f) >= 0);
+  }
+  function renderAskChips(){
+    var box = $("askChips"); if (!box) return;
+    var h = "";
+    ASK_INDEX.forEach(function(e){
+      h += '<button class="chipbtn" type="button" data-ask-topic="' + esc(e.topic) + '">' + esc(e.topic) + "</button>";
+    });
+    box.innerHTML = h;
+  }
+  function renderAsk(){
+    var box = $("askResults"); if (!box) return;
+    if (!askQ){
+      if (askStarted) return; /* loading note is showing */
+      box.innerHTML = '<p class="muted">اختر موضوعًا أو اكتب سؤالك لعرض الآيات.</p>';
+      return;
+    }
+    var f = (askFilter || "").trim();
+    var shown = 0, h = "";
+    ASK_INDEX.forEach(function(e){
+      if (!entryMatches(e, f)) return;
+      var refs = validRefs(askQ, e.refs);
+      if (!refs.length) return;
+      shown++;
+      h += '<div class="card" style="margin-bottom:12px">';
+      h += '<p style="font-weight:800; margin:0 0 4px">❓ ' + esc(e.q) + "</p>";
+      h += '<p class="muted" style="margin:0 0 6px">' + esc(e.note) + "</p>";
+      refs.forEach(function(r){
+        var s = r[0], from = r[1], to = r[2], base = surahBase(askQ, s);
+        h += '<p class="ask-ref">📖 سورة ' + esc(surahName(s)) + " — " + (from === to ? ("الآية " + arN(from)) : ("الآيات " + arN(from) + "–" + arN(to))) + "</p>";
+        var txt = "";
+        for (var a = from; a <= to; a++) txt += esc(askQ.s[s - 1][a - 1]) + " ﴿" + arN(a) + "﴾ ";
+        h += '<p class="ask-ayah">' + txt + "</p>";
+        if (askTF){
+          for (var a2 = from; a2 <= to; a2++){
+            var tf = askTF[base + a2 - 1];
+            if (tf) h += '<p class="ask-taf"><b>التفسير الميسّر — الآية ' + arN(a2) + ":</b> " + esc(tf) + "</p>";
+          }
+        }
+        h += '<button class="btn" type="button" data-ask-open="' + s + '" style="padding:6px 12px; margin-top:4px">📖 افتح السورة في المصحف</button>';
+      });
+      h += '<p class="muted" style="margin:10px 0 0; font-size:12.5px">المصدر: القرآن الكريم' + (askTF ? " — التفسير: الميسّر" : "") + "</p>";
+      h += "</div>";
+    });
+    box.innerHTML = shown ? h : '<p class="muted">لا توجد نتائج مطابقة — جرّب كلمة أخرى أو اختر من الموضوعات بالأعلى.</p>';
+  }
+  function openSurahSafe(s){
+    try { if (typeof openSurah === "function"){ openSurah(s); return; } } catch(e){}
+    goSafe("quran");
+  }
+
+  /* ---------------- delegated clicks ---------------- */
+  document.addEventListener("click", function(e){
+    if (!e.target || !e.target.closest) return;
+    /* azkar counter buttons (الأذكار + حصن المسلم cards) */
+    var cb = e.target.closest(".cnt-btn");
+    if (cb && cb.closest && cb.closest(".dhikr")){
+      if (!/✓ تم/.test(cb.textContent || "")) krLog("azkar", 1);
+    }
+    /* tasbih circle: dhikr tap (+ salawat when the salawat dhikr is selected) */
+    if (e.target.closest("#tasbihBtn")){
+      krLog("azkar", 1);
+      var cur = $("tasbihCur");
+      if (cur && /صَلِّ|مُحَمَّد/.test(cur.textContent || "")) krLog("salawat", 1);
+    }
+    var ao = e.target.closest("[data-ask-open]");
+    if (ao){ openSurahSafe(parseInt(ao.getAttribute("data-ask-open"), 10)); return; }
+    var at = e.target.closest("[data-ask-topic]");
+    if (at){
+      askFilter = at.getAttribute("data-ask-topic") || "";
+      var inp = $("askQ"); if (inp) inp.value = askFilter;
+      var chips = document.querySelectorAll("[data-ask-topic]");
+      for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("on", chips[i] === at);
+      loadAskData(); renderAsk();
+      return;
+    }
+    if (e.target.closest('[data-goto="year"]')) setTimeout(renderYear, 60);
+    if (e.target.closest('[data-goto="ask"]')){ loadAskData(); setTimeout(renderAsk, 60); }
+  });
+
+  /* ---------------- boot ---------------- */
+  function boot(){
+    renderAskChips();
+    renderYear();
+    initReadWatch();
+    setInterval(listenTick, 15000);
+    var chips = document.querySelectorAll("[data-yr-period]");
+    for (var i = 0; i < chips.length; i++){
+      chips[i].addEventListener("click", function(){
+        yrMode = this.getAttribute("data-yr-period") || "year";
+        var cs = document.querySelectorAll("[data-yr-period]");
+        for (var j = 0; j < cs.length; j++) cs[j].classList.toggle("on", cs[j] === this);
+        renderYear();
+      });
+    }
+    var sh = $("yrShare"); if (sh) sh.addEventListener("click", shareYear);
+    var inp = $("askQ");
+    if (inp) inp.addEventListener("input", function(){
+      askFilter = inp.value || "";
+      var cs2 = document.querySelectorAll("[data-ask-topic]");
+      for (var k = 0; k < cs2.length; k++) cs2[k].classList.toggle("on", cs2[k].getAttribute("data-ask-topic") === askFilter.trim());
+      loadAskData(); renderAsk();
+    });
+    setInterval(renderYear, 60000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  /* test hooks (used by the staging smoke test only) */
+  window.KR_WAVE_B1 = {
+    ASK_INDEX: ASK_INDEX, emptyDay: emptyDay, addToLog: addToLog,
+    normKey: normKey, inPeriod: inPeriod, longestStreakFromKeys: longestStreakFromKeys,
+    fmtListen: fmtListen, validRefs: validRefs, entryMatches: entryMatches, krLog: krLog
   };
 })();
 </script>
