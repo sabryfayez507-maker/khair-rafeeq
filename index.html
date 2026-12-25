@@ -1803,7 +1803,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.19";
+    var APP_VERSION = "3.20";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -6034,14 +6034,42 @@ var LIVE = null, liveRadioIdx = -1;
 var LIVE_BUNDLED = {
   "updated": "2026-12-25",
   "channels": [
-    {"id": "makkah", "name": "الحرم المكي الشريف", "sub": "قناة القرآن الكريم — هيئة الإذاعة والتلفزيون السعودية", "hls": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8", "icon": "🕋"},
-    {"id": "madinah", "name": "المسجد النبوي الشريف", "sub": "قناة السنة النبوية — هيئة الإذاعة والتلفزيون السعودية", "hls": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8", "icon": "🕌"},
-    {"id": "hayah", "name": "دولة التلاوة — قناة الحياة", "sub": "حلقات «دولة التلاوة» على قناة الحياة: الجمعة والسبت ٩:٠٠ مساءً بتوقيت القاهرة", "hls": null, "fallback": "tilawa"}
+    {
+      "id": "makkah",
+      "name": "الحرم المكي الشريف",
+      "sub": "قناة القرآن الكريم — هيئة الإذاعة والتلفزيون السعودية",
+      "hls": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+      "icon": "🕋"
+    },
+    {
+      "id": "madinah",
+      "name": "المسجد النبوي الشريف",
+      "sub": "قناة السنة النبوية — هيئة الإذاعة والتلفزيون السعودية",
+      "hls": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
+      "icon": "🕌"
+    },
+    {
+      "id": "hayah",
+      "name": "دولة التلاوة — قناة الحياة",
+      "sub": "حلقات «دولة التلاوة» على قناة الحياة: الجمعة والسبت ٩:٠٠ مساءً بتوقيت القاهرة",
+      "hls": null,
+      "fallback": "tilawa",
+      "yt": "UWMBwiX1CEY"
+    }
   ],
   "radios": [
-    {"name": "إذاعة القرآن الكريم — السعودية", "url": "https://stream.radiojar.com/0tpy1h0kxtzuv"},
-    {"name": "إذاعة القرآن الكريم — القاهرة", "url": "https://stream.radiojar.com/8s5u5tpdtwzuv"},
-    {"name": "إذاعة القرآن الكريم — مكة المكرمة", "url": "https://stream.radiojar.com/4wqre23fytzuv"}
+    {
+      "name": "إذاعة القرآن الكريم — السعودية",
+      "url": "https://stream.radiojar.com/0tpy1h0kxtzuv"
+    },
+    {
+      "name": "إذاعة القرآن الكريم — القاهرة",
+      "url": "https://stream.radiojar.com/8s5u5tpdtwzuv"
+    },
+    {
+      "name": "إذاعة القرآن الكريم — مكة المكرمة",
+      "url": "https://stream.radiojar.com/4wqre23fytzuv"
+    }
   ]
 };
 function liveLoad(){
@@ -6055,6 +6083,18 @@ function liveLoad(){
 function stopLiveVideo(){
   var v = $("liveVideo");
   if (v){ try { v.pause(); } catch (e) {} v.removeAttribute("src"); try { v.load(); } catch (e) {} }
+}
+function openLiveYt(ch){
+  var f = $("ytPlayer"); if (!f) return;
+  if (playCtx.mode === "radio") hidePlayer();
+  f.src = "https://www.youtube.com/embed/" + ch.yt + "?rel=0&autoplay=1";
+  var pb = $("playerBack");
+  if (pb){ pb.setAttribute("data-goto", "live"); pb.textContent = "→ رجوع إلى البث المباشر"; }
+  var t = document.querySelector("#view-player #playerTitle");
+  if (t) t.textContent = "دولة التلاوة — بث مباشر الآن";
+  var link = $("playerYtLink");
+  if (link) link.href = "https://www.youtube.com/watch?v=" + ch.yt;
+  go("player");
 }
 function openLivePlayer(ch){
   var v = $("liveVideo"); if (!v) return;
@@ -6087,7 +6127,7 @@ function liveRender(){
     grow.appendChild(sk); grow.appendChild(ct);
     card.appendChild(grow);
     var side = document.createElement("span");
-    if (ch.hls){
+    if (ch.hls || ch.yt){
       side.innerHTML = '<span class="live-badge"><span class="live-dot"></span>مباشر</span>';
     } else {
       side.innerHTML = '<span class="live-soon">الجمعة والسبت ٩ م</span>';
@@ -6095,7 +6135,8 @@ function liveRender(){
     card.appendChild(side);
     var act = function(){
       if (ch.hls) openLivePlayer(ch);
-      else { toast("قناة الحياة لا توفّر بثًا مباشرًا يعمل داخل التطبيقات — الحلقات المسجلة متاحة في قسم «دولة التلاوة»"); go("tilawa"); }
+      else if (ch.yt) openLiveYt(ch);
+      else { toast("حلقات «دولة التلاوة» تُبث على قناة الحياة الجمعة والسبت ٩:٠٠ مساءً بتوقيت القاهرة — ويظهر البث هنا وقت إذاعته"); go("tilawa"); }
     };
     card.addEventListener("click", act);
     card.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); act(); } });
