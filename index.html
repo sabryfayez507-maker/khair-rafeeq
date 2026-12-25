@@ -435,6 +435,30 @@
       .mushaf-jump{ display:flex; gap:6px; align-items:center; }
       .mushaf-jump input{ width:76px; text-align:center; padding:9px; border-radius:10px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font-weight:700; }
 
+
+      /* ---------- v3.0 features ---------- */
+      .rep-row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+      .rep-row label{ font-size:13px; font-weight:700; opacity:.92; }
+      .rep-row select{ padding:7px 10px; border-radius:10px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; font-weight:700; }
+      .rep-row select option{ color:#111; }
+      .rep-chip{ padding:8px 14px; border-radius:99px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; font-weight:800; cursor:pointer; }
+      .rep-chip.on{ background:var(--gold); color:#231a00; border-color:var(--gold); }
+      .fav-star{ background:none; border:none; font-size:21px; cursor:pointer; padding:6px; line-height:1; }
+      .reader-actions{ display:flex; gap:8px; flex-wrap:wrap; margin:0 0 10px; }
+      .daily-grid{ display:grid; gap:12px; margin-bottom:14px; }
+      @media (min-width:760px){ .daily-grid{ grid-template-columns:1fr 1fr; } }
+      .daily-card .txt{ font-family:"Amiri Quran","Amiri",serif; font-size:20px; line-height:2; }
+      .daily-card .ref{ font-weight:800; color:var(--brand); margin-top:6px; }
+      .mini-actions{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+      .fav-item, .dl-item, .dua-item, .lesson-item{ border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:10px; background:var(--card); }
+      .dua-item .txt{ font-family:"Amiri Quran","Amiri",serif; font-size:19px; line-height:2.1; }
+      .lesson-item h3{ margin:0 0 6px; font-size:16.5px; }
+      .lesson-item p{ margin:0; line-height:1.9; }
+      .occ-chip{ padding:9px 14px; border-radius:99px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font-weight:800; cursor:pointer; }
+      .occ-chip.on{ background:var(--brand-2); color:#fff; border-color:var(--brand-2); }
+      .tilawa-tile img{ transition:transform .3s; }
+      .tilawa-tile:active img{ transform:scale(1.02); }
+
       /* ---------- Audio player bar ---------- */
       .player{
         position:fixed; right:10px; left:10px; z-index:55;
@@ -758,7 +782,35 @@
           <p class="center" style="margin:10px 0 0"><button class="mini-btn" id="shareHadithBtn" type="button">🖼️ <span data-i18n="shareImg">مشاركة كصورة</span></button></p>
         </div>
 
-        <h2 class="sec-title"><span class="bar"></span>أقسام التطبيق</h2>
+        
+        <div class="card" id="streakCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
+          <span style="font-size:30px">🔥</span>
+          <div><div style="font-weight:800" id="streakTitle">سلسلة التزامك: ٠ يوم</div>
+          <div class="muted" id="streakSub" style="font-size:13.5px">افتح المصحف أو الأذكار كل يوم عشان تحافظ على السلسلة.</div></div>
+        </div>
+        <div class="daily-grid">
+          <div class="card daily-card" style="margin:0">
+            <p style="font-weight:800; margin:0 0 6px">🌤️ آية اليوم</p>
+            <div class="txt" id="dailyAyahTxt">…</div>
+            <div class="ref" id="dailyAyahRef"></div>
+            <p class="muted" id="dailyAyahTaf" style="margin:6px 0 0; line-height:1.9"></p>
+            <div class="mini-actions">
+              <button class="btn" type="button" id="dailyAyahPlay">▶ استماع</button>
+              <button class="btn" type="button" id="dailyAyahShare">🖼️ مشاركة كصورة</button>
+              <button class="btn" type="button" id="dailyAyahFav">⭐ حفظ</button>
+            </div>
+          </div>
+          <div class="card daily-card" style="margin:0">
+            <p style="font-weight:800; margin:0 0 6px">📜 حديث اليوم — من الأربعين النووية</p>
+            <div class="txt" id="dailyHadithTxt" style="font-family:'Amiri',serif">…</div>
+            <div class="ref" id="dailyHadithRef"></div>
+            <div class="mini-actions">
+              <button class="btn" type="button" id="dailyHadithShare">🖼️ مشاركة كصورة</button>
+              <button class="btn" type="button" id="dailyHadithFav">⭐ حفظ</button>
+            </div>
+          </div>
+        </div>
+<h2 class="sec-title"><span class="bar"></span>أقسام التطبيق</h2>
         <div class="grid2">
           <button class="tile" data-goto="reciters" type="button"><span class="ic">🎙️</span><span class="tt">القرّاء</span><div class="ds">اختر شيخك بالصورة والاسم — والضغط عليه يفتح المصحف بصوته</div></button>
           <button class="tile" data-goto="quran" type="button"><span class="ic">📖</span><span class="tt">المصحف الكامل</span><div class="ds">١١٤ سورة — قراءة واستماع</div></button>
@@ -768,7 +820,13 @@
           <button class="tile" data-goto="more" type="button"><span class="ic">🕋</span><span class="tt">القبلة ورمضان</span><div class="ds">اتجاه القبلة وعدّاد رمضان</div></button>
           <button class="tile" data-goto="seerah" type="button" style="grid-column:1/-1"><span class="ic">📜</span><span class="tt">السيرة النبوية</span><div class="ds">قراءة في ١٥ محطة + استماع بصوت المشاري والسويدان وعامر</div></button>
           <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1"><span class="ic">🎧</span><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></button>
-          <button class="tile" data-goto="tilawa" type="button" style="grid-column:1/-1"><span class="ic">🏆</span><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></button>
+          <button class="tile tilawa-tile" data-goto="tilawa" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img src="assets/tilawa-banner.jpg" alt="دولة التلاوة — البرنامج الأصلي" style="width:100%; height:158px; object-fit:cover; object-position:center 38%; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></span></button>
+          <button class="tile" data-goto="favs" type="button"><span class="ic">⭐</span><span class="tt">المفضلة والعلامات</span><div class="ds">سور وآيات وصفحات وأدعية حفظتها</div></button>
+          <button class="tile" data-goto="dua" type="button"><span class="ic">🤲</span><span class="tt">الأدعية</span><div class="ds">أدعية قرآنية بصوت قارئك + أدعية نبوية من حصن المسلم</div></button>
+          <button class="tile" data-goto="tajweed" type="button"><span class="ic">🌈</span><span class="tt">التجويد</span><div class="ds">أحكام التجويد ببساطة + المصحف الملوّن</div></button>
+          <button class="tile" data-goto="downloads" type="button"><span class="ic">⬇️</span><span class="tt">التنزيلات</span><div class="ds">سور نزّلتها للاستماع دون إنترنت</div></button>
+          <button class="tile" data-goto="cards" type="button"><span class="ic">🎉</span><span class="tt">بطاقات المناسبات</span><div class="ds">بطاقة تهنئة باسم من تحب — جمعة، رمضان، عيد…</div></button>
+
           <button class="tile" data-goto="search" type="button"><span class="ic">🔍</span><span class="tt" data-i18n="tSearch">البحث الشامل</span><div class="ds" data-i18n="tSearchD">في القرآن والأذكار وأدعية حصن المسلم</div></button>
           <button class="tile" data-goto="hisn" type="button"><span class="ic">🤲</span><span class="tt" data-i18n="tHisn">أدعية حصن المسلم</span><div class="ds" data-i18n="tHisnD">الأدعية والأذكار بالمناسبة — ١٣٥ بابًا</div></button>
           <button class="tile" data-goto="asma" type="button"><span class="ic">✨</span><span class="tt" data-i18n="tAsma">أسماء الله الحسنى</span><div class="ds" data-i18n="tAsmaD">الأسماء التسعة والتسعون ومعانيها</div></button>
@@ -845,6 +903,12 @@
             <button class="btn" id="fontMinus" type="button" aria-label="تصغير الخط">A−</button>
             <button class="btn" id="fontPlus" type="button" aria-label="تكبير الخط">A+</button>
           </div>
+          <div class="reader-actions">
+            <button class="btn" id="favSurahBtn" type="button">☆ مفضلة</button>
+            <button class="btn" id="hifzChip" type="button">📗 الحفظ: لم أبدأ</button>
+            <button class="btn" id="dlSurahBtn" type="button">⬇️ تنزيل السورة</button>
+            <button class="btn" id="ayahVideoBtn" type="button">🎬 فيديو الآية الأولى</button>
+          </div>
           <div class="reader-head">
             <label style="font-weight:700; font-size:14px">القارئ:
               <select id="reciterSel2">
@@ -915,9 +979,61 @@
             <button type="button" class="btn" id="mshPrev">الصفحة السابقة</button>
             <span class="mushaf-jump"><input id="mshJump" type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة"><button type="button" class="btn" id="mshGo">اذهب</button></span>
             <button type="button" class="btn" id="mshNext">الصفحة التالية</button>
+            <button type="button" class="btn" id="mshBookmark">⭐ علامة هنا</button>
           </div>
           <p class="muted" style="text-align:center; margin:10px 0 0">اسحب بإصبعك يمينًا أو يسارًا لتقليب الصفحات — وآخر صفحة وقفت عندها بتتحفظ لوحدها.</p>
         </div>
+      </section>
+
+      <!-- ================= FAVORITES ================= -->
+      <section class="view" id="view-favs">
+        <h2 class="sec-title"><span class="bar"></span>⭐ المفضلة والعلامات</h2>
+        <div id="favBox"></div>
+      </section>
+
+      <!-- ================= DUA LIBRARY ================= -->
+      <section class="view" id="view-dua">
+        <h2 class="sec-title"><span class="bar"></span>🤲 الأدعية</h2>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 4px">أدعية من القرآن الكريم</p>
+          <p class="muted" style="margin:0">استمع لأي دعاء بصوت القارئ الحالي، أو احفظه في مفضلتك.</p>
+        </div>
+        <div id="duaQuranBox"></div>
+        <div class="card" style="margin:14px 0 12px">
+          <p style="font-weight:800; margin:0 0 4px">أدعية نبوية — من حصن المسلم</p>
+          <p class="muted" style="margin:0">أبواب مختارة من «حصن المسلم» بنصها الكامل.</p>
+        </div>
+        <div id="duaHisnBox"></div>
+      </section>
+
+      <!-- ================= DOWNLOADS ================= -->
+      <section class="view" id="view-downloads">
+        <h2 class="sec-title"><span class="bar"></span>⬇️ التنزيلات — استماع دون إنترنت</h2>
+        <div class="card" style="margin-bottom:12px">
+          <p class="muted" style="margin:0">نزّل أي سورة من صفحة المصحف (زرار «تنزيل السورة» وانت فاتح السورة) بصوت القارئ المختار، وهتشتغل بعد كده من هنا من غير إنترنت. <span id="dlTotal"></span></p>
+        </div>
+        <div id="dlBox"></div>
+      </section>
+
+      <!-- ================= OCCASION CARDS ================= -->
+      <section class="view" id="view-cards">
+        <h2 class="sec-title"><span class="bar"></span>🎉 بطاقات المناسبات</h2>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 8px">اختر المناسبة واكتب الاسم</p>
+          <div id="occRow" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px"></div>
+          <input type="text" id="occName" placeholder="اسم من تحب (اختياري)" style="width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:700; margin-bottom:12px" />
+          <button class="btn gold" id="occMake" type="button" style="width:100%; justify-content:center">🖼️ اعمل البطاقة</button>
+        </div>
+      </section>
+
+      <!-- ================= TAJWEED ================= -->
+      <section class="view" id="view-tajweed">
+        <h2 class="sec-title"><span class="bar"></span>🌈 التجويد — أحكام مبسطة</h2>
+        <div class="card" style="margin-bottom:12px">
+          <p style="margin:0 0 10px; line-height:1.9">التجويد هو إعطاء كل حرف حقه في النطق. دي أهم الأحكام اللي هتقابلك وانت بتقرأ، وبعدها جرّب المصحف الملوّن وشوف الألوان على الصفحات بنفسك.</p>
+          <button class="btn gold" id="openTajweedMushaf" type="button" style="width:100%; justify-content:center">🌈 افتح المصحف بتجويد ملوّن</button>
+        </div>
+        <div id="tajweedBox"></div>
       </section>
 
       <!-- ================= RECITERS GALLERY ================= -->
@@ -1047,6 +1163,7 @@
       <!-- ================= DAWLAT AL-TILAWA ================= -->
       <section class="view" id="view-tilawa">
         <h2 class="sec-title"><span class="bar"></span>🏆 دولة التلاوة</h2>
+        <div style="text-align:center; margin-bottom:14px"><img src="assets/tilawa-poster.jpg" alt="دولة التلاوة" style="width:min(320px, 84vw); border-radius:18px; box-shadow:0 8px 26px rgba(0,0,0,.3)"></div>
         <div class="card" style="margin-bottom:14px">
           <p class="muted" style="margin:0">برنامج «دولة التلاوة» — مسابقة اكتشاف أجمل الأصوات في ترتيل القرآن الكريم وتجويده وإحياء المدرسة المصرية في التلاوة، من قناة الحياة الرسمية. اضغط أي حلقة لمشاهدتها هنا داخل التطبيق، وتُحدَّث هذه القائمة تلقائيًا عند فتح التطبيق كلما نزلت حلقة جديدة.</p>
         </div>
@@ -1175,6 +1292,23 @@
           <p style="font-weight:800; margin:0 0 4px">🌙 <span data-i18n="ramPlanT">خطة ختمة رمضان — ٣٠ يومًا</span></p>
           <p class="muted" style="margin:0 0 10px" data-i18n="ramPlanD">جزء كل يوم تختم بها المصحف في الشهر. تعليم اليوم يرفع تقدّم ختمتك أعلاه تلقائيًا، وتظهر الخطة أيضًا على الرئيسية طوال رمضان.</p>
           <div id="ramPlanList"></div>
+        </div>
+      
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 4px">🎯 مخطط الختمة — حدّد هدفك</p>
+          <p class="muted" id="planOut" style="margin:0 0 10px">…</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+            <label style="font-weight:700; font-size:14px">أختم المصحف في:
+              <select id="planDaysSel" style="padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-weight:700">
+                <option value="30">٣٠ يومًا</option>
+                <option value="60">٦٠ يومًا</option>
+                <option value="90">٩٠ يومًا</option>
+                <option value="180">٦ شهور</option>
+                <option value="365">سنة</option>
+              </select>
+            </label>
+            <button class="btn primary" id="planSetBtn" type="button">ابدأ الخطة</button>
+          </div>
         </div>
       </section>
 
@@ -1357,6 +1491,11 @@
           <span class="time" id="timeDur">٠:٠٠</span>
           <button class="skip" id="seekFwd" type="button" aria-label="تقديم ١٠ ثوانٍ"><span class="arr">↻</span><span>١٠</span></button>
         </div>
+        <div class="rep-row">
+          <label for="repAyahSel">🔁 تكرار الآية:</label>
+          <select id="repAyahSel"><option value="0">بدون</option><option value="3">٣ مرات</option><option value="5">٥ مرات</option><option value="10">١٠ مرات</option></select>
+          <button class="rep-chip" id="repSurahBtn" type="button">🔁 تكرار السورة: لا</button>
+        </div>
       </div>
     </div>
 
@@ -1458,7 +1597,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "2.8";
+    var APP_VERSION = "3.0";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -1697,6 +1836,7 @@
       var btns = document.querySelectorAll("[data-nav]");
       for (var j=0;j<btns.length;j++) btns[j].classList.toggle("on", btns[j].getAttribute("data-nav") === view);
       window.scrollTo({ top:0, behavior:"smooth" });
+      try { krLogAct(view); } catch(e){}
     }
     document.querySelectorAll("[data-nav]").forEach(function(b){
       b.addEventListener("click", function(){ go(b.getAttribute("data-nav")); });
@@ -2028,7 +2168,7 @@
         return;
       }
       playCtx = { mode:"full", surah:n, ayahs:[], idx:0 };
-      audio.src = r.full + pad3(n) + ".mp3";
+      audio.src = krFullSrc(r, n);
       audio.play().catch(function(){ toast("تعذّر تشغيل الصوت — تحقق من الاتصال"); });
       showPlayer("سورة " + SURAHS[n-1][0], "تلاوة كاملة — " + r.name);
       markPlayingAyah(-1);
@@ -2059,8 +2199,8 @@
       });
     }
     audio.addEventListener("ended", function(){
-      if (playCtx.mode === "ayah") playFromAyah(playCtx.ayahs, playCtx.idx + 1, playCtx.surah);
-      else if (playCtx.mode === "full"){ hidePlayer(); toast("انتهت التلاوة — تقبل الله"); }
+      if (playCtx.mode === "ayah") krAyahEnded();
+      else if (playCtx.mode === "full"){ krFullEnded(); }
       else if (playCtx.mode === "seerah"){
         var S = SEERAH_AUDIO[playCtx.sheikh];
         if (S && playCtx.idx + 1 < S.eps.length) playSeerahEp(playCtx.sheikh, playCtx.idx + 1);
@@ -2128,6 +2268,12 @@
           '<span class="surah-num"><span>'+ toArDigits(n) +'</span></span>' +
           '<span class="nm">سورة ' + s[0] + '</span>' +
           '<span class="meta">' + s[2] + '<br>' + toArDigits(s[1]) + ' آية' + (avail ? '' : '<br><span style="color:var(--danger); font-weight:700">غير متاحة لهذا القارئ</span>') + '</span>';
+        var star = document.createElement("button");
+        star.type = "button"; star.className = "fav-star";
+        star.textContent = (window.krIsFavSurah && krIsFavSurah(n)) ? "⭐" : "☆";
+        star.setAttribute("aria-label", "حفظ في المفضلة");
+        (function(nn, st){ st.addEventListener("click", function(e){ e.stopPropagation(); krToggleFavSurah(nn); st.textContent = krIsFavSurah(nn) ? "⭐" : "☆"; }); })(n, star);
+        row.appendChild(star);
         var play = document.createElement("button");
         play.className = "play" + (avail ? "" : " unavail"); play.type = "button"; play.textContent = avail ? "▶" : "✕";
         play.setAttribute("aria-label", avail ? "استماع لسورة " + s[0] : "سورة " + s[0] + " غير متاحة بصوت " + RECITERS[reciterKey].name);
@@ -2152,7 +2298,7 @@
       btn.textContent = avail ? "▶ استماع للسورة كاملة" : "✕ غير متاحة بصوت هذا القارئ";
       btn.style.opacity = avail ? "" : ".55";
     }
-    function openSurah(n){
+    function openSurah(n){ try { setTimeout(function(){ krOnSurahOpen(n); }, 0); } catch(e){}
       currentSurah = n;
       updatePlayBtn();
       go("quran");
@@ -4729,5 +4875,461 @@
     }, 800);
     applyLang();
     </script>
-  </body>
+  
+<script>
+/* ================= v3.0 features ================= */
+function krTodayKey(){ var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+function krLogAct(view){
+  var map = { quran: "q", mushaf: "q", reciters: "q", azkar: "a", hisn: "a", dua: "d", wird: "w", tilawa: "s", seerah: "s" };
+  var k = map[view]; if (!k) return;
+  var act = lsGet("kr_act", {}); var t = krTodayKey();
+  if (!act[t]) act[t] = {};
+  act[t][k] = 1; lsSet("kr_act", act);
+  krRenderStreak();
+  if (view === "wird") krRenderPlan();
+}
+function krStreak(){
+  var act = lsGet("kr_act", {}); var n = 0; var d = new Date();
+  if (!act[krTodayKey()]) d.setDate(d.getDate() - 1);
+  while (true){
+    var key = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    if (act[key]){ n++; d.setDate(d.getDate() - 1); } else break;
+  }
+  return n;
+}
+function krRenderStreak(){
+  var t = document.getElementById("streakTitle"); if (!t) return;
+  var s = krStreak();
+  t.textContent = "سلسلة التزامك: " + toArDigits(s) + (s === 1 ? " يوم" : " يومًا");
+  var sub = document.getElementById("streakSub");
+  if (sub) sub.textContent = s >= 7 ? "ما شاء الله — أسبوع كامل من المواظبة، كمّل يا بطل." : (s >= 2 ? "جميل! حافظ على السلسلة بفتح المصحف أو الأذكار كل يوم." : "افتح المصحف أو الأذكار كل يوم عشان تحافظ على السلسلة.");
+}
+
+/* ---------- Favorites ---------- */
+function krFavs(){ return lsGet("kr_favs", { surahs: [], pages: [], duas: [], daily: [] }); }
+function krSaveFavs(f){ lsSet("kr_favs", f); }
+function krIsFavSurah(n){ return krFavs().surahs.indexOf(n) > -1; }
+function krToggleFavSurah(n){
+  var f = krFavs(); var i = f.surahs.indexOf(n);
+  if (i > -1){ f.surahs.splice(i, 1); toast("أُزيلت من المفضلة"); } else { f.surahs.push(n); toast("حُفظت في المفضلة ⭐"); }
+  krSaveFavs(f); krSyncReaderBtns();
+}
+function krToggleFavPage(p){
+  var f = krFavs(); var i = f.pages.indexOf(p);
+  if (i > -1){ f.pages.splice(i, 1); toast("أُزيلت العلامة"); } else { f.pages.push(p); toast("حُفظت علامة عند الصفحة " + toArDigits(p) + " ⭐"); }
+  krSaveFavs(f);
+}
+function krToggleFavDua(key){
+  var f = krFavs(); var i = f.duas.indexOf(key);
+  if (i > -1) f.duas.splice(i, 1); else f.duas.push(key);
+  krSaveFavs(f); return f.duas.indexOf(key) > -1;
+}
+function krToggleFavDaily(key){
+  var f = krFavs(); var i = f.daily.indexOf(key);
+  if (i > -1) f.daily.splice(i, 1); else f.daily.push(key);
+  krSaveFavs(f); return f.daily.indexOf(key) > -1;
+}
+function krRenderFavs(){
+  var box = document.getElementById("favBox"); if (!box) return;
+  var f = krFavs(); var out = "";
+  if (!f.surahs.length && !f.pages.length && !f.duas.length && !f.daily.length){
+    box.innerHTML = '<div class="card"><p class="muted" style="margin:0">لسه ما حفظتش حاجة. افتح أي سورة واضغط ☆، أو احفظ علامة في المصحف بالصفحات، أو ⭐ من الأدعية وآية اليوم.</p></div>';
+    return;
+  }
+  f.surahs.slice().sort(function(a, b){ return a - b; }).forEach(function(n){
+    out += '<div class="fav-item" style="display:flex; align-items:center; gap:10px"><span style="flex:1; font-weight:800">سورة ' + SURAHS[n - 1][0] + '</span><button class="btn" data-fav-surah="' + n + '">افتح</button><button class="btn" data-fav-del-surah="' + n + '">حذف</button></div>';
+  });
+  f.pages.slice().sort(function(a, b){ return a - b; }).forEach(function(p){
+    out += '<div class="fav-item" style="display:flex; align-items:center; gap:10px"><span style="flex:1; font-weight:800">📖 علامة — صفحة ' + toArDigits(p) + ' من المصحف</span><button class="btn" data-fav-page="' + p + '">افتح</button><button class="btn" data-fav-del-page="' + p + '">حذف</button></div>';
+  });
+  f.duas.forEach(function(key){
+    var label = key.indexOf("q:") === 0 ? ("🤲 دعاء قرآني — " + key.slice(2).replace(":", " آية ")) : ("🤲 دعاء نبوي — " + key.slice(2));
+    out += '<div class="fav-item" style="display:flex; align-items:center; gap:10px"><span style="flex:1; font-weight:800">' + label + '</span><button class="btn" data-fav-dua="' + key + '">افتح الأدعية</button><button class="btn" data-fav-del-dua="' + key + '">حذف</button></div>';
+  });
+  f.daily.forEach(function(key){
+    var label = key.indexOf("ayah:") === 0 ? ("🌤️ آية محفوظة — " + key.slice(5).replace(":", " آية ")) : ("📜 حديث محفوظ — الأربعين النووية رقم " + key.slice(7));
+    out += '<div class="fav-item" style="display:flex; align-items:center; gap:10px"><span style="flex:1; font-weight:800">' + label + '</span><button class="btn" data-fav-del-daily="' + key + '">حذف</button></div>';
+  });
+  box.innerHTML = out;
+  box.querySelectorAll("[data-fav-surah]").forEach(function(b){ b.addEventListener("click", function(){ go("quran"); openSurah(parseInt(b.getAttribute("data-fav-surah"), 10)); }); });
+  box.querySelectorAll("[data-fav-page]").forEach(function(b){ b.addEventListener("click", function(){ var p = parseInt(b.getAttribute("data-fav-page"), 10); lsSet("kr_msh_page", p); if (window.MSH) MSH.page = p; go("mushaf"); if (window.initMushaf) initMushaf(); }); });
+  box.querySelectorAll("[data-fav-dua]").forEach(function(b){ b.addEventListener("click", function(){ go("dua"); krRenderDuas(); }); });
+  box.querySelectorAll("[data-fav-del-surah]").forEach(function(b){ b.addEventListener("click", function(){ krToggleFavSurah(parseInt(b.getAttribute("data-fav-del-surah"), 10)); krRenderFavs(); try { renderSurahList(""); } catch(e){} }); });
+  box.querySelectorAll("[data-fav-del-page]").forEach(function(b){ b.addEventListener("click", function(){ krToggleFavPage(parseInt(b.getAttribute("data-fav-del-page"), 10)); krRenderFavs(); }); });
+  box.querySelectorAll("[data-fav-del-dua]").forEach(function(b){ b.addEventListener("click", function(){ krToggleFavDua(b.getAttribute("data-fav-del-dua")); krRenderFavs(); }); });
+  box.querySelectorAll("[data-fav-del-daily]").forEach(function(b){ b.addEventListener("click", function(){ krToggleFavDaily(b.getAttribute("data-fav-del-daily")); krRenderFavs(); }); });
+}
+
+/* ---------- Reader buttons: fav / hifz / download state ---------- */
+function krHifzMap(){ return lsGet("kr_hifz", {}); }
+function krHifzLabel(st){ return st === 2 ? "📗 الحفظ: حفظتها ✓" : (st === 1 ? "📗 الحفظ: بحفظها الآن" : "📗 الحفظ: لم أبدأ"); }
+function krSyncReaderBtns(){
+  if (!window.currentSurah) return;
+  var fb = document.getElementById("favSurahBtn");
+  if (fb) fb.textContent = krIsFavSurah(currentSurah) ? "⭐ في المفضلة" : "☆ مفضلة";
+  var hc = document.getElementById("hifzChip");
+  if (hc) hc.textContent = krHifzLabel(krHifzMap()[currentSurah] || 0);
+  var db = document.getElementById("dlSurahBtn");
+  if (db) db.textContent = window.__dlMap && __dlMap[reciterKey + ":" + currentSurah] ? "⬇️ السورة مُنزّلة ✓" : "⬇️ تنزيل السورة";
+}
+function krOnSurahOpen(n){ krSyncReaderBtns(); }
+
+/* ---------- Player repeat (hifz) ---------- */
+window.__repSurah = false; window.__repLeft = 0; window.__repIdx = -1;
+function krAyahEnded(){
+  if (window.__repIdx !== playCtx.idx){
+    window.__repIdx = playCtx.idx;
+    var sel = document.getElementById("repAyahSel");
+    window.__repLeft = sel ? (parseInt(sel.value, 10) || 0) : 0;
+  }
+  if (window.__repLeft > 0){ window.__repLeft--; playFromAyah(playCtx.ayahs, playCtx.idx, playCtx.surah); }
+  else playFromAyah(playCtx.ayahs, playCtx.idx + 1, playCtx.surah);
+}
+function krFullEnded(){
+  if (window.__repSurah){ playFullSurah(playCtx.surah); }
+  else { hidePlayer(); toast("انتهت التلاوة — تقبل الله"); }
+}
+
+/* ---------- Daily ayah + hadith ---------- */
+var DAILY_AYAT = [[2,152],[2,186],[2,201],[2,255],[2,286],[3,139],[3,160],[3,173],[3,191],[7,23],[7,56],[9,51],[9,129],[10,57],[13,28],[14,7],[16,97],[17,82],[20,114],[21,87],[23,118],[25,74],[26,89],[29,69],[30,21],[31,17],[35,15],[39,53],[40,60],[42,19],[48,4],[55,13],[65,3],[94,5],[94,6]];
+var krDaily = { surah: 0, ayah: 0, text: "", hadith: null };
+function krGlobalAyah(s, a){ var base = 0; for (var i = 0; i < s - 1; i++) base += SURAHS[i][1]; return base + a; }
+function krAyahList(n){
+  return loadQuranText().then(function(Q){
+    var base = 0; for (var i = 0; i < n - 1; i++) base += SURAHS[i][1];
+    return Q.s[n - 1].map(function(t, idx){ return { global: base + idx + 1, num: idx + 1, text: t }; });
+  });
+}
+function krInitDaily(){
+  var dayIdx = Math.floor(Date.now() / 86400000);
+  var pick = DAILY_AYAT[dayIdx % DAILY_AYAT.length];
+  krDaily.surah = pick[0]; krDaily.ayah = pick[1];
+  krAyahList(pick[0]).then(function(list){
+    var it = list[pick[1] - 1]; if (!it) return;
+    krDaily.text = it.text;
+    document.getElementById("dailyAyahTxt").textContent = it.text;
+    document.getElementById("dailyAyahRef").textContent = "سورة " + SURAHS[pick[0] - 1][0] + " — آية " + toArDigits(pick[1]);
+    return loadTafsir();
+  }).then(function(T){
+    if (T && krDaily.surah){
+      var g = krGlobalAyah(krDaily.surah, krDaily.ayah);
+      var tf = T[g - 1];
+      if (tf) document.getElementById("dailyAyahTaf").textContent = "التفسير الميسّر: " + tf;
+    }
+  }).catch(function(){});
+  fetchJsonAsset("assets/nawawi.json").then(function(H){
+    var h = H[dayIdx % H.length]; krDaily.hadith = h;
+    document.getElementById("dailyHadithTxt").textContent = h.t;
+    document.getElementById("dailyHadithRef").textContent = "الحديث رقم " + toArDigits(h.n) + " من الأربعين النووية";
+  }).catch(function(){});
+}
+
+/* ---------- Dua library ---------- */
+var QURAN_DUAS = [[1,6,7],[2,201,201],[2,250,250],[2,286,286],[3,8,9],[3,16,16],[3,147,147],[3,191,194],[7,23,23],[7,89,89],[7,126,126],[7,155,156],[10,85,86],[12,101,101],[14,40,41],[17,80,80],[18,10,10],[20,25,28],[21,87,87],[21,89,89],[23,97,98],[23,109,109],[23,118,118],[25,65,65],[25,74,74],[26,83,85],[28,24,24],[37,100,100],[59,10,10],[60,4,5],[66,8,8],[71,28,28]];
+var HISN_DUAS = [26,33,34,39,41,47,51,61,65,66,90,94,117,127,131,132];
+var krDuasRendered = false;
+function krRenderDuas(){
+  if (krDuasRendered) return; krDuasRendered = true;
+  loadQuranText().then(function(Q){
+    var box = document.getElementById("duaQuranBox"); var out = "";
+    QURAN_DUAS.forEach(function(d){
+      var s = d[0], from = d[1], to = d[2], txt = "";
+      for (var a = from; a <= to; a++) txt += Q.s[s - 1][a - 1] + " ";
+      var key = "q:" + s + ":" + from;
+      var fav = krFavs().duas.indexOf(key) > -1;
+      out += '<div class="dua-item"><div class="txt">' + txt.trim() + '</div><div style="font-weight:800; color:var(--brand); margin-top:4px">سورة ' + SURAHS[s - 1][0] + ' — ' + (from === to ? "آية " + toArDigits(from) : "آيات " + toArDigits(from) + "–" + toArDigits(to)) + '</div><div class="mini-actions"><button class="btn" data-dua-play="' + s + ':' + from + '">▶ استماع</button><button class="btn" data-dua-fav="' + key + '">' + (fav ? "⭐ محفوظ" : "⭐ حفظ") + '</button></div></div>';
+    });
+    box.innerHTML = out;
+    box.querySelectorAll("[data-dua-play]").forEach(function(b){ b.addEventListener("click", function(){
+      var parts = b.getAttribute("data-dua-play").split(":"); var s = parseInt(parts[0], 10), from = parseInt(parts[1], 10);
+      krAyahList(s).then(function(list){ playFromAyah(list, from - 1, s); });
+    }); });
+    box.querySelectorAll("[data-dua-fav]").forEach(function(b){ b.addEventListener("click", function(){
+      var on = krToggleFavDua(b.getAttribute("data-dua-fav"));
+      b.textContent = on ? "⭐ محفوظ" : "⭐ حفظ";
+    }); });
+  }).catch(function(){});
+  loadHisn().then(function(H){
+    var box = document.getElementById("duaHisnBox"); var out = "";
+    HISN_DUAS.forEach(function(ci){
+      var ch = H[ci]; if (!ch) return;
+      out += '<div class="card" style="margin-bottom:12px"><p style="font-weight:800; margin:0 0 8px">' + ch[0] + '</p>';
+      ch[1].forEach(function(en, ei){
+        var key = "h:" + ci + ":" + ei;
+        var fav = krFavs().duas.indexOf(key) > -1;
+        out += '<div class="dua-item"><div class="txt" style="font-size:17.5px">' + en[0] + '</div><div class="mini-actions"><button class="btn" data-dua-fav="' + key + '">' + (fav ? "⭐ محفوظ" : "⭐ حفظ") + '</button></div></div>';
+      });
+      out += '</div>';
+    });
+    box.innerHTML = out;
+    box.querySelectorAll("[data-dua-fav]").forEach(function(b){ b.addEventListener("click", function(){
+      var on = krToggleFavDua(b.getAttribute("data-dua-fav"));
+      b.textContent = on ? "⭐ محفوظ" : "⭐ حفظ";
+    }); });
+  }).catch(function(){});
+}
+
+/* ---------- Downloads (IndexedDB) ---------- */
+window.__dlMap = {};
+function krDb(){
+  return new Promise(function(res, rej){
+    var rq = indexedDB.open("khair-dl", 1);
+    rq.onupgradeneeded = function(){ rq.result.createObjectStore("files"); };
+    rq.onsuccess = function(){ res(rq.result); };
+    rq.onerror = function(){ rej(rq.error); };
+  });
+}
+function krDlInit(){
+  if (!window.indexedDB) return;
+  krDb().then(function(db){
+    var rq = db.transaction("files").objectStore("files").getAllKeys();
+    rq.onsuccess = function(){
+      (rq.result || []).forEach(function(key){
+        var g = db.transaction("files").objectStore("files").get(key);
+        g.onsuccess = function(){
+          if (g.result) window.__dlMap[key] = { url: URL.createObjectURL(g.result.blob), size: g.result.size };
+        };
+      });
+    };
+  }).catch(function(){});
+}
+function krFullSrc(r, n){
+  var d = window.__dlMap[reciterKey + ":" + n];
+  return d ? d.url : (r.full + pad3(n) + ".mp3");
+}
+function krDlIndex(){ return lsGet("kr_dl_index", []); }
+function krDownloadSurah(){
+  if (!window.currentSurah) return;
+  var n = currentSurah, r = RECITERS[reciterKey], key = reciterKey + ":" + n;
+  if (window.__dlMap[key]){ toast("السورة مُنزّلة عندك بالفعل ✓"); return; }
+  if (!reciterHasSurah(reciterKey, n)){ toast("السورة غير متاحة بصوت هذا القارئ"); return; }
+  toast("جارٍ تنزيل سورة " + SURAHS[n - 1][0] + " بصوت " + r.name + "…");
+  fetch(r.full + pad3(n) + ".mp3").then(function(resp){
+    if (!resp.ok) throw new Error("http");
+    return resp.blob();
+  }).then(function(blob){
+    return krDb().then(function(db){
+      return new Promise(function(res, rej){
+        var tx = db.transaction("files", "readwrite");
+        tx.objectStore("files").put({ blob: blob, size: blob.size }, key);
+        tx.oncomplete = res; tx.onerror = function(){ rej(tx.error); };
+      });
+    }).then(function(){
+      window.__dlMap[key] = { url: URL.createObjectURL(blob), size: blob.size };
+      var idx = krDlIndex(); idx.push({ key: key, reciter: reciterKey, surah: n, size: blob.size });
+      lsSet("kr_dl_index", idx);
+      toast("تم تنزيل سورة " + SURAHS[n - 1][0] + " ✓ — هتشتغل دلوقتي من غير إنترنت");
+      krSyncReaderBtns(); krRenderDownloads();
+    });
+  }).catch(function(){ toast("تعذّر التنزيل — تحقق من الاتصال وحاول تاني"); });
+}
+function krRenderDownloads(){
+  var box = document.getElementById("dlBox"); if (!box) return;
+  var idx = krDlIndex();
+  var tot = document.getElementById("dlTotal");
+  if (tot){
+    var sum = idx.reduce(function(a, x){ return a + (x.size || 0); }, 0);
+    tot.textContent = idx.length ? (" عندك " + toArDigits(idx.length) + " سورة مُنزّلة بحجم " + (sum / 1048576).toFixed(1) + " ميجا.") : "";
+  }
+  if (!idx.length){ box.innerHTML = '<div class="card"><p class="muted" style="margin:0">لا توجد تنزيلات بعد.</p></div>'; return; }
+  var out = "";
+  idx.forEach(function(x){
+    out += '<div class="dl-item" style="display:flex; align-items:center; gap:10px"><span style="flex:1"><b>سورة ' + SURAHS[x.surah - 1][0] + '</b><br><span class="muted">' + (RECITERS[x.reciter] ? RECITERS[x.reciter].name : x.reciter) + ' — ' + (x.size / 1048576).toFixed(1) + ' ميجا</span></span><button class="btn" data-dl-play="' + x.surah + ':' + x.reciter + '">▶ تشغيل</button><button class="btn" data-dl-del="' + x.key + '">حذف</button></div>';
+  });
+  box.innerHTML = out;
+  box.querySelectorAll("[data-dl-play]").forEach(function(b){ b.addEventListener("click", function(){
+    var p = b.getAttribute("data-dl-play").split(":");
+    if (reciterKey !== p[1]){ toast("بدّل القارئ إلى " + (RECITERS[p[1]] ? RECITERS[p[1]].name : p[1]) + " من صفحة القرّاء عشان تشتغل النسخة المُنزّلة"); return; }
+    playFullSurah(parseInt(p[0], 10));
+  }); });
+  box.querySelectorAll("[data-dl-del]").forEach(function(b){ b.addEventListener("click", function(){
+    var key = b.getAttribute("data-dl-del");
+    krDb().then(function(db){ db.transaction("files", "readwrite").objectStore("files").delete(key); }).catch(function(){});
+    if (window.__dlMap[key]){ URL.revokeObjectURL(window.__dlMap[key].url); delete window.__dlMap[key]; }
+    lsSet("kr_dl_index", krDlIndex().filter(function(x){ return x.key !== key; }));
+    toast("اتحذفت من التنزيلات"); krRenderDownloads(); krSyncReaderBtns();
+  }); });
+}
+
+/* ---------- Khatma planner ---------- */
+function krRenderPlan(){
+  var out = document.getElementById("planOut"); if (!out) return;
+  var done = (lsGet("kr_khatma", { pages: 0 }) || {}).pages || 0;
+  var plan = lsGet("kr_khatma_plan", null);
+  if (!plan){ out.textContent = "لسه ما بدأتش خطة. اختر المدة واضغط «ابدأ الخطة» وهنحسب لك هدف كل يوم."; return; }
+  var start = new Date(plan.start + "T00:00:00");
+  var elapsed = Math.max(0, Math.floor((Date.now() - start.getTime()) / 86400000));
+  var daysLeft = Math.max(1, plan.days - elapsed);
+  var remaining = Math.max(0, 604 - done);
+  var target = remaining === 0 ? 0 : Math.ceil(remaining / daysLeft);
+  var finish = new Date(start.getTime() + plan.days * 86400000);
+  out.textContent = remaining === 0 ? "ما شاء الله — أتممت الختمة! ابدأ ختمة جديدة من زرار «ختمة جديدة» فوق." :
+    ("هدفك: ختمة في " + toArDigits(plan.days) + " يوم. قرأت " + toArDigits(done) + " من ٦٠٤ صفحة، وباقي " + toArDigits(remaining) + ". هدف النهاردة: " + toArDigits(target) + " صفحة، والإنهاء المتوقع: " + finish.toLocaleDateString("ar-EG") + ".");
+  var sel = document.getElementById("planDaysSel"); if (sel) sel.value = String(plan.days);
+}
+
+/* ---------- Occasion cards ---------- */
+var OCCASIONS = ["🌙 جمعة مباركة", "🌙 رمضان كريم", "🎉 عيد مبارك", "☀️ صباح الخير", "🌙 مساء الخير", "💐 ألف مبروك", "🤲 شفاك الله وعافاك", "🕋 عمرة مقبولة"];
+var krOcc = 0;
+function krRenderOcc(){
+  var row = document.getElementById("occRow"); if (!row) return;
+  row.innerHTML = "";
+  OCCASIONS.forEach(function(o, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "occ-chip" + (i === krOcc ? " on" : ""); b.textContent = o;
+    b.addEventListener("click", function(){ krOcc = i; krRenderOcc(); });
+    row.appendChild(b);
+  });
+}
+
+/* ---------- Tajweed lessons ---------- */
+var TAJWEED_LESSONS = [
+  ["الإظهار الحلقي", "إذا جاءت النون الساكنة أو التنوين قبل أحد حروف الحلق الستة (ء هـ ع ح غ خ) تُنطق النون واضحة كما هي. مثال: «مِنْ عَلَقٍ» و«أَنْعَمْتَ»."],
+  ["الإدغام", "إذا جاءت النون الساكنة قبل أحد حروف «يرملون» تُدغم فيها: بغنة مع (ي ن م و) مثل «مِنْ نِعْمَةٍ»، وبلا غنة مع (ل ر) مثل «مِنْ رَبِّهِمْ»."],
+  ["الإقلاب", "إذا جاءت النون الساكنة قبل حرف الباء تُقلب ميمًا مخفاة بغنة. مثال: «مِنْ بَعْدِ» و«سَمِيعٌ بَصِيرٌ»."],
+  ["الإخفاء", "إذا جاءت النون الساكنة قبل باقي الحروف (١٥ حرفًا) تُنطق مخفاة بين الإظهار والإدغام مع غنة. مثال: «مِنْ قَبْلُ» و«إِنْ كُنْتُمْ»."],
+  ["المد الطبيعي", "يُمد حرف المد (الألف والواو والياء السواكن المسبوقة بحركتها) بمقدار حركتين. مثال: «قَالَ» و«يَقُولُ» و«قِيلَ»."],
+  ["المد الفرعي", "يمد أكثر من حركتين لسبب: المتصل إذا جاءت همزة بعد المد في نفس الكلمة («السَّمَاء»)، والمنفصل إذا جاءت الهمزة في الكلمة التالية («إِنَّا أَنْزَلْنَاهُ»)."],
+  ["القلقلة", "حروفها خمسة مجموعة في «قطب جد»: تُنطق باهتزاز خفيف إذا كانت ساكنة. مثال: «يَجْعَلُونَ» و«الصِّرَاطَ» — لاحظ الدال في «نَسْتَعِينُ»؟ لا، القلقلة في مثل «قَدْ أَفْلَحَ»."],
+  ["الغنة", "صوت يخرج من الخيشوم (الأنف) بمقدار حركتين، ويظهر مع النون والميم المشدّدتين مثل «إِنَّ» و«ثُمَّ»، ومع الإدغام والإخفاء."]
+];
+function krRenderTajweed(){
+  var box = document.getElementById("tajweedBox"); if (!box || box.dataset.done) return;
+  box.dataset.done = "1";
+  box.innerHTML = TAJWEED_LESSONS.map(function(L){
+    return '<div class="lesson-item"><h3>' + L[0] + '</h3><p>' + L[1] + '</p></div>';
+  }).join("");
+}
+
+/* ---------- Ayah video (visual, no audio) ---------- */
+function krAyahVideo(){
+  if (!window.currentSurah){ toast("افتح سورة الأول"); return; }
+  var cv = document.createElement("canvas");
+  if (!cv.captureStream || !window.MediaRecorder){ toast("المتصفح لا يدعم عمل فيديو هنا — جرّب من متصفح أحدث"); return; }
+  krAyahList(currentSurah).then(function(list){
+    var ayah = list[0];
+    cv.width = 720; cv.height = 1280;
+    var ctx = cv.getContext("2d");
+    var started = Date.now();
+    function draw(){
+      var t = (Date.now() - started) / 1000;
+      var g = ctx.createLinearGradient(0, 0, 720, 1280);
+      g.addColorStop(0, "#0d6a45"); g.addColorStop(1, "#052a1a");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 720, 1280);
+      ctx.strokeStyle = "#d9a92f"; ctx.lineWidth = 5; ctx.strokeRect(28, 28, 664, 1224);
+      ctx.textAlign = "center"; ctx.direction = "rtl";
+      ctx.fillStyle = "#f3d98b"; ctx.font = "700 40px 'Noto Kufi Arabic', sans-serif";
+      ctx.fillText("خير رفيق", 360, 130);
+      var scale = 1 + Math.min(0.04, t * 0.01);
+      ctx.save(); ctx.translate(360, 560); ctx.scale(scale, scale); ctx.translate(-360, -560);
+      ctx.fillStyle = "#ffffff"; ctx.font = "44px 'Amiri Quran','Amiri',serif";
+      var lines = (typeof wrapLines === "function") ? wrapLines(ctx, ayah.text, 560) : [ayah.text];
+      var y = 420;
+      lines.slice(0, 10).forEach(function(ln){ ctx.fillText(ln, 360, y); y += 84; });
+      ctx.restore();
+      ctx.fillStyle = "#f3d98b"; ctx.font = "700 32px 'Noto Kufi Arabic', sans-serif";
+      ctx.fillText("سورة " + SURAHS[currentSurah - 1][0] + " — الآية " + toArDigits(ayah.num), 360, 1130);
+      ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.font = "26px 'Noto Kufi Arabic', sans-serif";
+      ctx.fillText("صدقة جارية — شاركها تؤجر", 360, 1190);
+      if (t < 5.2) requestAnimationFrame(draw);
+    }
+    draw();
+    var stream = cv.captureStream(30);
+    var rec = new MediaRecorder(stream, { mimeType: "video/webm" });
+    var chunks = [];
+    rec.ondataavailable = function(e){ if (e.data.size) chunks.push(e.data); };
+    rec.onstop = function(){
+      var blob = new Blob(chunks, { type: "video/webm" });
+      var url = URL.createObjectURL(blob);
+      var ov = document.createElement("div");
+      ov.style.cssText = "position:fixed; inset:0; z-index:99; background:rgba(0,0,0,.85); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:20px";
+      ov.innerHTML = '<video src="' + url + '" controls playsinline style="max-height:62vh; border-radius:14px"></video><a href="' + url + '" download="khair-rafeeq-ayah.webm" class="btn gold" style="text-decoration:none">⬇️ تنزيل الفيديو</a><button class="btn" type="button">إغلاق</button>';
+      ov.querySelector("button").addEventListener("click", function(){ ov.remove(); });
+      document.body.appendChild(ov);
+    };
+    toast("جارٍ تجهيز فيديو الآية…");
+    rec.start();
+    setTimeout(function(){ try { rec.stop(); } catch(e){} }, 5200);
+  });
+}
+
+/* ---------- bindings + init ---------- */
+function krBind(){
+  var fb = document.getElementById("favSurahBtn");
+  if (fb) fb.addEventListener("click", function(){ if (window.currentSurah) krToggleFavSurah(currentSurah); });
+  var hc = document.getElementById("hifzChip");
+  if (hc) hc.addEventListener("click", function(){
+    if (!window.currentSurah) return;
+    var m = krHifzMap(); var cur = m[currentSurah] || 0;
+    m[currentSurah] = (cur + 1) % 3; lsSet("kr_hifz", m);
+    hc.textContent = krHifzLabel(m[currentSurah]);
+    toast(m[currentSurah] === 2 ? "بارك الله فيك — سجلتها محفوظة ✓" : "اتحدّثت حالة الحفظ");
+  });
+  var dl = document.getElementById("dlSurahBtn");
+  if (dl) dl.addEventListener("click", krDownloadSurah);
+  var vb = document.getElementById("ayahVideoBtn");
+  if (vb) vb.addEventListener("click", krAyahVideo);
+  var rs = document.getElementById("repSurahBtn");
+  if (rs) rs.addEventListener("click", function(){
+    window.__repSurah = !window.__repSurah;
+    rs.classList.toggle("on", window.__repSurah);
+    rs.textContent = window.__repSurah ? "🔁 تكرار السورة: يعمل" : "🔁 تكرار السورة: لا";
+  });
+  var mb = document.getElementById("mshBookmark");
+  if (mb) mb.addEventListener("click", function(){ if (window.MSH) krToggleFavPage(MSH.page); });
+  var ap = document.getElementById("dailyAyahPlay");
+  if (ap) ap.addEventListener("click", function(){
+    if (!krDaily.surah) return;
+    krAyahList(krDaily.surah).then(function(list){ playFromAyah(list, krDaily.ayah - 1, krDaily.surah); });
+  });
+  var as = document.getElementById("dailyAyahShare");
+  if (as) as.addEventListener("click", function(){
+    if (krDaily.text) shareCard({ text: krDaily.text, ref: "سورة " + SURAHS[krDaily.surah - 1][0] + " — آية " + toArDigits(krDaily.ayah), quran: true });
+  });
+  var af = document.getElementById("dailyAyahFav");
+  if (af) af.addEventListener("click", function(){
+    var on = krToggleFavDaily("ayah:" + krDaily.surah + ":" + krDaily.ayah);
+    af.textContent = on ? "⭐ محفوظة" : "⭐ حفظ";
+  });
+  var hs = document.getElementById("dailyHadithShare");
+  if (hs) hs.addEventListener("click", function(){
+    if (krDaily.hadith) shareCard({ text: krDaily.hadith.t, ref: "الأربعون النووية — الحديث " + toArDigits(krDaily.hadith.n) });
+  });
+  var hf = document.getElementById("dailyHadithFav");
+  if (hf) hf.addEventListener("click", function(){
+    if (!krDaily.hadith) return;
+    var on = krToggleFavDaily("hadith:" + krDaily.hadith.n);
+    hf.textContent = on ? "⭐ محفوظ" : "⭐ حفظ";
+  });
+  var om = document.getElementById("occMake");
+  if (om) om.addEventListener("click", function(){
+    var name = (document.getElementById("occName").value || "").trim();
+    shareCard({ text: OCCASIONS[krOcc], ref: name ? ("إهداء إلى: " + name) : "خير رفيق", font: 64 });
+  });
+  var tm = document.getElementById("openTajweedMushaf");
+  if (tm) tm.addEventListener("click", function(){
+    lsSet("kr_msh_style", "tajweed");
+    if (window.MSH) MSH.style = "tajweed";
+    go("mushaf"); if (window.initMushaf) initMushaf();
+  });
+  var ps = document.getElementById("planSetBtn");
+  if (ps) ps.addEventListener("click", function(){
+    var sel = document.getElementById("planDaysSel");
+    var days = sel ? parseInt(sel.value, 10) : 60;
+    lsSet("kr_khatma_plan", { days: days, start: krTodayKey() });
+    toast("بدأت خطة الختمة — بالتوفيق"); krRenderPlan();
+  });
+  document.querySelectorAll('[data-goto="favs"]').forEach(function(b){ b.addEventListener("click", krRenderFavs); });
+  document.querySelectorAll('[data-goto="dua"]').forEach(function(b){ b.addEventListener("click", krRenderDuas); });
+  document.querySelectorAll('[data-goto="downloads"]').forEach(function(b){ b.addEventListener("click", krRenderDownloads); });
+  document.querySelectorAll('[data-goto="tajweed"]').forEach(function(b){ b.addEventListener("click", krRenderTajweed); });
+  document.querySelectorAll('[data-goto="cards"]').forEach(function(b){ b.addEventListener("click", krRenderOcc); });
+  krRenderStreak(); krInitDaily(); krDlInit(); krRenderOcc(); krRenderTajweed();
+  try { renderSurahList(""); } catch(e){}
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", krBind);
+else krBind();
+</script>
+
+</body>
 </html>
