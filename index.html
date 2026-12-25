@@ -780,6 +780,19 @@
         padding:8px 14px; font:inherit; font-weight:800; font-size:13.5px; cursor:pointer;
       }
       .off-dot{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-inline-end:5px; }
+    /* Compact groups layout — Concept B (v3.9) */
+      .hero{ padding:16px 16px 12px; }
+      .hero h1{ font-size:27px; }
+      .bismillah{ font-size:15px; margin-bottom:2px; }
+      .hero .next{ margin-top:8px; }
+      .grid2.compact{ grid-template-columns:repeat(4,1fr); gap:8px; }
+      .grid2.compact .tile{ padding:10px 3px 9px; border-radius:16px; }
+      .grid2.compact .tile .ds{ display:none; }
+      .grid2.compact .tile .ic{ width:46px; height:46px; margin-bottom:5px; }
+      .grid2.compact .tile .ic svg{ width:24px; height:24px; }
+      .grid2.compact .tile .tt{ font-size:11.5px; line-height:1.35; }
+      .ayah-banner{ background:linear-gradient(135deg,#0B3D2E,#0E5A41); color:#fff; border:1px solid rgba(201,162,39,.55); margin-bottom:12px; }
+      .ayah-banner .muted{ color:rgba(255,255,255,.78) !important; }
     </style>
   </head>
   <body>
@@ -810,21 +823,9 @@
           </div>
           <div class="ramadan-banner" id="ramadanBanner" style="display:none"></div>
         </div>
-
-        <h2 class="sec-title" style="margin-top:2px"><span class="bar"></span>🎙️ القرّاء — اختر شيخك</h2>
-        <div class="rec-strip" id="reciterStrip" aria-label="شريط القرّاء — مرّر أفقيًا واضغط على أي قارئ لاختياره وفتح المصحف بصوته"></div>
-
-        <div class="prayers" id="prayerGrid"></div>
+<div class="prayers" id="prayerGrid"></div>
         <p class="loc-note">مواقيت الصلاة بتوقيت أم القرى — <button id="locateBtn" type="button">استخدم موقعي</button> لتحديثها حسب مدينتك.</p>
-
-        
-        <div class="card" id="streakCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
-          <span style="font-size:30px">🔥</span>
-          <div><div style="font-weight:800" id="streakTitle">سلسلة التزامك: ٠ يوم</div>
-          <div class="muted" id="streakSub" style="font-size:13.5px">افتح المصحف أو الأذكار كل يوم عشان تحافظ على السلسلة.</div></div>
-        </div>
-        <div class="daily-grid">
-          <div class="card daily-card" style="margin:0">
+<div class="card daily-card ayah-banner" style="margin:0">
             <p style="font-weight:800; margin:0 0 6px">🌤️ آية اليوم</p>
             <div class="txt" id="dailyAyahTxt">…</div>
             <div class="ref" id="myAyahRef"></div>
@@ -835,29 +836,15 @@
               <button class="btn" type="button" id="dailyAyahFav">⭐ حفظ</button>
             </div>
           </div>
-          <div class="card daily-card" style="margin:0">
-            <p style="font-weight:800; margin:0 0 6px">📜 حديث اليوم — من الأربعين النووية</p>
-            <div class="txt" id="dailyHadithTxt" style="font-family:'Amiri',serif">…</div>
-            <div class="ref" id="myHadithRef"></div>
-            <div class="mini-actions">
-              <button class="btn" type="button" id="dailyHadithShare">🖼️ مشاركة كصورة</button>
-              <button class="btn" type="button" id="dailyHadithFav">⭐ حفظ</button>
-            </div>
-          </div>
-        </div>
-        <div class="featured-zone">
-          <button class="tile tilawa-tile" data-goto="tilawa" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img src="assets/tilawa-banner.jpg" alt="دولة التلاوة — البرنامج الأصلي" style="width:100%; height:158px; object-fit:cover; object-position:center 38%; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></span></button>
-          <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1"><span class="ic">🎧</span><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></button>
-        </div>
-        <h2 class="sec-title"><span class="bar"></span>📖 القرآن والتلاوة</h2>
-        <div class="grid2">
+<h2 class="sec-title"><span class="bar"></span>📖 القرآن والتلاوة</h2>
+        <div class="grid2 compact">
           <button class="tile" data-goto="reciters" type="button"><span class="ic">🎙️</span><span class="tt">القرّاء</span><div class="ds">اختر شيخك بالصورة والاسم — والضغط عليه يفتح المصحف بصوته</div></button>
           <button class="tile" data-goto="quran" type="button"><span class="ic">📖</span><span class="tt">المصحف الكامل</span><div class="ds">١١٤ سورة — قراءة واستماع</div></button>
           <button class="tile" data-goto="mushaf" type="button"><span class="ic">📖</span><span class="tt">المصحف بالصفحات</span><div class="ds">مصحف المدينة ٦٠٤ صفحة — مصوّر ونصّي وبألوان مريحة للعين</div></button>
           <button class="tile" data-goto="seerah" type="button"><span class="ic">📜</span><span class="tt">السيرة النبوية</span><div class="ds">قراءة في ١٥ محطة + استماع بصوت المشاري والسويدان وعامر</div></button>
         </div>
         <h2 class="sec-title"><span class="bar"></span>🌿 عبادتي اليومية</h2>
-        <div class="grid2">
+        <div class="grid2 compact">
           <button class="tile" data-goto="azkar" type="button"><span class="ic">🌅</span><span class="tt">الأذكار</span><div class="ds">الصباح والمساء وبعد الصلاة</div></button>
           <button class="tile" data-goto="hisn" type="button"><span class="ic">🤲</span><span class="tt" data-i18n="tHisn">أدعية حصن المسلم</span><div class="ds" data-i18n="tHisnD">الأدعية والأذكار بالمناسبة — ١٣٥ بابًا</div></button>
           <button class="tile" data-goto="dua" type="button"><span class="ic">🤲</span><span class="tt">الأدعية</span><div class="ds">أدعية قرآنية بصوت قارئك + أدعية نبوية من حصن المسلم</div></button>
@@ -867,7 +854,7 @@
           <button class="tile" data-goto="favs" type="button"><span class="ic">⭐</span><span class="tt">المفضلة والعلامات</span><div class="ds">سور وآيات وصفحات وأدعية حفظتها</div></button>
         </div>
         <h2 class="sec-title"><span class="bar"></span>🧰 أدوات ومعرفة</h2>
-        <div class="grid2">
+        <div class="grid2 compact">
           <button class="tile" data-goto="tajweed" type="button"><span class="ic">🌈</span><span class="tt">التجويد</span><div class="ds">أحكام التجويد ببساطة + المصحف الملوّن</div></button>
           <button class="tile" data-goto="asma" type="button"><span class="ic">✨</span><span class="tt" data-i18n="tAsma">أسماء الله الحسنى</span><div class="ds" data-i18n="tAsmaD">الأسماء التسعة والتسعون ومعانيها</div></button>
           <button class="tile" data-goto="calendar" type="button"><span class="ic">🗓️</span><span class="tt" data-i18n="tCal">التقويم الهجري</span><div class="ds" data-i18n="tCalD">الأيام البيض وصيام الاثنين والخميس</div></button>
@@ -880,6 +867,37 @@
           <button class="tile" data-goto="settings" type="button"><span class="ic">⚙️</span><span class="tt" data-i18n="tSettings">الإعدادات والتنبيهات والأذان</span><div class="ds" data-i18n="tSettingsD">الوضع الليلي • اللغة • تنبيهات الصلاة والأذان • العمل دون إنترنت • مصادر المحتوى</div></button>
         </div>
 
+        
+<div class="featured-zone">
+          <button class="tile tilawa-tile" data-goto="tilawa" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img src="assets/tilawa-banner.jpg" alt="دولة التلاوة — البرنامج الأصلي" style="width:100%; height:158px; object-fit:cover; object-position:center 38%; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></span></button>
+          <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1"><span class="ic">🎧</span><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></button>
+        </div>
+<div class="daily-grid"><div class="card daily-card" style="margin:0">
+            <p style="font-weight:800; margin:0 0 6px">📜 حديث اليوم — من الأربعين النووية</p>
+            <div class="txt" id="dailyHadithTxt" style="font-family:'Amiri',serif">…</div>
+            <div class="ref" id="myHadithRef"></div>
+            <div class="mini-actions">
+              <button class="btn" type="button" id="dailyHadithShare">🖼️ مشاركة كصورة</button>
+              <button class="btn" type="button" id="dailyHadithFav">⭐ حفظ</button>
+            </div>
+          </div></div>
+<div class="card" id="streakCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
+          <span style="font-size:30px">🔥</span>
+          <div><div style="font-weight:800" id="streakTitle">سلسلة التزامك: ٠ يوم</div>
+          <div class="muted" id="streakSub" style="font-size:13.5px">افتح المصحف أو الأذكار كل يوم عشان تحافظ على السلسلة.</div></div>
+        </div>
+<h2 class="sec-title" style="margin-top:2px"><span class="bar"></span>🎙️ القرّاء — اختر شيخك</h2>
+        <div class="rec-strip" id="reciterStrip" aria-label="شريط القرّاء — مرّر أفقيًا واضغط على أي قارئ لاختياره وفتح المصحف بصوته"></div>
+
+
+        
+
+        
+
+        
+        
+        
+        
         <h2 class="sec-title"><span class="bar"></span>تلاوة سريعة</h2>
         <div class="card">
           <p class="muted" style="margin-top:0">اختر من ٣٥ قارئًا واستمع لأي سورة كاملة من قائمة المصحف، أو اضغط على أي آية داخل السورة لسماعها منفردة وتتابع ما بعدها تلقائيًا. القرّاء المعلَّمون بـ«سورة كاملة» تتوفر تلاوتهم للسورة كاملة فقط، والمعلَّمون بعدد سور متاحة (مثل إسلام صبحي وهزاع البلوشي ومحمد رفعت) تظهر سورهم غير المتوفرة معلَّمة في القائمة ولا تُشغَّل.</p>
@@ -1649,7 +1667,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.8";
+    var APP_VERSION = "3.9";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
