@@ -869,8 +869,8 @@
 
         
 <div class="featured-zone">
-          <button class="tile tilawa-tile" data-goto="tilawa" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img src="assets/tilawa-banner.jpg" alt="دولة التلاوة — البرنامج الأصلي" style="width:100%; height:158px; object-fit:cover; object-position:center 38%; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></span></button>
-          <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1"><span class="ic">🎧</span><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></button>
+          <button class="tile tilawa-tile" data-goto="tilawa" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img src="assets/tilawa-logo.jpg" alt="دولة التلاوة" style="width:100%; height:158px; object-fit:cover; object-position:center 38%; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></span></button>
+          <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img src="assets/clips-logo.jpg" alt="أجمل المقاطع الصوتية" style="width:100%; height:158px; object-fit:cover; object-position:center; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></span></button>
         </div>
 <div class="daily-grid"><div class="card daily-card" style="margin:0">
             <p style="font-weight:800; margin:0 0 6px">📜 حديث اليوم — من الأربعين النووية</p>
@@ -1179,6 +1179,7 @@
       <!-- ================= BEST CLIPS ================= -->
       <section class="view" id="view-clips">
         <h2 class="sec-title"><span class="bar"></span>🎧 أجمل المقاطع الصوتية</h2>
+        <div style="margin-bottom:14px"><img src="assets/clips-logo.jpg" alt="أجمل المقاطع الصوتية" style="width:100%; border-radius:18px; box-shadow:0 8px 26px rgba(0,0,0,.3); display:block"></div>
         <div class="card" style="margin-bottom:14px">
           <p class="muted" style="margin:0">مختارات من أشهر التلاوات المُجوَّدة وأكثرها استماعًا وتداولًا على الميديا — وفي مقدمتها روائع الشيخ محمود الشحات أنور والشيخ محمد الليثي، اللذين اشتهرا بالمقاطع المُجوَّدة لا بالمصاحف الكاملة. اضغط أي مقطع لتشغيله هنا داخل التطبيق بمشغّل التطبيق بالأسفل — مع شريط التقديم والترجيع — وسيبدأ المقطع التالي تلقائيًا بعد انتهائه. التشغيل يحتاج اتصالًا بالإنترنت.</p>
         </div>
@@ -1190,10 +1191,11 @@
       <!-- ================= DAWLAT AL-TILAWA ================= -->
       <section class="view" id="view-tilawa">
         <h2 class="sec-title"><span class="bar"></span>🏆 دولة التلاوة</h2>
-        <div style="text-align:center; margin-bottom:14px"><img src="assets/tilawa-poster.jpg" alt="دولة التلاوة" style="width:min(320px, 84vw); border-radius:18px; box-shadow:0 8px 26px rgba(0,0,0,.3)"></div>
+        <div style="margin-bottom:14px"><img src="assets/tilawa-logo.jpg" alt="دولة التلاوة" style="width:100%; border-radius:18px; box-shadow:0 8px 26px rgba(0,0,0,.3); display:block"></div>
         <div class="card" style="margin-bottom:14px">
           <p class="muted" style="margin:0">برنامج «دولة التلاوة» — مسابقة اكتشاف أجمل الأصوات في ترتيل القرآن الكريم وتجويده وإحياء المدرسة المصرية في التلاوة، من قناة الحياة الرسمية. اضغط أي حلقة لمشاهدتها هنا داخل التطبيق، وتُحدَّث هذه القائمة تلقائيًا عند فتح التطبيق كلما نزلت حلقة جديدة.</p>
         </div>
+        <div style="text-align:center; margin-bottom:14px"><img src="assets/tilawa-poster.jpg" alt="دولة التلاوة — الملصق الرسمي" style="width:min(280px, 76vw); border-radius:18px; box-shadow:0 8px 26px rgba(0,0,0,.25)"></div>
 
         <p style="margin:0 0 14px"><button class="btn gold" type="button" id="tilawaPl1" style="width:100%; justify-content:center">▶ قائمة الموسم الأول كاملة</button></p>
 
@@ -1667,7 +1669,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.10";
+    var APP_VERSION = "3.12";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -1936,9 +1938,15 @@
     });
 
     /* ============ Reciter select (synced) ============ */
+    /* Reciter keys in Arabic alphabetical order of the displayed name (Sabry, 2026-12-25) */
+    function sortedReciterKeys(){
+      return Object.keys(RECITERS).sort(function(a, b){
+        return RECITERS[a].name.localeCompare(RECITERS[b].name, "ar");
+      });
+    }
     (function buildReciterOptions(){
       var html = "";
-      Object.keys(RECITERS).forEach(function(k){
+      sortedReciterKeys().forEach(function(k){
         var r = RECITERS[k];
         var tag = "";
         if (r.surahs) tag = " — " + toArDigits(r.surahs.length) + " سورة متاحة";
@@ -2015,7 +2023,7 @@
       strip.innerHTML = "";
       var seen = {};
       var curBase = recBaseName(RECITERS[reciterKey].name);
-      Object.keys(RECITERS).forEach(function(k){
+      sortedReciterKeys().forEach(function(k){
         var r = RECITERS[k];
         var base = recBaseName(r.name);
         if (seen[base]) return;
@@ -2046,7 +2054,7 @@
       renderReciterStrip();
       var box = $("reciterGrid"); if (!box) return;
       box.innerHTML = "";
-      Object.keys(RECITERS).forEach(function(k){
+      sortedReciterKeys().forEach(function(k){
         var r = RECITERS[k];
         var card = document.createElement("button");
         card.type = "button";
