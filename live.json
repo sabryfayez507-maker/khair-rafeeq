@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-25",
+  "channels": [
+    {"id": "makkah", "name": "الحرم المكي الشريف", "sub": "قناة القرآن الكريم — هيئة الإذاعة والتلفزيون السعودية", "hls": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8", "icon": "🕋"},
+    {"id": "madinah", "name": "المسجد النبوي الشريف", "sub": "قناة السنة النبوية — هيئة الإذاعة والتلفزيون السعودية", "hls": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8", "icon": "🕌"},
+    {"id": "hayah", "name": "دولة التلاوة — قناة الحياة", "sub": "حلقات «دولة التلاوة» على قناة الحياة: الجمعة والسبت ٩:٠٠ مساءً بتوقيت القاهرة", "hls": null, "fallback": "tilawa"}
+  ],
+  "radios": [
+    {"name": "إذاعة القرآن الكريم — السعودية", "url": "https://stream.radiojar.com/0tpy1h0kxtzuv"},
+    {"name": "إذاعة القرآن الكريم — القاهرة", "url": "https://stream.radiojar.com/8s5u5tpdtwzuv"},
+    {"name": "إذاعة القرآن الكريم — مكة المكرمة", "url": "https://stream.radiojar.com/4wqre23fytzuv"}
+  ]
+}
