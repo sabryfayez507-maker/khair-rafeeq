@@ -1667,7 +1667,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.9";
+    var APP_VERSION = "3.10";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -2765,40 +2765,73 @@
       $("qiblaDeg").textContent = toArDigits(Math.round(qiblaBearing)) + "° من الشمال";
       drawCompass();
     }
+    var compassLive = false, compassStarted = false, smoothH = null, facingQibla = false, compassWatchdog = null;
     function drawCompass(){
       if (qiblaBearing == null) return;
       var rot = qiblaBearing - (deviceHeading || 0);
-      $("qiblaArrow").style.transform = "translateX(-50%) rotate(" + rot + "deg)";
-      $("qiblaArrow").style.transformOrigin = "50% 109px";
-      $("qiblaArrow").style.color = "var(--gold)";
-      $("qiblaArrow").textContent = "➤";
-      $("qiblaArrow").style.fontSize = "30px";
       var needle = $("qiblaArrow");
-      needle.style.top = "16px";
-      /* rotate around compass center: position arrow on the ring */
+      needle.textContent = "➤";
+      needle.style.fontSize = "30px";
       var rad = (rot - 90) * Math.PI/180, R = 92, cx = 125, cy = 125;
       needle.style.left = (cx + R*Math.cos(rad)) + "px";
       needle.style.top = (cy + R*Math.sin(rad)) + "px";
       needle.style.transform = "translate(-50%,-50%) rotate(" + (rot+90) + "deg)";
+      var d = ((rot % 360) + 360) % 360, off = Math.min(d, 360 - d);
+      if (compassLive && off <= 6){
+        needle.style.color = "#1F9D66";
+        if (!facingQibla){
+          facingQibla = true;
+          $("qiblaNote").textContent = "✓ أنت الآن متجه نحو القبلة — تقبل الله.";
+          if (navigator.vibrate) navigator.vibrate(60);
+        }
+      } else {
+        needle.style.color = "var(--gold)";
+        if (facingQibla && off > 12){
+          facingQibla = false;
+          $("qiblaNote").textContent = "البوصلة تعمل الآن — أدر جهازك حتى يصبح السهم الذهبي في الأعلى ويتحول للأخضر عند مواجهة القبلة تمامًا.";
+        }
+      }
     }
     function onOrient(e){
       var h = null;
-      if (typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading;
-      else if (e.absolute && typeof e.alpha === "number") h = 360 - e.alpha;
-      else if (typeof e.alpha === "number") h = 360 - e.alpha;
-      if (h != null){ deviceHeading = h; drawCompass(); }
+      if (typeof e.webkitCompassHeading === "number" && isFinite(e.webkitCompassHeading) && e.webkitCompassHeading >= 0) h = e.webkitCompassHeading;
+      else if (typeof e.alpha === "number" && isFinite(e.alpha)) h = 360 - e.alpha;
+      if (h == null) return;
+      var rad = h * Math.PI/180, vx = Math.sin(rad), vy = Math.cos(rad);
+      if (!smoothH) smoothH = { x: vx, y: vy };
+      else { smoothH.x = smoothH.x*0.75 + vx*0.25; smoothH.y = smoothH.y*0.75 + vy*0.25; }
+      deviceHeading = (Math.atan2(smoothH.x, smoothH.y)*180/Math.PI + 360) % 360;
+      if (!compassLive){
+        compassLive = true;
+        if (compassWatchdog){ clearTimeout(compassWatchdog); compassWatchdog = null; }
+        $("qiblaNote").textContent = "البوصلة تعمل الآن — أدر جهازك حتى يصبح السهم الذهبي في الأعلى ويتحول للأخضر عند مواجهة القبلة تمامًا.";
+        toast("تم تفعيل البوصلة ✓");
+      }
+      drawCompass();
     }
     $("compassBtn").addEventListener("click", function(){
       function start(){
-        window.addEventListener("deviceorientationabsolute", onOrient, true);
-        window.addEventListener("deviceorientation", onOrient, true);
-        $("qiblaNote").textContent = "البوصلة مفعّلة — أدر جهازك حتى يتجه السهم الذهبي للأعلى نحو الكعبة المشرفة.";
-        toast("تم تفعيل البوصلة");
+        if (!compassStarted){
+          compassStarted = true;
+          window.addEventListener("deviceorientationabsolute", onOrient, true);
+          window.addEventListener("deviceorientation", onOrient, true);
+        }
+        if (!compassLive){
+          $("qiblaNote").textContent = "جارٍ انتظار قراءة البوصلة… حرّك الجهاز ببطء على شكل ∞ للمعايرة.";
+          toast("جارٍ تفعيل البوصلة…");
+          if (compassWatchdog) clearTimeout(compassWatchdog);
+          compassWatchdog = setTimeout(function(){
+            if (!compassLive){
+              $("qiblaNote").textContent = "لم تصل قراءة من بوصلة الجهاز. تأكد من السماح بحسّاس الحركة: على الآيفون من «الإعدادات ‹ الخصوصية والأمان ‹ الحركة واللياقة»، ولو فتحت التطبيق من أيقونة الشاشة جرّب فتحه من سفاري أيضًا. ثم حرّك الجهاز على شكل ∞ واضغط «تفعيل البوصلة الحية» من جديد.";
+              toast("البوصلة لم تستجب — راجع التعليمات أسفل البوصلة");
+            }
+          }, 3500);
+        }
       }
       if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function"){
         DeviceOrientationEvent.requestPermission().then(function(res){
           if (res === "granted") start(); else toast("يلزم السماح بحساس الحركة لعمل البوصلة");
-        }).catch(function(){ toast("تعذّر تفعيل البوصلة على هذا الجهاز"); });
+        }).catch(function(){ toast("تعذّر طلب إذن البوصلة — جرّب فتح التطبيق من سفاري"); });
       } else start();
     });
     updateQibla();
