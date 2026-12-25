@@ -901,6 +901,24 @@
               <button class="btn" type="button" id="dailyAyahFav">⭐ حفظ</button>
             </div>
           </div>
+<div class="card" id="friCard" style="display:none; margin-bottom:12px; border:1px solid rgba(201,162,39,.55)">
+  <p style="font-weight:800; margin:0 0 4px">🕌 يوم الجمعة — يوم مبارك</p>
+  <p class="muted" style="margin:0 0 10px">سورة الكهف نورٌ ما بين الجمعتين، وأكثروا من الصلاة على النبي ﷺ في هذا اليوم.</p>
+  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px">
+    <button class="btn primary" type="button" id="friKahfOpen">📖 افتح سورة الكهف</button>
+    <button class="btn gold" type="button" id="friKahfPlay">▶ استمع لسورة الكهف</button>
+  </div>
+  <label style="display:flex; align-items:center; gap:10px; font-weight:700; padding:9px 0; border-top:1px solid var(--line); cursor:pointer">
+    <input type="checkbox" id="friJum" style="width:24px; height:24px; accent-color:#0d6a45" /> صلّيتُ صلاة الجمعة اليوم
+  </label>
+  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:9px; border-top:1px solid var(--line)">
+    <span style="font-weight:700">🌹 الصلاة على النبي ﷺ اليوم:</span>
+    <b id="friSalN">٠</b>
+    <button class="btn primary" type="button" data-fri-sal="10" style="padding:6px 12px">+١٠</button>
+    <button class="btn" type="button" data-fri-sal="100" style="padding:6px 12px">+١٠٠</button>
+    <button class="btn" type="button" data-fri-sal="0" style="padding:6px 12px">تصفير</button>
+  </div>
+</div>
 <h2 class="sec-title"><span class="bar"></span>📖 القرآن والتلاوة</h2>
         <div class="grid2 compact">
           <button class="tile" data-goto="reciters" type="button"><span class="ic">🎙️</span><span class="tt">القرّاء</span><div class="ds">اختر شيخك بالصورة والاسم — والضغط عليه يفتح المصحف بصوته</div></button>
@@ -929,6 +947,8 @@
           <button class="tile" data-goto="search" type="button"><span class="ic">🔍</span><span class="tt" data-i18n="tSearch">البحث الشامل</span><div class="ds" data-i18n="tSearchD">في القرآن والأذكار وأدعية حصن المسلم</div></button>
           <button class="tile" data-goto="downloads" type="button"><span class="ic">⬇️</span><span class="tt">التنزيلات</span><div class="ds">سور نزّلتها للاستماع دون إنترنت</div></button>
           <button class="tile" data-goto="cards" type="button"><span class="ic">🎉</span><span class="tt">بطاقات المناسبات</span><div class="ds">بطاقة تهنئة باسم من تحب — جمعة، رمضان، عيد…</div></button>
+          <button class="tile" data-goto="parents" id="tileParents" type="button"><span class="ic">👴</span><span class="tt">وضع الوالدين</span><div class="ds">خط كبير وأزرار ضخمة — قرآن وأذكار ومواقيت الصلاة ببساطة</div></button>
+          <button class="tile" data-goto="kids" type="button"><span class="ic">🧒</span><span class="tt">ركن الأطفال</span><div class="ds">قصص الأنبياء وأذكار اليوم وتسبيح ممتع بالنجوم</div></button>
           <button class="tile" data-goto="settings" type="button"><span class="ic">⚙️</span><span class="tt" data-i18n="tSettings">الإعدادات والتنبيهات والأذان</span><div class="ds" data-i18n="tSettingsD">الوضع الليلي • اللغة • تنبيهات الصلاة والأذان • العمل دون إنترنت • مصادر المحتوى</div></button>
         </div>
 
@@ -1508,6 +1528,62 @@
         </div>
       </section>
 
+      <!-- ================= PARENTS MODE ================= -->
+      <section class="view" id="view-parents">
+        <h2 class="sec-title"><span class="bar"></span>👴 وضع الوالدين</h2>
+        <p class="muted" style="margin:0 0 10px">كل الأساسيات بأزرار كبيرة وخط واضح. بارك الله فيكم وتقبّل منكم.</p>
+        <button class="btn gold parOff" type="button" style="width:100%; justify-content:center; margin-bottom:12px; min-height:64px; font-size:20px">✖ إيقاف وضع الوالدين</button>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 8px">🎧 استمع للقرآن الكريم — بصوت الشيخ مشاري العفاسي</p>
+          <div id="parSurahList"></div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 8px">🕌 مواقيت صلاة اليوم</p>
+          <div id="parTimes"></div>
+        </div>
+        <div style="display:grid; gap:10px; margin-bottom:12px">
+          <button class="btn primary" type="button" id="parAzkarM" style="min-height:72px; font-size:21px; justify-content:center">🌅 أذكار الصباح</button>
+          <button class="btn primary" type="button" id="parAzkarE" style="min-height:72px; font-size:21px; justify-content:center">🌆 أذكار المساء</button>
+          <button class="btn primary" type="button" data-goto="tasbih" style="min-height:72px; font-size:21px; justify-content:center">📿 المسبحة</button>
+        </div>
+        <button class="btn gold parOff" type="button" style="width:100%; justify-content:center; min-height:72px; font-size:21px">✖ إيقاف الوضع والعودة للرئيسية</button>
+      </section>
+
+      <!-- ================= KIDS CORNER ================= -->
+      <section class="view" id="view-kids">
+        <h2 class="sec-title"><span class="bar"></span>🧒 ركن الأطفال</h2>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 8px">📚 قصص الأنبياء للأطفال</p>
+          <div id="kidStoryList"></div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 4px">🤲 تعلّم الأذكار</p>
+          <p class="muted" style="margin:0 0 8px">اضغط أي دعاء عشان تسمعه بصوت عالٍ وتقرأه بخط كبير.</p>
+          <div id="kidDuas"></div>
+        </div>
+        <div class="card" style="margin-bottom:12px; text-align:center">
+          <p style="font-weight:800; margin:0 0 4px">📿 عدّاد التسبيح للأطفال</p>
+          <p class="muted" style="margin:0 0 8px">كل ١٠ تسبيحات تكسب نجمة 🌟</p>
+          <div id="kidStars" style="font-size:22px; min-height:32px; letter-spacing:2px"></div>
+          <button type="button" id="kidTap" style="width:170px; height:170px; border-radius:50%; border:3px solid var(--gold); background:var(--brand); color:#fff; font-size:44px; font-weight:900; cursor:pointer; margin:8px auto; display:block"><span id="kidCount">٠</span></button>
+          <div class="muted" style="margin-bottom:8px">اضغط الدائرة وقُل: سُبْحَانَ الله</div>
+          <button class="btn" type="button" id="kidReset">↺ تصفير العدّاد</button>
+        </div>
+      </section>
+
+      <!-- ================= KID STORY ================= -->
+      <section class="view" id="view-kidstory">
+        <h2 class="sec-title"><span class="bar"></span><span id="kidStoryTitle">قصة</span></h2>
+        <div class="card" style="margin-bottom:12px">
+          <p id="kidStoryText" style="font-size:21px; line-height:2.1; margin:0"></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn primary" type="button" id="kidSpeak" style="flex:1; justify-content:center; min-height:56px; font-size:18px">🔊 استمع للقصة</button>
+          <button class="btn" type="button" id="kidStop" style="justify-content:center; min-height:56px; font-size:18px">⏹ إيقاف الصوت</button>
+          <button class="btn gold" type="button" data-goto="kids" style="justify-content:center; min-height:56px; font-size:18px">↩ كل القصص</button>
+        </div>
+      </section>
+
       <!-- ================= HAJJ & UMRAH ================= -->
       <section class="view" id="view-hajj">
         <h2 class="sec-title"><span class="bar"></span>🕋 <span data-i18n="hajjTitle">مناسك الحج والعمرة</span></h2>
@@ -1836,7 +1912,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.21";
+    var APP_VERSION = "3.22";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -6269,6 +6345,7 @@ document.querySelectorAll('[data-goto="live"]').forEach(function(el){
     if (c.istighfarOn === undefined) c.istighfarOn = true;
     if (!c.istighfar) c.istighfar = 100;
     if (c.kahf === undefined) c.kahf = true;
+    if (c.jumuah === undefined) c.jumuah = true;
     if (!c.fastDays) c.fastDays = [1, 4];
     if (c.sadaqa === undefined) c.sadaqa = true;
     if (c.hifz === undefined) c.hifz = false;
@@ -6290,6 +6367,7 @@ document.querySelectorAll('[data-goto="live"]').forEach(function(el){
     if (c.azkarMasr) items.push({ id: "azkarMasr", label: "🌆 أذكار المساء", type: "check" });
     if (c.istighfarOn) items.push({ id: "istighfar", label: "🤲 الاستغفار — هدف " + arNum(c.istighfar), type: "istighfar" });
     if (c.kahf && dow === 5) items.push({ id: "kahf", label: "📗 سورة الكهف (الجمعة)", type: "check" });
+    if (c.jumuah && dow === 5) items.push({ id: "jumuah", label: "🕌 صلاة الجمعة", type: "check" });
     if (c.fastDays && c.fastDays.indexOf(dow) >= 0) items.push({ id: "fasting", label: "🌙 صيام اليوم", type: "check" });
     if (c.sadaqa) items.push({ id: "sadaqa", label: "💝 صدقة اليوم", type: "check" });
     if (c.hifz) items.push({ id: "hifz", label: "🧠 ورد الحفظ" + (c.hifzNote ? " — " + esc(c.hifzNote) : ""), type: "check" });
@@ -6417,6 +6495,7 @@ document.querySelectorAll('[data-goto="live"]').forEach(function(el){
       + catRow("🌆 أذكار المساء", "", swHtml('data-wd-cfg="azkarMasr"', c.azkarMasr))
       + catRow("🤲 الاستغفار", "العدد المستهدف يوميًا", numHtml('data-wd-num="istighfar"', c.istighfar, 100000) + swHtml('data-wd-cfg="istighfarOn"', c.istighfarOn))
       + catRow("📗 سورة الكهف", "تظهر في قائمة اليوم يوم الجمعة فقط", swHtml('data-wd-cfg="kahf"', c.kahf))
+      + catRow("🕌 صلاة الجمعة", "تظهر في قائمة اليوم يوم الجمعة فقط", swHtml('data-wd-cfg="jumuah"', c.jumuah))
       + catRow("🌙 الصيام", "يظهر في قائمة اليوم في الأيام المختارة", fastCtl)
       + catRow("💝 صدقة اليوم", "", swHtml('data-wd-cfg="sadaqa"', c.sadaqa))
       + catRow("🧠 ورد الحفظ", "اكتب ما تحفظه حاليًا", hifzCtl);
@@ -6561,6 +6640,240 @@ document.querySelectorAll('[data-goto="live"]').forEach(function(el){
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+})();
+</script>
+
+<style>
+/* ===== Wave A2 (v3.22): وضع الوالدين — تكبير الخط والأزرار والتباين ===== */
+body.parents-on{ font-size:21px; line-height:1.95; }
+body.parents-on .btn, body.parents-on button, body.parents-on .tile, body.parents-on select{ min-height:64px; }
+body.parents-on .tile .tt{ font-size:1.18em; }
+body.parents-on .tile .ds{ font-size:1.02em; }
+body.parents-on .muted{ opacity:.92; }
+body.parents-on .sec-title{ font-size:1.32em; }
+.pbtn-big{ min-height:72px; font-size:21px; justify-content:center; width:100%; }
+.par-surah-btn{ display:flex; align-items:center; gap:12px; width:100%; min-height:68px; padding:12px 16px; margin-bottom:10px; border-radius:14px; border:2px solid var(--gold); background:var(--card); color:var(--ink); font:inherit; font-size:22px; font-weight:800; cursor:pointer; text-align:right; }
+.par-time-row{ display:flex; justify-content:space-between; align-items:center; padding:10px 2px; border-bottom:1px solid var(--line); font-size:22px; font-weight:800; }
+.par-time-row:last-child{ border-bottom:none; }
+.kid-story-btn, .kid-dua-btn{ display:block; width:100%; text-align:right; padding:14px 16px; margin-bottom:10px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:19px; font-weight:800; cursor:pointer; }
+.kid-dua-btn .kd-txt{ display:block; font-weight:600; font-size:20px; line-height:2; margin-top:6px; }
+</style>
+
+<script>
+/* ===== Wave A2 (v3.22): وضع الوالدين + ركن الأطفال + وضع الجمعة =====
+   Self-contained block. Top level only defines functions / registers
+   listeners; cross-block helpers (lsGet/lsSet/go/toast/toArDigits/
+   setReciter/playFullSurah/openSurah/prayerTimes) are called inside
+   functions/handlers only, each behind typeof/try guards. */
+(function(){
+  "use strict";
+
+  /* ---------------- safe wrappers ---------------- */
+  function $(id){ return document.getElementById(id); }
+  function lsG(k, d){ try { var v = lsGet(k, d); return (v === undefined || v === null) ? d : v; } catch(e){ return d; } }
+  function lsS(k, v){ try { lsSet(k, v); } catch(e){} }
+  function say(m){ try { if (typeof toast === "function") toast(m); } catch(e){} }
+  function arN(n){ try { return toArDigits(String(n)); } catch(e){ return String(n); } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function goSafe(v){ try { go(v); } catch(e){} }
+
+  /* ------------- shared kr_wird day storage (same shape as v3.21) ------------- */
+  function pad2(n){ return ("0" + n).slice(-2); }
+  function dayKey(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function wirdLoad(){
+    var w = lsG("kr_wird", null);
+    if (!w || typeof w !== "object") w = {};
+    if (!w.days || typeof w.days !== "object") w.days = {};
+    return w;
+  }
+  function wirdDay(w, key){
+    if (!w.days[key] || typeof w.days[key] !== "object") w.days[key] = { done: [], istighfar: 0, quran: 0 };
+    if (!Array.isArray(w.days[key].done)) w.days[key].done = [];
+    return w.days[key];
+  }
+  function wirdSave(w){ lsS("kr_wird", w); }
+
+  /* ================= PARENTS MODE ================= */
+  var PAR_SURAHS = [
+    [1, "الفاتحة"], [36, "يس"], [18, "الكهف"], [67, "الملك"], [56, "الواقعة"],
+    [55, "الرحمن"], [112, "الإخلاص"], [113, "الفلق"], [114, "الناس"]
+  ];
+  function parentsOn(){ return !!lsG("kr_parents", false); }
+  function applyParentsClass(){ if (document.body) document.body.classList.toggle("parents-on", parentsOn()); }
+  function enableParents(){ lsS("kr_parents", true); applyParentsClass(); renderParSurahs(); renderParTimes(); }
+  function disableParents(){ lsS("kr_parents", false); applyParentsClass(); goSafe("home"); }
+  function playSurahBig(n){
+    try { setReciter("alafasy"); } catch(e){}
+    try { playFullSurah(n); } catch(e){ say("تعذّر تشغيل الصوت الآن"); }
+  }
+  function renderParSurahs(){
+    var box = $("parSurahList"); if (!box) return;
+    var h = "";
+    PAR_SURAHS.forEach(function(s){
+      h += '<button type="button" class="par-surah-btn" data-par-surah="' + s[0] + '"><span>▶️</span><span>سورة ' + esc(s[1]) + "</span></button>";
+    });
+    box.innerHTML = h;
+  }
+  function renderParTimes(){
+    var box = $("parTimes"); if (!box) return;
+    var pt = null;
+    try { pt = (typeof prayerTimes !== "undefined") ? prayerTimes : null; } catch(e){ pt = null; }
+    if (!pt || !pt.length){
+      box.innerHTML = '<button type="button" class="btn primary pbtn-big parGoHome">🕌 عرض مواقيت الصلاة في الرئيسية</button>';
+      return;
+    }
+    var h = "";
+    pt.forEach(function(p){
+      h += '<div class="par-time-row"><span>' + (p.icon ? p.icon + " " : "") + esc(p.name) + "</span><b>" + arN(p.time) + "</b></div>";
+    });
+    box.innerHTML = h;
+  }
+  function openAzkar(cat){
+    goSafe("azkar");
+    setTimeout(function(){
+      var b = document.querySelector('[data-azkar="' + cat + '"]');
+      if (b) b.click();
+    }, 150);
+  }
+
+  /* ================= FRIDAY MODE ================= */
+  function isFriday(d){ return (d || new Date()).getDay() === 5; }
+  function salawatStep(cur, step){ if (step === 0) return 0; return Math.max(0, (cur || 0) + step); }
+  function friRender(){
+    var card = $("friCard"); if (!card) return;
+    if (!isFriday()){ card.style.display = "none"; return; }
+    card.style.display = "";
+    var w = wirdLoad(), d = wirdDay(w, dayKey(new Date()));
+    var chk = $("friJum"); if (chk) chk.checked = d.done.indexOf("jumuah") >= 0;
+    var sn = $("friSalN"); if (sn) sn.textContent = arN(d.salawat || 0);
+  }
+  function friToggleJumuah(on){
+    var w = wirdLoad(), d = wirdDay(w, dayKey(new Date())), ix = d.done.indexOf("jumuah");
+    if (on && ix < 0) d.done.push("jumuah");
+    if (!on && ix >= 0) d.done.splice(ix, 1);
+    wirdSave(w);
+  }
+  function friSalawat(step){
+    var w = wirdLoad(), d = wirdDay(w, dayKey(new Date()));
+    d.salawat = salawatStep(d.salawat || 0, step);
+    wirdSave(w);
+    friRender();
+  }
+
+  /* ================= KIDS CORNER ================= */
+  var KID_STORIES = [
+    { t: "آدم عليه السلام", x: "خلق اللهُ سيدنا آدمَ عليه السلام، وهو أول إنسان على الأرض. علّمه الله أسماء الأشياء كلها، وأسكنه الجنة هو وزوجته حواء. ثم تاب الله عليه بعد أن أكل من الشجرة، وأنزله إلى الأرض. علّمنا آدم أن من أخطأ يرجع إلى الله ويتوب، فالله يحب التوابين." },
+    { t: "نوح عليه السلام", x: "كان سيدنا نوح عليه السلام يدعو قومه إلى عبادة الله وحده زمنًا طويلًا. أمره الله أن يبني سفينة كبيرة، فبناها وهو واثق بوعد الله. جاء الطوفان العظيم، وركب نوح ومن آمن معه في السفينة فنجّاهم الله. علّمنا نوح الصبر والثقة بالله مهما طال الطريق." },
+    { t: "إبراهيم عليه السلام", x: "بحث سيدنا إبراهيم عليه السلام عن ربه الحقيقي وهو صغير، فعرف أن الله هو خالق الشمس والقمر وكل شيء. كسّر الأصنام التي كان قومه يعبدونها من دون الله، فألقوه في النار، فجعلها الله بردًا وسلامًا عليه. بنى إبراهيم وابنه إسماعيل الكعبة المشرفة في مكة. علّمنا إبراهيم الإخلاص لله والشجاعة في الحق." },
+    { t: "يوسف عليه السلام", x: "رأى سيدنا يوسف عليه السلام في منامه أحد عشر كوكبًا والشمس والقمر له ساجدين. حسده إخوته فألقوه في البئر، لكن الله حفظه ووصل إلى مصر. صبر يوسف في السجن وهو بريء، فأكرمه الله وجعله عزيز مصر. ولما جاءه إخوته محتاجين سامحهم ولم ينتقم منهم. علّمنا يوسف الصبر والعفو عند المقدرة." },
+    { t: "موسى عليه السلام", x: "وُلد سيدنا موسى عليه السلام في مصر، وحفظه الله وهو طفل صغير في اليم. كبر موسى وكلّمه الله على جبل الطور وأعطاه التوراة. وقف أمام فرعون الظالم بشجاعة، وضرب البحر بعصاه فانشقّ ونجا هو ومن آمن معه. علّمنا موسى أن الله مع الصابرين المؤمنين دائمًا." },
+    { t: "عيسى عليه السلام", x: "وُلد سيدنا عيسى عليه السلام من أمه مريم بمعجزة من الله، وتكلّم وهو طفل في المهد. كان عيسى يبرئ الأعمى والمريض بإذن الله، ويحيي الموتى بإذن الله. دعا الناس إلى عبادة الله وحده، وبشّر برسول يأتي بعده اسمه أحمد. رفعه الله إليه، وهو من أولي العزم من الرسل." },
+    { t: "محمد ﷺ", x: "وُلد سيدنا محمد ﷺ في مكة المكرمة، وكان معروفًا بين الناس بالصادق الأمين. نزل عليه الوحي وهو يتعبد في غار حراء، فأصبح رسول الله وخاتم الأنبياء. علّم الناس القرآن والخير والرحمة، وكان أرحم الناس بالأطفال والحيوان. علّمنا نبينا ﷺ حب الخير ومساعدة الآخرين وبر الوالدين." },
+    { t: "أيوب عليه السلام", x: "كان سيدنا أيوب عليه السلام غنيًا وعنده أولاد كثير، فابتلاه الله بفقد ماله وأولاده وبمرض طويل. صبر أيوب سنين طويلة ولم يشتكِ إلا إلى الله. دعا ربه قائلًا: أني مسني الضر وأنت أرحم الراحمين، فشفاه الله وعوّضه خيرًا مما فقد. علّمنا أيوب الصبر الجميل والرضا بقضاء الله." }
+  ];
+  var KID_DUAS = [
+    { t: "☀️ دعاء الاستيقاظ من النوم", txt: "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور" },
+    { t: "🍽️ قبل الأكل", txt: "بسم الله، وعلى بركة الله" },
+    { t: "😋 بعد الأكل", txt: "الحمد لله الذي أطعمني هذا الطعام ورزقنيه من غير حول مني ولا قوة" },
+    { t: "🏠 عند دخول المنزل", txt: "بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا" },
+    { t: "🚪 عند الخروج من المنزل", txt: "بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله" },
+    { t: "🌙 قبل النوم", txt: "باسمك اللهم أموت وأحيا" }
+  ];
+  var kidIdx = -1, kidCount = 0;
+  function starsFor(n){ return Math.floor((n || 0) / 10); }
+  function speakAr(text){
+    if (!("speechSynthesis" in window)){ say("الصوت غير متاح على هذا الجهاز"); return; }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ar-SA";
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    } catch(e){ say("الصوت غير متاح على هذا الجهاز"); }
+  }
+  function stopSpeak(){ try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch(e){} }
+  function renderKids(){
+    var sl = $("kidStoryList");
+    if (sl){
+      var h = "";
+      KID_STORIES.forEach(function(s, i){
+        h += '<button type="button" class="kid-story-btn" data-kid-story="' + i + '">📖 قصة ' + esc(s.t) + "</button>";
+      });
+      sl.innerHTML = h;
+    }
+    var dl = $("kidDuas");
+    if (dl){
+      var h2 = "";
+      KID_DUAS.forEach(function(d, i){
+        h2 += '<button type="button" class="kid-dua-btn" data-kid-dua="' + i + '">' + esc(d.t) + '<span class="kd-txt">' + esc(d.txt) + "</span></button>";
+      });
+      dl.innerHTML = h2;
+    }
+    renderKidCount();
+  }
+  function renderKidCount(){
+    var c = $("kidCount"); if (c) c.textContent = arN(kidCount);
+    var st = $("kidStars");
+    if (st){
+      var s = starsFor(kidCount), h = "";
+      for (var i = 0; i < s; i++) h += "🌟";
+      st.textContent = h;
+    }
+  }
+  function openKidStory(i){
+    var s = KID_STORIES[i]; if (!s) return;
+    kidIdx = i;
+    var tt = $("kidStoryTitle"); if (tt) tt.textContent = "قصة " + s.t;
+    var tx = $("kidStoryText"); if (tx) tx.textContent = s.x;
+    stopSpeak();
+    goSafe("kidstory");
+  }
+
+  /* ---------------- delegated clicks ---------------- */
+  document.addEventListener("click", function(e){
+    if (!e.target || !e.target.closest) return;
+    var ps = e.target.closest("[data-par-surah]");
+    if (ps){ playSurahBig(parseInt(ps.getAttribute("data-par-surah"), 10)); return; }
+    if (e.target.closest(".parOff")){ disableParents(); return; }
+    if (e.target.closest(".parGoHome")){ goSafe("home"); return; }
+    var fs = e.target.closest("[data-fri-sal]");
+    if (fs){ friSalawat(parseInt(fs.getAttribute("data-fri-sal"), 10)); return; }
+    var ks = e.target.closest("[data-kid-story]");
+    if (ks){ openKidStory(parseInt(ks.getAttribute("data-kid-story"), 10)); return; }
+    var kd = e.target.closest("[data-kid-dua]");
+    if (kd){ var d = KID_DUAS[parseInt(kd.getAttribute("data-kid-dua"), 10)]; if (d) speakAr(d.txt); return; }
+    if (e.target.closest('[data-goto="parents"]')){ setTimeout(function(){ renderParSurahs(); renderParTimes(); }, 60); }
+  });
+
+  /* ---------------- boot ---------------- */
+  function boot(){
+    kidCount = parseInt(lsG("kr_kids_tasbih", 0), 10) || 0;
+    renderKids();
+    renderParSurahs();
+    renderParTimes();
+    friRender();
+    applyParentsClass();
+    var tp = $("tileParents"); if (tp) tp.addEventListener("click", enableParents);
+    var ko = $("friKahfOpen"); if (ko) ko.addEventListener("click", function(){ try { openSurah(18); } catch(e){ goSafe("quran"); } });
+    var kp = $("friKahfPlay"); if (kp) kp.addEventListener("click", function(){ playSurahBig(18); });
+    var fj = $("friJum"); if (fj) fj.addEventListener("change", function(){ friToggleJumuah(!!fj.checked); });
+    var pm = $("parAzkarM"); if (pm) pm.addEventListener("click", function(){ openAzkar("morning"); });
+    var pe = $("parAzkarE"); if (pe) pe.addEventListener("click", function(){ openAzkar("evening"); });
+    var sp = $("kidSpeak"); if (sp) sp.addEventListener("click", function(){ if (kidIdx >= 0 && KID_STORIES[kidIdx]) speakAr(KID_STORIES[kidIdx].t + ". " + KID_STORIES[kidIdx].x); });
+    var stp = $("kidStop"); if (stp) stp.addEventListener("click", stopSpeak);
+    var kt = $("kidTap"); if (kt) kt.addEventListener("click", function(){ kidCount++; lsS("kr_kids_tasbih", kidCount); renderKidCount(); });
+    var kr = $("kidReset"); if (kr) kr.addEventListener("click", function(){ kidCount = 0; lsS("kr_kids_tasbih", 0); renderKidCount(); });
+    if (parentsOn()) setTimeout(function(){ goSafe("parents"); }, 400);
+    setInterval(function(){ friRender(); if (parentsOn()) renderParTimes(); }, 60000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  /* test hooks (used by the staging smoke test only) */
+  window.KR_WAVE_A2 = {
+    stories: KID_STORIES, duas: KID_DUAS, parSurahs: PAR_SURAHS,
+    isFriday: isFriday, salawatStep: salawatStep, starsFor: starsFor
+  };
 })();
 </script>
 </body>
