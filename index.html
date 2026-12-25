@@ -734,6 +734,7 @@
           <button class="tile" data-goto="more" type="button"><span class="ic">🕋</span><span class="tt">القبلة ورمضان</span><div class="ds">اتجاه القبلة وعدّاد رمضان</div></button>
           <button class="tile" data-goto="seerah" type="button" style="grid-column:1/-1"><span class="ic">📜</span><span class="tt">السيرة النبوية</span><div class="ds">قراءة في ١٥ محطة + استماع بصوت المشاري والسويدان وعامر</div></button>
           <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1"><span class="ic">🎧</span><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></button>
+          <button class="tile" data-goto="tilawa" type="button" style="grid-column:1/-1"><span class="ic">🏆</span><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></button>
           <button class="tile" data-goto="search" type="button"><span class="ic">🔍</span><span class="tt" data-i18n="tSearch">البحث الشامل</span><div class="ds" data-i18n="tSearchD">في القرآن والأذكار وأدعية حصن المسلم</div></button>
           <button class="tile" data-goto="hisn" type="button"><span class="ic">🤲</span><span class="tt" data-i18n="tHisn">أدعية حصن المسلم</span><div class="ds" data-i18n="tHisnD">الأدعية والأذكار بالمناسبة — ١٣٥ بابًا</div></button>
           <button class="tile" data-goto="asma" type="button"><span class="ic">✨</span><span class="tt" data-i18n="tAsma">أسماء الله الحسنى</span><div class="ds" data-i18n="tAsmaD">الأسماء التسعة والتسعون ومعانيها</div></button>
@@ -957,6 +958,38 @@
 
         <div id="clipList"></div>
         <p class="muted center" style="margin-top:12px">المقاطع ملفات صوتية من أرشيف الإنترنت (archive.org)، وحقوقها محفوظة لأصحابها وناشريها.</p>
+      </section>
+
+      <!-- ================= DAWLAT AL-TILAWA ================= -->
+      <section class="view" id="view-tilawa">
+        <h2 class="sec-title"><span class="bar"></span>🏆 دولة التلاوة</h2>
+        <div class="card" style="margin-bottom:14px">
+          <p class="muted" style="margin:0">برنامج «دولة التلاوة» — مسابقة اكتشاف أجمل الأصوات في ترتيل القرآن الكريم وتجويده وإحياء المدرسة المصرية في التلاوة، من قناة الحياة الرسمية. اضغط أي حلقة لمشاهدتها هنا داخل التطبيق، وتُحدَّث هذه القائمة تلقائيًا عند فتح التطبيق كلما نزلت حلقة جديدة.</p>
+        </div>
+
+        <p style="margin:0 0 14px"><button class="btn gold" type="button" id="tilawaPl1" style="width:100%; justify-content:center">▶ قائمة الموسم الأول كاملة</button></p>
+
+        <h2 class="sec-title"><span class="bar"></span>الموسم الأول</h2>
+        <div id="tilawaS1"></div>
+
+        <p style="margin:14px 0"><button class="btn gold" type="button" id="tilawaPl2" style="width:100%; justify-content:center">▶ قائمة الموسم الثاني</button></p>
+
+        <h2 class="sec-title"><span class="bar"></span>الموسم الثاني</h2>
+        <div id="tilawaS2"></div>
+
+        <p class="muted center" style="margin-top:12px">الحلقات من قناة الحياة الرسمية على يوتيوب، وحقوقها محفوظة لأصحابها وناشريها.<span id="tilawaUpdated"></span></p>
+      </section>
+
+      <!-- ================= TILAWA VIDEO PLAYER ================= -->
+      <section class="view" id="view-player">
+        <p style="margin:0 0 6px"><button class="btn" type="button" id="playerBack" data-goto="tilawa">→ رجوع إلى دولة التلاوة</button></p>
+        <h2 class="sec-title"><span class="bar"></span><span id="playerTitle"></span></h2>
+        <div class="card" style="padding:0; overflow:hidden; margin-bottom:12px">
+          <div style="position:relative; padding-top:56.25%">
+            <iframe id="ytPlayer" title="مشغّل حلقات دولة التلاوة" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+        <p class="center" style="margin:0"><a id="playerYtLink" href="#" target="_blank" rel="noopener">فتح في يوتيوب</a></p>
       </section>
 
       <!-- ================= SEARCH ================= -->
@@ -1199,7 +1232,7 @@
         <h2 class="sec-title"><span class="bar"></span>ℹ️ <span data-i18n="aboutTitle">عن التطبيق</span></h2>
         <div class="card">
           <p style="margin:0 0 8px; font-weight:800">خير رفيق — <span data-i18n="aboutFree">تطبيق خالٍ من الإعلانات تمامًا، اليوم ودائمًا بإذن الله؛ لا إعلانات ولا تتبّع ولا محتوى مدفوع.</span></p>
-          <p class="muted" style="margin:0" id="aboutVer">الإصدار ٢٫١ — مصحف كامل بالرسم العثماني، تلاوات ٣٥ قارئًا، تفسير ميسّر، حصن المسلم، مواقيت وتنبيهات وأذان، ويعمل دون إنترنت بعد أول تحميل. صدقة جارية — لا تنسونا من دعائكم.</p>
+          <p class="muted" style="margin:0" id="aboutVer">الإصدار ٢٫٣ — مصحف كامل بالرسم العثماني، تلاوات ٣٥ قارئًا، تفسير ميسّر، حصن المسلم، مواقيت وتنبيهات وأذان، ويعمل دون إنترنت بعد أول تحميل. صدقة جارية — لا تنسونا من دعائكم.</p>
         </div>
       </section>
 
@@ -1328,7 +1361,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "2.1";
+    var APP_VERSION = "2.4";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -1725,7 +1758,7 @@
     }
     function showPlayer(title, sub){
       $("playerBar").classList.add("show");
-      $("playerTitle").textContent = title;
+      document.querySelector("#playerBar #playerTitle").textContent = title;
       $("playerSub").textContent = sub;
       $("playerToggle").textContent = "⏸";
       resetSeek();
@@ -2788,6 +2821,94 @@
     </script>
     <script>
     "use strict";
+    /* ============ Dawlat Al-Tilawa — episodes on the official Alhayah YouTube channel; the list refreshes itself from tilawa.json on every open ============ */
+    var TILAWA_BUNDLED = {"seasons":{"1":[{"n":1,"title":"الحلقة 1 — الجمعة 14 نوفمبر 2025","url":"https://www.youtube.com/watch?v=YZBBkKuRS8w"},{"n":2,"title":"الحلقة 2 — السبت 15 نوفمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":3,"title":"الحلقة 3 — الجمعة 21 نوفمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":4,"title":"الحلقة 4 — السبت 22 نوفمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":5,"title":"حلقة الجمعة 28 نوفمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":6,"title":"الحلقة 6 — السبت 29 نوفمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":7,"title":"الحلقة 7 — الجمعة 5 ديسمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":8,"title":"الحلقة 8 — السبت 6 ديسمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":9,"title":"حلقة الجمعة 12 ديسمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":10,"title":"الحلقة 9 — السبت 13 ديسمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":11,"title":"حلقة الجمعة 19 ديسمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":12,"title":"حلقة السبت 20 ديسمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":13,"title":"حلقة الجمعة 26 ديسمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":14,"title":"الحلقة 13 — السبت 27 ديسمبر 2025","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":15,"title":"حلقة الجمعة 2 يناير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":16,"title":"الحلقة 15 — السبت 3 يناير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":17,"title":"الحلقة 17 — الجمعة 9 يناير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":18,"title":"الحلقة 17 — السبت 10 يناير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":19,"title":"حلقة الجمعة 16 يناير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":20,"title":"الحلقة 19 — السبت 17 يناير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":21,"title":"الحلقة 20 — الجمعة 23 يناير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":22,"title":"الحلقة 21 — السبت 24 يناير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":23,"title":"الحلقة 22 — الجمعة 30 يناير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":24,"title":"الحلقة 23 — السبت 31 يناير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":25,"title":"حلقة استثنائية — حلقة الأطفال — الجمعة 6 فبراير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"},{"n":26,"title":"الحلقة 25 — السبت 7 فبراير 2026","url":"https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T"}],"2":[{"n":1,"title":"الحلقة 1 — الجمعة 13 نوفمبر 2026","url":"https://www.youtube.com/watch?v=KKvha_qjz5E"},{"n":2,"title":"الحلقة 2 — السبت 14 نوفمبر 2026","url":"https://www.youtube.com/watch?v=LydZpylsLnQ"},{"n":3,"title":"الحلقة 3 — الجمعة 20 نوفمبر 2026","url":"https://www.youtube.com/playlist?list=PLXj7fDtzqCUw"},{"n":4,"title":"الحلقة 4 — السبت 21 نوفمبر 2026","url":"https://www.youtube.com/watch?v=DmEWq6ItSYI"},{"n":5,"title":"الحلقة 5 — الجمعة 27 نوفمبر 2026","url":"https://www.youtube.com/watch?v=WFjkpRdjtdc"},{"n":6,"title":"الحلقة 6 — السبت 28 نوفمبر 2026","url":"https://www.youtube.com/playlist?list=PLXj7fDtzqCUw"},{"n":7,"title":"الحلقة 7 — الجمعة 4 ديسمبر 2026","url":"https://www.youtube.com/watch?v=xTKvR9hKkUQ"},{"n":8,"title":"الحلقة 8 — السبت 5 ديسمبر 2026","url":"https://www.youtube.com/watch?v=pL2dgIcmksg"},{"n":9,"title":"الحلقة 9 — الجمعة 11 ديسمبر 2026","url":"https://www.youtube.com/playlist?list=PLXj7fDtzqCUw"},{"n":10,"title":"الحلقة 10 — السبت 12 ديسمبر 2026","url":"https://www.youtube.com/watch?v=0gRFDXe3Ric"},{"n":11,"title":"الحلقة 11 — الجمعة 18 ديسمبر 2026","url":"https://www.youtube.com/watch?v=pd8XnuGq_hQ"},{"n":12,"title":"الحلقة 12 — السبت 19 ديسمبر 2026","url":"https://www.youtube.com/watch?v=mo6A4a_M64Q"}]},"updated":"2026-12-25"};
+    /* In-app player: episodes play inside #view-player via a YouTube embed —
+       URLs are parsed at render time so future tilawa.json entries work as-is. */
+    var TILAWA_S1_LIST = "PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T";
+    function tilawaVideoId(url){
+      var m = /[?&]v=([\w-]{6,})/.exec(url || "");
+      return m ? m[1] : null;
+    }
+    function tilawaListId(url){
+      var m = /[?&]list=([\w-]+)/.exec(url || "");
+      return m ? m[1] : null;
+    }
+    function stopTilawaPlayer(){
+      var f = $("ytPlayer");
+      if (f) f.removeAttribute("src");
+    }
+    function openTilawaPlayer(title, url, seasonKey){
+      var f = $("ytPlayer"); if (!f) return;
+      var vid = tilawaVideoId(url), list = tilawaListId(url);
+      if (vid){
+        var src = "https://www.youtube.com/embed/" + vid + "?rel=0";
+        if (seasonKey === "1") src += "&list=" + TILAWA_S1_LIST;
+        f.src = src;
+      } else if (list){
+        f.src = "https://www.youtube.com/embed/videoseries?list=" + list;
+      } else {
+        f.removeAttribute("src");
+      }
+      var t = document.querySelector("#view-player #playerTitle");
+      if (t) t.textContent = title;
+      var link = $("playerYtLink");
+      if (link) link.href = url;
+      go("player");
+    }
+    /* Stop playback whenever the user navigates away from the player view
+       (the back button included — it carries data-goto="tilawa"). */
+    document.querySelectorAll("[data-goto], [data-nav]").forEach(function(b){
+      b.addEventListener("click", stopTilawaPlayer);
+    });
+    var tilawaPl1 = $("tilawaPl1");
+    if (tilawaPl1) tilawaPl1.addEventListener("click", function(){
+      openTilawaPlayer("قائمة الموسم الأول كاملة", "https://www.youtube.com/playlist?list=PLEywN28C5m6rpwayT-_PJpujtssY_Aq0T", "1");
+    });
+    var tilawaPl2 = $("tilawaPl2");
+    if (tilawaPl2) tilawaPl2.addEventListener("click", function(){
+      openTilawaPlayer("قائمة الموسم الثاني", "https://www.youtube.com/playlist?list=PLXj7fDtzqCUw", "2");
+    });
+    function renderTilawaSeason(data, seasonKey, boxId){
+      var box = $(boxId); if (!box) return;
+      box.innerHTML = "";
+      var eps = (data && data.seasons && data.seasons[seasonKey]) || [];
+      eps.forEach(function(ep){
+        var card = document.createElement("div");
+        card.className = "clip-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        var grow = document.createElement("span"); grow.className = "grow";
+        var sk = document.createElement("span"); sk.className = "sk"; sk.textContent = ep.title;
+        var ct = document.createElement("span"); ct.className = "ct"; ct.textContent = "الحلقة " + toArDigits(ep.n) + " • مشاهدة داخل التطبيق";
+        grow.appendChild(sk); grow.appendChild(ct);
+        var play = document.createElement("span"); play.className = "play"; play.textContent = "▶";
+        card.appendChild(grow); card.appendChild(play);
+        card.setAttribute("aria-label", "مشاهدة: " + ep.title);
+        card.addEventListener("click", function(){ openTilawaPlayer(ep.title, ep.url, seasonKey); });
+        card.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); openTilawaPlayer(ep.title, ep.url, seasonKey); } });
+        box.appendChild(card);
+      });
+    }
+    function renderTilawa(data){
+      renderTilawaSeason(data, "1", "tilawaS1");
+      renderTilawaSeason(data, "2", "tilawaS2");
+    }
+    renderTilawa(TILAWA_BUNDLED);
+    try {
+      fetch("https://drsabryfayez-bit.github.io/khair-rafeeq/tilawa.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function(r){ if (!r.ok) throw new Error("tilawa"); return r.json(); })
+        .then(function(data){
+          if (!data || !data.seasons) return;
+          renderTilawa(data);
+          var u = $("tilawaUpdated");
+          if (u && data.updated) u.textContent = " آخر تحديث للقائمة: " + data.updated + ".";
+        })
+        .catch(function(){});
+    } catch (e) {}
+    </script>
+    <script>
+    "use strict";
     /* ============ iPhone / Android install (PWA) ============ */
     (function(){
       var ua = navigator.userAgent || "";
@@ -2960,7 +3081,7 @@
       "اتجاه القبلة":"Qibla direction", "العدّاد لرمضان":"Countdown to Ramadan", "ركن الطفل المسلم":"Muslim kids' corner",
       "السيرة النبوية العطرة":"The Prophet's biography ﷺ",
       "🎧 استمع إلى السيرة النبوية":"🎧 Listen to the Seerah", "📖 اقرأ السيرة — ١٥ محطة":"📖 Read the Seerah — 15 stations",
-      "🎧 أجمل المقاطع الصوتية":"🎧 Finest audio clips", "أقسام التطبيق":"App sections", "تلاوة سريعة":"Quick recitation",
+      "🎧 أجمل المقاطع الصوتية":"🎧 Finest audio clips", "🏆 دولة التلاوة":"🏆 Dawlat Al-Tilawa", "أقسام التطبيق":"App sections", "تلاوة سريعة":"Quick recitation",
       "ثبّت «خير رفيق» على جوالك":"Install Khair Rafeeq on your phone"
     };
     function applyLang(){
