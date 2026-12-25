@@ -146,8 +146,8 @@
       .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:0 2px 12px rgba(10,60,38,.05); }
       .quote{ font-family:"Amiri",serif; font-size:21px; line-height:2; text-align:center; }
       .quote-ref{ text-align:center; color:var(--gold-ink); font-size:13px; font-weight:700; margin-top:6px; }
-      .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-      @media (max-width:520px){ .grid2{ grid-template-columns:1fr 1fr; } }
+      .grid2{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+      @media (max-width:520px){ .grid2{ grid-template-columns:repeat(3, 1fr); gap:8px; } }
       .tile{
         background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 12px;
         text-align:center; cursor:pointer; font:inherit; color:var(--ink); width:100%;
@@ -155,8 +155,8 @@
       }
       .tile:active{ transform:scale(.97); }
       .tile .ic{ font-size:30px; display:block; margin-bottom:6px; }
-      .tile .tt{ font-weight:800; font-size:15px; }
-      .tile .ds{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
+      .tile .tt{ font-weight:800; font-size:14px; line-height:1.45; }
+      .tile .ds{ font-size:11px; color:var(--ink-soft); margin-top:2px; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
       /* ---------- Bottom nav ---------- */
       nav.tabs{
         position:fixed; bottom:0; right:0; left:0; z-index:60;
@@ -458,6 +458,52 @@
       .occ-chip.on{ background:var(--brand-2); color:#fff; border-color:var(--brand-2); }
       .tilawa-tile img{ transition:transform .3s; }
       .tilawa-tile:active img{ transform:scale(1.02); }
+
+
+      /* ---------- v3.1 Mushaf: index + full-screen reader ---------- */
+      .msh-row-meta{ font-size:13px; color:var(--muted); font-weight:700; }
+      .juz-row{ display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; scrollbar-width:none; }
+      .juz-row::-webkit-scrollbar{ display:none; }
+      .msh-reader{ position:fixed; inset:0; z-index:80; background:#f7f3e8; }
+      .msh-reader[hidden]{ display:none; }
+      .msh-stage{ position:absolute; inset:0; touch-action:pan-y; }
+      .msh-img-wrap{ position:absolute; inset:0; display:grid; place-items:center; }
+      .msh-img-wrap img{ max-width:100%; max-height:100%; object-fit:contain; display:block; }
+      .msh-img-wrap img.sepia{ filter:sepia(.45) contrast(.96) brightness(1.03); }
+      .msh-txt2{ position:absolute; inset:0; overflow-y:auto; padding:84px 20px 118px; font-family:"Amiri Quran","Amiri",serif; line-height:2.25; text-align:justify; }
+      .msh-txt2.t-white{ background:#ffffff; color:#1c1c1c; }
+      .msh-txt2.t-cream{ background:#f6ecd4; color:#2a2118; }
+      .msh-txt2.t-green{ background:#e9f2e4; color:#1d2b1a; }
+      .msh-txt2.t-dark{ background:#141a20; color:#e8e2d2; }
+      .msh-bar{ position:absolute; left:0; right:0; z-index:5; display:flex; align-items:center; gap:10px; background:rgba(8,32,20,.88); color:#fff; backdrop-filter:blur(8px); padding:10px 12px; transition:opacity .25s; }
+      .msh-bar.top{ top:0; padding-top:max(10px, env(safe-area-inset-top)); }
+      .msh-bar.bottom{ bottom:0; padding-bottom:max(10px, env(safe-area-inset-bottom)); justify-content:space-between; }
+      .msh-bar button{ background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.3); border-radius:12px; padding:10px 14px; font:inherit; font-weight:800; cursor:pointer; }
+      .msh-bar button:active{ transform:scale(.97); }
+      .msh-bar .info{ flex:1; text-align:center; font-weight:800; font-size:14.5px; line-height:1.5; }
+      .msh-reader.ui-hide .msh-bar{ opacity:0; pointer-events:none; }
+      .msh-pageno{ display:flex; align-items:center; gap:8px; font-weight:800; }
+      .msh-pageno input{ width:64px; padding:9px 8px; border-radius:10px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; font:inherit; font-weight:800; text-align:center; }
+      .msh-panel{ position:absolute; left:10px; right:10px; bottom:calc(76px + env(safe-area-inset-bottom)); z-index:6; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:12px 14px; box-shadow:0 12px 30px rgba(0,0,0,.35); }
+      .msh-panel[hidden]{ display:none; }
+      .msh-panel .row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+      .msh-panel .row:last-child{ margin-bottom:0; }
+      .msh-panel .lbl{ font-weight:800; font-size:13.5px; min-width:64px; }
+      .msh-chip{ padding:8px 13px; border-radius:99px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font-weight:800; cursor:pointer; }
+      .msh-chip.on{ background:var(--brand-2); color:#fff; border-color:var(--brand-2); }
+      .msh-seg{ display:flex; background:var(--card-2); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:12px; }
+      .msh-seg button{ flex:1; padding:11px; background:none; border:none; font:inherit; font-weight:800; color:var(--ink); cursor:pointer; }
+      .msh-seg button.on{ background:var(--brand-2); color:#fff; }
+
+
+      /* ---------- v3.3 emerald polish + home groups ---------- */
+      .hero::after{ content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(217,169,47,.16) 1.2px, transparent 1.3px); background-size:22px 22px; pointer-events:none; }
+      .hero > *{ position:relative; z-index:1; }
+      .tile{ box-shadow:0 2px 10px rgba(7,51,31,.06); }
+      .tile .ic{ display:grid; place-items:center; width:54px; height:54px; margin:0 auto 8px; border-radius:50%; font-size:27px; background:radial-gradient(circle at 32% 28%, #ffffff, var(--accent-soft)); border:1px solid rgba(201,162,39,.45); }
+      .featured-zone{ display:grid; gap:12px; margin:2px 0 18px; }
+      .featured-zone .tile{ border-color:rgba(201,162,39,.55); box-shadow:0 4px 16px rgba(7,51,31,.10); }
+      .sec-title{ display:flex; align-items:center; gap:8px; }
 
       /* ---------- Audio player bar ---------- */
       .player{
@@ -768,20 +814,6 @@
         <div class="prayers" id="prayerGrid"></div>
         <p class="loc-note">مواقيت الصلاة بتوقيت أم القرى — <button id="locateBtn" type="button">استخدم موقعي</button> لتحديثها حسب مدينتك.</p>
 
-        <h2 class="sec-title"><span class="bar"></span><span data-i18n="ayahDay">آية اليوم</span></h2>
-        <div class="card">
-          <p class="quote" id="dailyAyah"></p>
-          <p class="quote-ref" id="dailyAyahRef"></p>
-          <p class="center" style="margin:10px 0 0"><button class="mini-btn" id="shareAyahBtn" type="button">🖼️ <span data-i18n="shareImg">مشاركة كصورة</span></button></p>
-        </div>
-
-        <h2 class="sec-title"><span class="bar"></span><span data-i18n="hadithDay">حديث اليوم</span></h2>
-        <div class="card">
-          <p class="quote" id="dailyHadith" style="font-size:19px"></p>
-          <p class="quote-ref" id="dailyHadithRef"></p>
-          <p class="center" style="margin:10px 0 0"><button class="mini-btn" id="shareHadithBtn" type="button">🖼️ <span data-i18n="shareImg">مشاركة كصورة</span></button></p>
-        </div>
-
         
         <div class="card" id="streakCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
           <span style="font-size:30px">🔥</span>
@@ -792,7 +824,7 @@
           <div class="card daily-card" style="margin:0">
             <p style="font-weight:800; margin:0 0 6px">🌤️ آية اليوم</p>
             <div class="txt" id="dailyAyahTxt">…</div>
-            <div class="ref" id="dailyAyahRef"></div>
+            <div class="ref" id="myAyahRef"></div>
             <p class="muted" id="dailyAyahTaf" style="margin:6px 0 0; line-height:1.9"></p>
             <div class="mini-actions">
               <button class="btn" type="button" id="dailyAyahPlay">▶ استماع</button>
@@ -803,39 +835,46 @@
           <div class="card daily-card" style="margin:0">
             <p style="font-weight:800; margin:0 0 6px">📜 حديث اليوم — من الأربعين النووية</p>
             <div class="txt" id="dailyHadithTxt" style="font-family:'Amiri',serif">…</div>
-            <div class="ref" id="dailyHadithRef"></div>
+            <div class="ref" id="myHadithRef"></div>
             <div class="mini-actions">
               <button class="btn" type="button" id="dailyHadithShare">🖼️ مشاركة كصورة</button>
               <button class="btn" type="button" id="dailyHadithFav">⭐ حفظ</button>
             </div>
           </div>
         </div>
-<h2 class="sec-title"><span class="bar"></span>أقسام التطبيق</h2>
+        <div class="featured-zone">
+          <button class="tile tilawa-tile" data-goto="tilawa" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img src="assets/tilawa-banner.jpg" alt="دولة التلاوة — البرنامج الأصلي" style="width:100%; height:158px; object-fit:cover; object-position:center 38%; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></span></button>
+          <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1"><span class="ic">🎧</span><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></button>
+        </div>
+        <h2 class="sec-title"><span class="bar"></span>📖 القرآن والتلاوة</h2>
         <div class="grid2">
           <button class="tile" data-goto="reciters" type="button"><span class="ic">🎙️</span><span class="tt">القرّاء</span><div class="ds">اختر شيخك بالصورة والاسم — والضغط عليه يفتح المصحف بصوته</div></button>
           <button class="tile" data-goto="quran" type="button"><span class="ic">📖</span><span class="tt">المصحف الكامل</span><div class="ds">١١٤ سورة — قراءة واستماع</div></button>
           <button class="tile" data-goto="mushaf" type="button"><span class="ic">📖</span><span class="tt">المصحف بالصفحات</span><div class="ds">مصحف المدينة ٦٠٤ صفحة — مصوّر ونصّي وبألوان مريحة للعين</div></button>
+          <button class="tile" data-goto="seerah" type="button"><span class="ic">📜</span><span class="tt">السيرة النبوية</span><div class="ds">قراءة في ١٥ محطة + استماع بصوت المشاري والسويدان وعامر</div></button>
+        </div>
+        <h2 class="sec-title"><span class="bar"></span>🌿 عبادتي اليومية</h2>
+        <div class="grid2">
           <button class="tile" data-goto="azkar" type="button"><span class="ic">🌅</span><span class="tt">الأذكار</span><div class="ds">الصباح والمساء وبعد الصلاة</div></button>
-          <button class="tile" data-goto="tasbih" type="button"><span class="ic">📿</span><span class="tt">السبحة الإلكترونية</span><div class="ds">عدّاد تسبيح بلمسة واحدة</div></button>
-          <button class="tile" data-goto="more" type="button"><span class="ic">🕋</span><span class="tt">القبلة ورمضان</span><div class="ds">اتجاه القبلة وعدّاد رمضان</div></button>
-          <button class="tile" data-goto="seerah" type="button" style="grid-column:1/-1"><span class="ic">📜</span><span class="tt">السيرة النبوية</span><div class="ds">قراءة في ١٥ محطة + استماع بصوت المشاري والسويدان وعامر</div></button>
-          <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1"><span class="ic">🎧</span><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></button>
-          <button class="tile tilawa-tile" data-goto="tilawa" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img src="assets/tilawa-banner.jpg" alt="دولة التلاوة — البرنامج الأصلي" style="width:100%; height:158px; object-fit:cover; object-position:center 38%; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></span></button>
-          <button class="tile" data-goto="favs" type="button"><span class="ic">⭐</span><span class="tt">المفضلة والعلامات</span><div class="ds">سور وآيات وصفحات وأدعية حفظتها</div></button>
-          <button class="tile" data-goto="dua" type="button"><span class="ic">🤲</span><span class="tt">الأدعية</span><div class="ds">أدعية قرآنية بصوت قارئك + أدعية نبوية من حصن المسلم</div></button>
-          <button class="tile" data-goto="tajweed" type="button"><span class="ic">🌈</span><span class="tt">التجويد</span><div class="ds">أحكام التجويد ببساطة + المصحف الملوّن</div></button>
-          <button class="tile" data-goto="downloads" type="button"><span class="ic">⬇️</span><span class="tt">التنزيلات</span><div class="ds">سور نزّلتها للاستماع دون إنترنت</div></button>
-          <button class="tile" data-goto="cards" type="button"><span class="ic">🎉</span><span class="tt">بطاقات المناسبات</span><div class="ds">بطاقة تهنئة باسم من تحب — جمعة، رمضان، عيد…</div></button>
-
-          <button class="tile" data-goto="search" type="button"><span class="ic">🔍</span><span class="tt" data-i18n="tSearch">البحث الشامل</span><div class="ds" data-i18n="tSearchD">في القرآن والأذكار وأدعية حصن المسلم</div></button>
           <button class="tile" data-goto="hisn" type="button"><span class="ic">🤲</span><span class="tt" data-i18n="tHisn">أدعية حصن المسلم</span><div class="ds" data-i18n="tHisnD">الأدعية والأذكار بالمناسبة — ١٣٥ بابًا</div></button>
-          <button class="tile" data-goto="asma" type="button"><span class="ic">✨</span><span class="tt" data-i18n="tAsma">أسماء الله الحسنى</span><div class="ds" data-i18n="tAsmaD">الأسماء التسعة والتسعون ومعانيها</div></button>
+          <button class="tile" data-goto="dua" type="button"><span class="ic">🤲</span><span class="tt">الأدعية</span><div class="ds">أدعية قرآنية بصوت قارئك + أدعية نبوية من حصن المسلم</div></button>
+          <button class="tile" data-goto="tasbih" type="button"><span class="ic">📿</span><span class="tt">السبحة الإلكترونية</span><div class="ds">عدّاد تسبيح بلمسة واحدة</div></button>
           <button class="tile" data-goto="tracker" type="button"><span class="ic">✅</span><span class="tt" data-i18n="tTracker">متابعة الصلوات</span><div class="ds" data-i18n="tTrackerD">جدول أسبوعي من السبت إلى الجمعة</div></button>
-          <button class="tile" data-goto="calendar" type="button"><span class="ic">🗓️</span><span class="tt" data-i18n="tCal">التقويم الهجري</span><div class="ds" data-i18n="tCalD">الأيام البيض وصيام الاثنين والخميس</div></button>
           <button class="tile" data-goto="wird" type="button"><span class="ic">📗</span><span class="tt" data-i18n="tWird">الورد والختمة</span><div class="ds" data-i18n="tWirdD">وردك اليومي وخطة ختمة رمضان ٣٠ يومًا</div></button>
+          <button class="tile" data-goto="favs" type="button"><span class="ic">⭐</span><span class="tt">المفضلة والعلامات</span><div class="ds">سور وآيات وصفحات وأدعية حفظتها</div></button>
+        </div>
+        <h2 class="sec-title"><span class="bar"></span>🧰 أدوات ومعرفة</h2>
+        <div class="grid2">
+          <button class="tile" data-goto="tajweed" type="button"><span class="ic">🌈</span><span class="tt">التجويد</span><div class="ds">أحكام التجويد ببساطة + المصحف الملوّن</div></button>
+          <button class="tile" data-goto="asma" type="button"><span class="ic">✨</span><span class="tt" data-i18n="tAsma">أسماء الله الحسنى</span><div class="ds" data-i18n="tAsmaD">الأسماء التسعة والتسعون ومعانيها</div></button>
+          <button class="tile" data-goto="calendar" type="button"><span class="ic">🗓️</span><span class="tt" data-i18n="tCal">التقويم الهجري</span><div class="ds" data-i18n="tCalD">الأيام البيض وصيام الاثنين والخميس</div></button>
+          <button class="tile" data-goto="more" type="button"><span class="ic">🕋</span><span class="tt">القبلة ورمضان</span><div class="ds">اتجاه القبلة وعدّاد رمضان</div></button>
           <button class="tile" data-goto="hajj" type="button"><span class="ic">🕋</span><span class="tt" data-i18n="tHajj">الحج والعمرة</span><div class="ds" data-i18n="tHajjD">المناسك خطوة بخطوة مع الأدعية وعدّاد الأشواط</div></button>
           <button class="tile" data-goto="zakat" type="button"><span class="ic">🧮</span><span class="tt" data-i18n="tZakat">حاسبة الزكاة</span><div class="ds" data-i18n="tZakatD">نقد وذهب وفضة وعروض تجارة</div></button>
-          <button class="tile" data-goto="settings" type="button" style="grid-column:1/-1"><span class="ic">⚙️</span><span class="tt" data-i18n="tSettings">الإعدادات والتنبيهات والأذان</span><div class="ds" data-i18n="tSettingsD">الوضع الليلي • اللغة • تنبيهات الصلاة والأذان • العمل دون إنترنت • مصادر المحتوى</div></button>
+          <button class="tile" data-goto="search" type="button"><span class="ic">🔍</span><span class="tt" data-i18n="tSearch">البحث الشامل</span><div class="ds" data-i18n="tSearchD">في القرآن والأذكار وأدعية حصن المسلم</div></button>
+          <button class="tile" data-goto="downloads" type="button"><span class="ic">⬇️</span><span class="tt">التنزيلات</span><div class="ds">سور نزّلتها للاستماع دون إنترنت</div></button>
+          <button class="tile" data-goto="cards" type="button"><span class="ic">🎉</span><span class="tt">بطاقات المناسبات</span><div class="ds">بطاقة تهنئة باسم من تحب — جمعة، رمضان، عيد…</div></button>
+          <button class="tile" data-goto="settings" type="button"><span class="ic">⚙️</span><span class="tt" data-i18n="tSettings">الإعدادات والتنبيهات والأذان</span><div class="ds" data-i18n="tSettingsD">الوضع الليلي • اللغة • تنبيهات الصلاة والأذان • العمل دون إنترنت • مصادر المحتوى</div></button>
         </div>
 
         <h2 class="sec-title"><span class="bar"></span>تلاوة سريعة</h2>
@@ -937,52 +976,19 @@
 
       <!-- ================= MUSHAF PAGES ================= -->
       <section class="view" id="view-mushaf">
-        <h2 class="sec-title"><span class="bar"></span>📖 المصحف بالصفحات — مصحف المدينة المنورة</h2>
-        <div class="card" style="margin-bottom:14px">
-          <div class="mushaf-modes">
-            <button type="button" class="msh-mode on" id="mshModeImg">🖼️ المصحف المصوّر</button>
-            <button type="button" class="msh-mode" id="mshModeTxt">✍️ المصحف النصّي</button>
-          </div>
-          <div id="mshImgOpts">
-            <div class="mushaf-colors">
-              <span class="muted" style="font-weight:700">لون الصفحة:</span>
-              <button type="button" class="msh-swatch sw-light" data-imgtheme="light" aria-label="فاتح"></button>
-              <button type="button" class="msh-swatch sw-sepia" data-imgtheme="sepia" aria-label="كريمي"></button>
-              <button type="button" class="msh-swatch sw-dark" data-imgtheme="dark" aria-label="ليلي"></button>
-              <span class="muted" style="font-weight:700">النسخة:</span>
-              <button type="button" class="btn msh-chip on" id="mshStyleMadani">عادية</button>
-              <button type="button" class="btn msh-chip" id="mshStyleTajweed">🌈 تجويد ملوّن</button>
-            </div>
-          </div>
-          <div id="mshTxtOpts" style="display:none">
-            <div class="mushaf-colors">
-              <span class="muted" style="font-weight:700">لون الصفحة:</span>
-              <button type="button" class="msh-swatch sw-light" data-txttheme="white" aria-label="أبيض"></button>
-              <button type="button" class="msh-swatch sw-sepia" data-txttheme="cream" aria-label="كريمي"></button>
-              <button type="button" class="msh-swatch sw-green" data-txttheme="green" aria-label="أخضر فاتح"></button>
-              <button type="button" class="msh-swatch sw-dark" data-txttheme="dark" aria-label="ليلي"></button>
-            </div>
-          </div>
-          <div class="mushaf-info" id="mshInfo">الصفحة ١ من ٦٠٤</div>
-          <div class="mushaf-imgwrap" id="mshImgWrap">
-            <img id="mshImg" alt="صفحة من مصحف المدينة المنورة">
-            <p class="muted" id="mshImgErr" style="display:none">تعذّر تحميل صورة الصفحة — الصور تُجلب من الإنترنت، تحقق من الاتصال ثم قلّب الصفحة.</p>
-          </div>
-          <div class="mushaf-txtwrap t-white" id="mshTxtWrap" style="display:none">
-            <div class="mushaf-text" id="mshTxt"></div>
-            <div class="mushaf-fontrow">
-              <button type="button" class="btn" id="mshFontMinus">A− تصغير الخط</button>
-              <button type="button" class="btn" id="mshFontPlus">A+ تكبير الخط</button>
-            </div>
-          </div>
-          <div class="mushaf-nav">
-            <button type="button" class="btn" id="mshPrev">الصفحة السابقة</button>
-            <span class="mushaf-jump"><input id="mshJump" type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة"><button type="button" class="btn" id="mshGo">اذهب</button></span>
-            <button type="button" class="btn" id="mshNext">الصفحة التالية</button>
-            <button type="button" class="btn" id="mshBookmark">⭐ علامة هنا</button>
-          </div>
-          <p class="muted" style="text-align:center; margin:10px 0 0">اسحب بإصبعك يمينًا أو يسارًا لتقليب الصفحات — وآخر صفحة وقفت عندها بتتحفظ لوحدها.</p>
+        <h2 class="sec-title"><span class="bar"></span>📖 المصحف بالصفحات — فهرس السور</h2>
+        <div class="msh-seg" role="group" aria-label="وضع المصحف">
+          <button type="button" id="mshModeImg">🖼️ المصحف المصوّر</button>
+          <button type="button" id="mshModeTxt">✍️ المصحف النصّي</button>
         </div>
+        <button class="btn gold" id="mshResume" type="button" style="width:100%; justify-content:center; margin-bottom:12px">📖 استئناف القراءة</button>
+        <div style="display:flex; gap:8px; margin-bottom:12px">
+          <input type="number" id="mshJumpI" min="1" max="604" inputmode="numeric" placeholder="رقم الصفحة (١–٦٠٤)" style="flex:1; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:700" />
+          <button class="btn primary" id="mshJumpB" type="button">اذهب للصفحة</button>
+        </div>
+        <input type="search" id="mshSearch" placeholder="ابحث باسم السورة…" style="width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:700; margin-bottom:10px" />
+        <div class="juz-row" id="mshJuzRow"></div>
+        <div id="mshIndexList"><p class="muted">جارٍ تجهيز الفهرس…</p></div>
       </section>
 
       <!-- ================= FAVORITES ================= -->
@@ -1499,6 +1505,49 @@
       </div>
     </div>
 
+
+    <!-- Mushaf full-screen reader -->
+    <div id="mshReader" class="msh-reader" hidden>
+      <div class="msh-stage" id="mshStage">
+        <div class="msh-img-wrap" id="mshImgWrap"><img id="mshImg2" alt="صفحة من مصحف المدينة المنورة" /></div>
+        <div class="msh-txt2 t-white" id="mshTxt2" hidden></div>
+      </div>
+      <div class="msh-bar top">
+        <button type="button" id="mshClose">✕ إغلاق</button>
+        <div class="info" id="mshInfo2">…</div>
+        <button type="button" id="mshBookmark" aria-label="حفظ علامة">⭐</button>
+        <button type="button" id="mshSettingsBtn" aria-label="إعدادات المصحف">⚙️</button>
+      </div>
+      <div class="msh-panel" id="mshPanel" hidden>
+        <div class="row"><span class="lbl">الوضع</span>
+          <button class="msh-chip" data-set="mode:img" type="button">🖼️ مصوّر</button>
+          <button class="msh-chip" data-set="mode:txt" type="button">✍️ نصّي</button>
+        </div>
+        <div class="row"><span class="lbl">الصفحات</span>
+          <button class="msh-chip" data-set="style:madani" type="button">عادية</button>
+          <button class="msh-chip" data-set="style:tajweed" type="button">🌈 تجويد ملوّن</button>
+          <button class="msh-chip" data-set="imgTheme:light" type="button">أبيض</button>
+          <button class="msh-chip" data-set="imgTheme:sepia" type="button">كريمي</button>
+          <button class="msh-chip" data-set="imgTheme:dark" type="button">ليلي</button>
+        </div>
+        <div class="row"><span class="lbl">لون النصّي</span>
+          <button class="msh-chip" data-set="txtTheme:white" type="button">أبيض</button>
+          <button class="msh-chip" data-set="txtTheme:cream" type="button">كريمي</button>
+          <button class="msh-chip" data-set="txtTheme:green" type="button">أخضر</button>
+          <button class="msh-chip" data-set="txtTheme:dark" type="button">ليلي</button>
+        </div>
+        <div class="row"><span class="lbl">خط النصّي</span>
+          <button class="msh-chip" id="mshFontMinus" type="button">A−</button>
+          <button class="msh-chip" id="mshFontPlus" type="button">A+</button>
+        </div>
+      </div>
+      <div class="msh-bar bottom">
+        <button type="button" id="mshPrev2">السابق</button>
+        <div class="msh-pageno"><span id="mshPageNo">…</span><input type="number" id="mshJump2" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة" /><button type="button" id="mshGo2">اذهب</button></div>
+        <button type="button" id="mshNext2">التالي ⬅</button>
+      </div>
+    </div>
+
     <!-- Bottom nav -->
     <nav class="tabs">
       <div class="row">
@@ -1597,7 +1646,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.0";
+    var APP_VERSION = "3.6";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -1822,9 +1871,7 @@
       var dayIdx = Math.floor((now - new Date(now.getFullYear(),0,0)) / 86400000);
       var a = DAILY_AYAT[dayIdx % DAILY_AYAT.length];
       var h = DAILY_AHADITH[dayIdx % DAILY_AHADITH.length];
-      $("dailyAyah").textContent = a[0]; $("dailyAyahRef").textContent = a[1];
-      $("dailyHadith").textContent = h[0]; $("dailyHadithRef").textContent = h[1];
-      $("gregDate").textContent = now.toLocaleDateString("ar-SA-u-ca-gregory", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+            $("gregDate").textContent = now.toLocaleDateString("ar-SA-u-ca-gregory", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
     })();
     </script>
     <script>
@@ -2001,8 +2048,8 @@
     renderReciters();
 
 
-    /* ============ Mushaf pages (images + text, colour themes) ============ */
-    var MSH = { pages: null, started: false, ready: false, mode: "img", page: 1, imgTheme: "light", style: "madani", txtTheme: "white", font: 27 };
+    /* ============ Mushaf by pages — index + full-screen reader ============ */
+    var MSH = { pages: null, started: false, ready: false, mode: "img", page: 1, imgTheme: "light", style: "madani", txtTheme: "white", font: 27, starts: null, juzStart: null };
     function mshInitState(){
       if (MSH.ready) return;
       MSH.mode = lsGet("kr_msh_mode", "img");
@@ -2013,110 +2060,209 @@
       MSH.font = parseInt(lsGet("kr_msh_font", 27), 10) || 27;
       MSH.ready = true;
     }
-    var _mshP = null;
-    function loadMushafPages(){
-      if (!_mshP) _mshP = fetchJsonAsset("assets/mushaf-pages.json").catch(function(e){ _mshP = null; throw e; });
-      return _mshP;
-    }
-    function mshImgUrls(page){
+    function mshImgUrl(page){
       var repo = MSH.style === "tajweed" ? "mushaf-tajweed-cdn" : "mushaf-madani-cdn";
-      var theme = MSH.imgTheme === "dark" ? "dark" : "light";
-      return {
-        js: "https://cdn.jsdelivr.net/gh/SakinaDevGroup/" + repo + "@main/" + theme + "/p" + page + ".png",
-        raw: "https://raw.githubusercontent.com/SakinaDevGroup/" + repo + "/main/" + theme + "/p" + page + ".png"
-      };
+      return "https://cdn.jsdelivr.net/gh/SakinaDevGroup/" + repo + "@main/" + MSH.imgTheme + "/p" + page + ".png";
     }
-    function mshRender(){
-      var entry = MSH.pages ? MSH.pages[MSH.page - 1] : null;
-      var surahName = entry ? SURAHS[entry.seg[0][0] - 1][0] : "";
-      $("mshInfo").textContent = "الصفحة " + toArDigits(MSH.page) + " من ٦٠٤" + (entry ? " — الجزء " + toArDigits(entry.j) + " — سورة " + surahName : "");
-      $("mshModeImg").classList.toggle("on", MSH.mode === "img");
-      $("mshModeTxt").classList.toggle("on", MSH.mode === "txt");
-      $("mshImgOpts").style.display = MSH.mode === "img" ? "" : "none";
-      $("mshTxtOpts").style.display = MSH.mode === "txt" ? "" : "none";
-      $("mshImgWrap").style.display = MSH.mode === "img" ? "" : "none";
-      $("mshTxtWrap").style.display = MSH.mode === "txt" ? "" : "none";
-      document.querySelectorAll("[data-imgtheme]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-imgtheme") === MSH.imgTheme); });
-      document.querySelectorAll("[data-txttheme]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-txttheme") === MSH.txtTheme); });
-      $("mshStyleMadani").classList.toggle("on", MSH.style === "madani");
-      $("mshStyleTajweed").classList.toggle("on", MSH.style === "tajweed");
-      if (MSH.mode === "img"){
-        var u = mshImgUrls(MSH.page), img = $("mshImg");
-        $("mshImgErr").style.display = "none";
-        img.classList.toggle("sepia", MSH.imgTheme === "sepia");
-        img.onerror = function(){
-          if (img.src !== u.raw){ img.src = u.raw; }
-          else { $("mshImgErr").style.display = ""; }
-        };
-        img.src = u.js;
-        [MSH.page - 1, MSH.page + 1].forEach(function(p){
-          if (p >= 1 && p <= 604){ var pre = new Image(); pre.src = mshImgUrls(p).js; }
-        });
-      } else {
-        mshRenderText();
-      }
-      lsSet("kr_msh_page", MSH.page);
+    function mshImgAlt(page){
+      var repo = MSH.style === "tajweed" ? "mushaf-tajweed-cdn" : "mushaf-madani-cdn";
+      return "https://raw.githubusercontent.com/SakinaDevGroup/" + repo + "/main/" + MSH.imgTheme + "/p" + page + ".png";
     }
-    function mshRenderText(){
-      var wrap = $("mshTxtWrap"), box = $("mshTxt");
-      wrap.className = "mushaf-txtwrap t-" + MSH.txtTheme;
-      box.style.fontSize = MSH.font + "px";
-      if (!MSH.pages){ box.textContent = "جارٍ التحميل…"; return; }
-      var entry = MSH.pages[MSH.page - 1];
-      loadQuranText().then(function(Q){
-        var out = "";
-        entry.seg.forEach(function(seg){
-          var sn = seg[0], from = seg[1], to = seg[2];
-          if (from === 1){
-            out += '<span class="msh-surah-head">سورة ' + SURAHS[sn - 1][0] + '</span>';
-            if (sn !== 1 && sn !== 9) out += '<span class="msh-basmala">' + Q.s[0][0] + '</span>';
-          }
-          for (var a = from; a <= to; a++){
-            out += Q.s[sn - 1][a - 1] + ' <span class="msh-ayah-end">﴿' + toArDigits(a) + '﴾</span> ';
-          }
-        });
-        box.innerHTML = out;
-      }).catch(function(){ box.textContent = "تعذّر تحميل نص المصحف — تحقق من الاتصال."; });
-    }
-    function mshGo(page){
-      MSH.page = Math.min(604, Math.max(1, page));
-      mshRender();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    var _mshPagesP = null;
+    function loadMushafPages(){
+      if (!_mshPagesP) _mshPagesP = fetchJsonAsset("assets/mushaf-pages.json");
+      return _mshPagesP;
     }
     function initMushaf(){
       mshInitState();
-      if (MSH.started){ mshRender(); return; }
+      syncMshModeSeg();
+      updateMshResume();
+      if (MSH.started) return;
       MSH.started = true;
-      $("mshModeImg").addEventListener("click", function(){ MSH.mode = "img"; lsSet("kr_msh_mode", "img"); mshRender(); });
-      $("mshModeTxt").addEventListener("click", function(){ MSH.mode = "txt"; lsSet("kr_msh_mode", "txt"); mshRender(); });
-      document.querySelectorAll("[data-imgtheme]").forEach(function(b){
-        b.addEventListener("click", function(){ MSH.imgTheme = b.getAttribute("data-imgtheme"); lsSet("kr_msh_imgtheme", MSH.imgTheme); mshRender(); });
+      loadMushafPages().then(function(P){
+        MSH.pages = P; MSH.starts = {}; MSH.juzStart = {};
+        P.forEach(function(pg, ix){
+          var pn = pg.p || (ix + 1);
+          if (!MSH.juzStart[pg.j]) MSH.juzStart[pg.j] = pn;
+          pg.seg.forEach(function(sg){ if (sg[1] === 1 && !MSH.starts[sg[0]]) MSH.starts[sg[0]] = pn; });
+        });
+        MSH.starts[1] = 1;
+        renderMshIndex("");
+        renderMshJuz();
+        if (!$("mshReader").hidden) mshRender();
+      }).catch(function(){ $("mshIndexList").innerHTML = '<p class="muted">تعذّر تجهيز الفهرس — تحقق من الاتصال وحاول تاني.</p>'; });
+    }
+    function syncMshModeSeg(){
+      var bi = $("mshModeImg"), bt = $("mshModeTxt");
+      if (bi) bi.classList.toggle("on", MSH.mode === "img");
+      if (bt) bt.classList.toggle("on", MSH.mode === "txt");
+    }
+    function updateMshResume(){
+      var b = $("mshResume"); if (!b) return;
+      b.textContent = MSH.page > 1 ? ("📖 استئناف القراءة من صفحة " + toArDigits(MSH.page)) : "📖 ابدأ القراءة من صفحة ١";
+    }
+    function renderMshJuz(){
+      var row = $("mshJuzRow"); if (!row || !MSH.juzStart) return;
+      row.innerHTML = "";
+      for (var j = 1; j <= 30; j++){
+        (function(jj){
+          var c = document.createElement("button");
+          c.type = "button"; c.className = "occ-chip"; c.textContent = "الجزء " + toArDigits(jj);
+          c.addEventListener("click", function(){ if (MSH.juzStart[jj]) openMshReader(MSH.juzStart[jj]); });
+          row.appendChild(c);
+        })(j);
+      }
+    }
+    function renderMshIndex(filter){
+      var box = $("mshIndexList"); if (!box || !MSH.starts) return;
+      box.innerHTML = "";
+      SURAHS.forEach(function(s, i){
+        var n = i + 1;
+        if (filter && s[0].indexOf(filter) === -1 && String(n) !== filter) return;
+        var start = MSH.starts[n];
+        var row = document.createElement("div");
+        row.className = "surah-item";
+        row.innerHTML = '<span class="surah-num"><span>' + toArDigits(n) + '</span></span>' +
+          '<span class="nm">سورة ' + s[0] + '</span>' +
+          '<span class="msh-row-meta">' + s[2] + ' • ' + toArDigits(s[1]) + ' آية' + (start ? '<br>تبدأ صفحة ' + toArDigits(start) : '') + '</span>';
+        (function(p){
+          row.addEventListener("click", function(){ if (p) openMshReader(p); });
+        })(start);
+        box.appendChild(row);
       });
-      document.querySelectorAll("[data-txttheme]").forEach(function(b){
-        b.addEventListener("click", function(){ MSH.txtTheme = b.getAttribute("data-txttheme"); lsSet("kr_msh_txttheme", MSH.txtTheme); mshRender(); });
-      });
-      $("mshStyleMadani").addEventListener("click", function(){ MSH.style = "madani"; lsSet("kr_msh_style", "madani"); mshRender(); });
-      $("mshStyleTajweed").addEventListener("click", function(){ MSH.style = "tajweed"; lsSet("kr_msh_style", "tajweed"); mshRender(); });
-      $("mshPrev").addEventListener("click", function(){ mshGo(MSH.page - 1); });
-      $("mshNext").addEventListener("click", function(){ mshGo(MSH.page + 1); });
-      $("mshGo").addEventListener("click", function(){ var v = parseInt($("mshJump").value, 10); if (v) mshGo(v); });
-      $("mshFontPlus").addEventListener("click", function(){ MSH.font = Math.min(44, MSH.font + 2); lsSet("kr_msh_font", MSH.font); mshRenderText(); });
-      $("mshFontMinus").addEventListener("click", function(){ MSH.font = Math.max(18, MSH.font - 2); lsSet("kr_msh_font", MSH.font); mshRenderText(); });
-      var sx = null;
-      ["mshImgWrap", "mshTxtWrap"].forEach(function(id){
-        var el = $(id);
-        el.addEventListener("touchstart", function(e){ sx = e.changedTouches[0].clientX; }, { passive: true });
-        el.addEventListener("touchend", function(e){
-          if (sx === null) return;
-          var dx = e.changedTouches[0].clientX - sx; sx = null;
-          if (dx <= -48) mshGo(MSH.page + 1);
-          else if (dx >= 48) mshGo(MSH.page - 1);
-        }, { passive: true });
-      });
-      loadMushafPages().then(function(P){ MSH.pages = P; mshRender(); }).catch(function(){});
+      if (!box.children.length) box.innerHTML = '<p class="muted">لا توجد سورة بالاسم ده.</p>';
+    }
+    function openMshReader(page){
+      mshInitState();
+      if (page) MSH.page = Math.min(604, Math.max(1, page));
+      var r = $("mshReader");
+      r.hidden = false; r.classList.remove("ui-hide");
+      document.body.style.overflow = "hidden";
+      if (!MSH.pages) initMushaf();
       mshRender();
     }
-    document.querySelectorAll('[data-goto="mushaf"]').forEach(function(b){ b.addEventListener("click", initMushaf); });
+    function closeMshReader(){
+      $("mshReader").hidden = true;
+      document.body.style.overflow = "";
+      lsSet("kr_msh_page", MSH.page);
+      updateMshResume();
+    }
+    function mshGo(d){
+      MSH.page = Math.min(604, Math.max(1, MSH.page + d));
+      mshRender();
+    }
+    function mshSave(){ lsSet("kr_msh_page", MSH.page); }
+    function mshPageInfo(){
+      var pg = MSH.pages && MSH.pages[MSH.page - 1];
+      return pg || null;
+    }
+    function mshRender(){
+      mshInitState();
+      var info = mshPageInfo();
+      var names = "";
+      if (info) names = info.seg.map(function(sg){ return SURAHS[sg[0] - 1][0]; }).filter(function(v, ix, a){ return a.indexOf(v) === ix; }).join(" • ");
+      $("mshInfo2").textContent = info ? ("سورة " + names + " — الجزء " + toArDigits(info.j)) : "جارٍ التحميل…";
+      $("mshPageNo").textContent = "صفحة " + toArDigits(MSH.page) + " من ٦٠٤";
+      $("mshJump2").value = "";
+      mshSave(); updateMshResume();
+      var stage = $("mshStage");
+      if (MSH.mode === "img"){
+        $("mshTxt2").hidden = true;
+        var wrap = $("mshImgWrap"); wrap.hidden = false;
+        stage.style.background = MSH.imgTheme === "dark" ? "#0e1319" : (MSH.imgTheme === "sepia" ? "#f1e3c8" : "#f7f3e8");
+        var img = $("mshImg2");
+        img.className = MSH.imgTheme === "sepia" ? "sepia" : "";
+        var url = mshImgUrl(MSH.page);
+        if (img.getAttribute("src") !== url){
+          img.onerror = function(){ if (img.getAttribute("src") !== mshImgAlt(MSH.page)) img.src = mshImgAlt(MSH.page); };
+          img.src = url;
+        }
+        [MSH.page + 1, MSH.page - 1].forEach(function(p){
+          if (p >= 1 && p <= 604){ var pre = new Image(); pre.src = mshImgUrl(p); }
+        });
+      } else {
+        $("mshImgWrap").hidden = true;
+        var box = $("mshTxt2");
+        box.hidden = false;
+        stage.style.background = "";
+        box.className = "msh-txt2 t-" + MSH.txtTheme;
+        box.style.fontSize = MSH.font + "px";
+        if (!info){ box.innerHTML = '<p style="text-align:center">جارٍ تحميل الصفحة…</p>'; return; }
+        loadQuranText().then(function(Q){
+          if (MSH.mode !== "txt" || $("mshReader").hidden) return;
+          var parts = "";
+          info.seg.forEach(function(sg){
+            var s = sg[0], from = sg[1], to = sg[2];
+            if (from === 1){
+              parts += '<div class="msh-surah-head">سورة ' + SURAHS[s - 1][0] + '</div>';
+              if (s !== 1 && s !== 9) parts += '<div class="msh-basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
+            }
+            for (var a = from; a <= to; a++) parts += Q.s[s - 1][a - 1] + ' <span class="msh-ayah-no">﴿' + toArDigits(a) + '﴾</span> ';
+          });
+          box.innerHTML = parts;
+          box.scrollTop = 0;
+        }).catch(function(){ box.innerHTML = '<p style="text-align:center">تعذّر تحميل نص الصفحة — جرّب الوضع المصوّر.</p>'; });
+      }
+      syncMshPanel();
+    }
+    function syncMshPanel(){
+      document.querySelectorAll("#mshPanel [data-set]").forEach(function(ch){
+        var kv = ch.getAttribute("data-set").split(":");
+        ch.classList.toggle("on", String(MSH[kv[0]]) === kv[1]);
+      });
+      syncMshModeSeg();
+    }
+    (function bindMushaf(){
+      document.querySelectorAll('[data-goto="mushaf"]').forEach(function(b){
+        b.addEventListener("click", function(){ setTimeout(initMushaf, 0); });
+      });
+      $("mshModeImg").addEventListener("click", function(){ mshInitState(); MSH.mode = "img"; lsSet("kr_msh_mode", "img"); syncMshModeSeg(); });
+      $("mshModeTxt").addEventListener("click", function(){ mshInitState(); MSH.mode = "txt"; lsSet("kr_msh_mode", "txt"); syncMshModeSeg(); });
+      $("mshResume").addEventListener("click", function(){ mshInitState(); openMshReader(MSH.page); });
+      $("mshJumpB").addEventListener("click", function(){
+        var v = parseInt($("mshJumpI").value, 10);
+        if (v >= 1 && v <= 604) openMshReader(v); else toast("اكتب رقم صفحة من ١ إلى ٦٠٤");
+      });
+      $("mshSearch").addEventListener("input", function(){ renderMshIndex(this.value.trim()); });
+      $("mshClose").addEventListener("click", closeMshReader);
+      $("mshPrev2").addEventListener("click", function(){ mshGo(-1); });
+      $("mshNext2").addEventListener("click", function(){ mshGo(1); });
+      $("mshGo2").addEventListener("click", function(){
+        var v = parseInt($("mshJump2").value, 10);
+        if (v >= 1 && v <= 604){ MSH.page = v; mshRender(); } else toast("اكتب رقم صفحة من ١ إلى ٦٠٤");
+      });
+      $("mshSettingsBtn").addEventListener("click", function(){ var p = $("mshPanel"); p.hidden = !p.hidden; syncMshPanel(); });
+      $("mshPanel").addEventListener("click", function(e){
+        var ch = e.target.closest("[data-set]"); if (!ch) return;
+        var kv = ch.getAttribute("data-set").split(":");
+        MSH[kv[0]] = kv[1];
+        lsSet("kr_msh_" + (kv[0] === "mode" ? "mode" : kv[0] === "style" ? "style" : kv[0] === "imgTheme" ? "imgtheme" : "txttheme"), kv[1]);
+        mshRender();
+      });
+      $("mshFontMinus").addEventListener("click", function(){ MSH.font = Math.max(18, MSH.font - 2); lsSet("kr_msh_font", MSH.font); mshRender(); });
+      $("mshFontPlus").addEventListener("click", function(){ MSH.font = Math.min(44, MSH.font + 2); lsSet("kr_msh_font", MSH.font); mshRender(); });
+      var stage = $("mshStage"), sx = 0, sy = 0;
+      stage.addEventListener("touchstart", function(e){ var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+      stage.addEventListener("touchend", function(e){
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4){ mshGo(dx < 0 ? 1 : -1); }
+      }, { passive: true });
+      stage.addEventListener("click", function(e){
+        if (e.target.closest(".msh-bar") || e.target.closest(".msh-panel")) return;
+        var panel = $("mshPanel");
+        if (!panel.hidden){ panel.hidden = true; return; }
+        var w = stage.clientWidth, x = e.clientX;
+        if (x < w * 0.3) mshGo(1);
+        else if (x > w * 0.7) mshGo(-1);
+        else $("mshReader").classList.toggle("ui-hide");
+      });
+      document.addEventListener("keydown", function(e){
+        if ($("mshReader").hidden) return;
+        if (e.key === "ArrowLeft") mshGo(1);
+        else if (e.key === "ArrowRight") mshGo(-1);
+        else if (e.key === "Escape") closeMshReader();
+      });
+    })();
 
     /* ============ Audio player ============ */
     var audio = $("audioEl");
@@ -3619,12 +3765,6 @@
         toast(KR_LANG === "en" ? "Sharing is not supported here — use Download" : "المشاركة غير مدعومة هنا — استخدم «تنزيل الصورة»");
       }
     });
-    $("shareAyahBtn").addEventListener("click", function(){
-      shareCard({ text: $("dailyAyah").textContent, ref: $("dailyAyahRef").textContent, quran: true });
-    });
-    $("shareHadithBtn").addEventListener("click", function(){
-      shareCard({ text: $("dailyHadith").textContent, ref: $("dailyHadithRef").textContent });
-    });
 
     /* ---------- Hijri (Umm al-Qura) via Intl — fully local ---------- */
     var HIJRI_MONTHS_AR = ["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
@@ -4952,7 +5092,7 @@ function krRenderFavs(){
   });
   box.innerHTML = out;
   box.querySelectorAll("[data-fav-surah]").forEach(function(b){ b.addEventListener("click", function(){ go("quran"); openSurah(parseInt(b.getAttribute("data-fav-surah"), 10)); }); });
-  box.querySelectorAll("[data-fav-page]").forEach(function(b){ b.addEventListener("click", function(){ var p = parseInt(b.getAttribute("data-fav-page"), 10); lsSet("kr_msh_page", p); if (window.MSH) MSH.page = p; go("mushaf"); if (window.initMushaf) initMushaf(); }); });
+  box.querySelectorAll("[data-fav-page]").forEach(function(b){ b.addEventListener("click", function(){ var p = parseInt(b.getAttribute("data-fav-page"), 10); lsSet("kr_msh_page", p); if (window.MSH) MSH.page = p; go("mushaf"); if (window.initMushaf) initMushaf(); if (window.openMshReader) setTimeout(function(){ openMshReader(window.MSH ? MSH.page : 1); }, 60); }); });
   box.querySelectorAll("[data-fav-dua]").forEach(function(b){ b.addEventListener("click", function(){ go("dua"); krRenderDuas(); }); });
   box.querySelectorAll("[data-fav-del-surah]").forEach(function(b){ b.addEventListener("click", function(){ krToggleFavSurah(parseInt(b.getAttribute("data-fav-del-surah"), 10)); krRenderFavs(); try { renderSurahList(""); } catch(e){} }); });
   box.querySelectorAll("[data-fav-del-page]").forEach(function(b){ b.addEventListener("click", function(){ krToggleFavPage(parseInt(b.getAttribute("data-fav-del-page"), 10)); krRenderFavs(); }); });
@@ -5008,7 +5148,7 @@ function krInitDaily(){
     var it = list[pick[1] - 1]; if (!it) return;
     krDaily.text = it.text;
     document.getElementById("dailyAyahTxt").textContent = it.text;
-    document.getElementById("dailyAyahRef").textContent = "سورة " + SURAHS[pick[0] - 1][0] + " — آية " + toArDigits(pick[1]);
+    document.getElementById("myAyahRef").textContent = "سورة " + SURAHS[pick[0] - 1][0] + " — آية " + toArDigits(pick[1]);
     return loadTafsir();
   }).then(function(T){
     if (T && krDaily.surah){
@@ -5020,7 +5160,7 @@ function krInitDaily(){
   fetchJsonAsset("assets/nawawi.json").then(function(H){
     var h = H[dayIdx % H.length]; krDaily.hadith = h;
     document.getElementById("dailyHadithTxt").textContent = h.t;
-    document.getElementById("dailyHadithRef").textContent = "الحديث رقم " + toArDigits(h.n) + " من الأربعين النووية";
+    document.getElementById("myHadithRef").textContent = "الحديث رقم " + toArDigits(h.n) + " من الأربعين النووية";
   }).catch(function(){});
 }
 
@@ -5310,7 +5450,7 @@ function krBind(){
   if (tm) tm.addEventListener("click", function(){
     lsSet("kr_msh_style", "tajweed");
     if (window.MSH) MSH.style = "tajweed";
-    go("mushaf"); if (window.initMushaf) initMushaf();
+    go("mushaf"); if (window.initMushaf) initMushaf(); if (window.openMshReader) setTimeout(function(){ openMshReader(window.MSH ? MSH.page : 1); }, 60);
   });
   var ps = document.getElementById("planSetBtn");
   if (ps) ps.addEventListener("click", function(){
