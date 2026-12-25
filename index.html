@@ -1649,7 +1649,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.7";
+    var APP_VERSION = "3.8";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -1663,18 +1663,40 @@
       return false;
     }
     function showUpdateDialog(v){
+      if (location.protocol !== "file:") return; /* the dialog is for the Android APK only — web/iPhone updates itself silently */
       var m = $("updateModal"); if(!m) return;
       $("updateVer").textContent = "الإصدار " + toArDigits(v);
       m.classList.add("show");
     }
     function checkForUpdate(){
-      fetch(UPDATE_VERSION_URL + "?t=" + Date.now(), { cache:"no-store" })
-        .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
-        .then(function(j){
-          var v = (j && j.v != null) ? String(j.v) : "";
-          if(v && versionIsNewer(v, APP_VERSION)) showUpdateDialog(v);
-        })
-        .catch(function(){ /* offline or unreachable: stay silent, never block the app */ });
+      if (location.protocol === "file:") {
+        /* Inside the Android APK: a newer release can only arrive as a new APK, so offer it. */
+        fetch(UPDATE_VERSION_URL + "?t=" + Date.now(), { cache:"no-store" })
+          .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+          .then(function(j){
+            var v = (j && j.v != null) ? String(j.v) : "";
+            if(v && versionIsNewer(v, APP_VERSION)) showUpdateDialog(v);
+          })
+          .catch(function(){ /* offline or unreachable: stay silent, never block the app */ });
+      } else {
+        /* On the web (iPhone/Android browsers and installed PWAs): NO dialog, ever.
+           If the server already has a newer version, quietly reload once into it. */
+        fetch("version.json?t=" + Date.now(), { cache:"no-store" })
+          .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+          .then(function(j){
+            var v = (j && j.v != null) ? String(j.v) : "";
+            if (v && versionIsNewer(v, APP_VERSION)) {
+              try {
+                var key = "kr_refreshed_" + v;
+                if (!sessionStorage.getItem(key)) {
+                  sessionStorage.setItem(key, "1");
+                  location.replace(location.pathname + "?v=" + encodeURIComponent(v));
+                }
+              } catch(e){}
+            }
+          })
+          .catch(function(){});
+      }
     }
     $("updateNow").addEventListener("click", function(){
       window.open(UPDATE_RELEASES_URL, "_blank");
