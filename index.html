@@ -1458,7 +1458,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "2.7";
+    var APP_VERSION = "2.8";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -1862,15 +1862,17 @@
 
 
     /* ============ Mushaf pages (images + text, colour themes) ============ */
-    var MSH = {
-      mode: lsGet("kr_msh_mode", "img"),
-      page: Math.min(604, Math.max(1, parseInt(lsGet("kr_msh_page", 1), 10) || 1)),
-      imgTheme: lsGet("kr_msh_imgtheme", "light"),
-      style: lsGet("kr_msh_style", "madani"),
-      txtTheme: lsGet("kr_msh_txttheme", "white"),
-      font: parseInt(lsGet("kr_msh_font", 27), 10) || 27,
-      pages: null, started: false
-    };
+    var MSH = { pages: null, started: false, ready: false, mode: "img", page: 1, imgTheme: "light", style: "madani", txtTheme: "white", font: 27 };
+    function mshInitState(){
+      if (MSH.ready) return;
+      MSH.mode = lsGet("kr_msh_mode", "img");
+      MSH.page = Math.min(604, Math.max(1, parseInt(lsGet("kr_msh_page", 1), 10) || 1));
+      MSH.imgTheme = lsGet("kr_msh_imgtheme", "light");
+      MSH.style = lsGet("kr_msh_style", "madani");
+      MSH.txtTheme = lsGet("kr_msh_txttheme", "white");
+      MSH.font = parseInt(lsGet("kr_msh_font", 27), 10) || 27;
+      MSH.ready = true;
+    }
     var _mshP = null;
     function loadMushafPages(){
       if (!_mshP) _mshP = fetchJsonAsset("assets/mushaf-pages.json").catch(function(e){ _mshP = null; throw e; });
@@ -1942,6 +1944,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     function initMushaf(){
+      mshInitState();
       if (MSH.started){ mshRender(); return; }
       MSH.started = true;
       $("mshModeImg").addEventListener("click", function(){ MSH.mode = "img"; lsSet("kr_msh_mode", "img"); mshRender(); });
