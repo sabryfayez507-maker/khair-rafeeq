@@ -20,22 +20,79 @@
       "name": "دولة التلاوة — قناة الحياة",
       "sub": "حلقات «دولة التلاوة» على قناة الحياة: الجمعة والسبت ٩:٠٠ مساءً بتوقيت القاهرة",
       "hls": null,
-      "fallback": "tilawa",
-      "yt": "UWMBwiX1CEY"
+      "fallback": "tilawa"
     }
   ],
   "radios": [
     {
       "name": "إذاعة القرآن الكريم — السعودية",
-      "url": "https://stream.radiojar.com/0tpy1h0kxtzuv"
-    },
-    {
-      "name": "إذاعة القرآن الكريم — القاهرة",
-      "url": "https://stream.radiojar.com/8s5u5tpdtwzuv"
+      "url": "https://stream.radiojar.com/0tpy1h0kxtzuv",
+      "country": "السعودية",
+      "bitrate": 96
     },
     {
       "name": "إذاعة القرآن الكريم — مكة المكرمة",
-      "url": "https://stream.radiojar.com/4wqre23fytzuv"
+      "url": "https://stream.radiojar.com/4wqre23fytzuv",
+      "country": "السعودية",
+      "bitrate": 64
+    },
+    {
+      "name": "إذاعة القرآن الكريم — القاهرة",
+      "url": "https://stream.radiojar.com/8s5u5tpdtwzuv",
+      "country": "مصر",
+      "bitrate": 80
+    },
+    {
+      "name": "إذاعة محمود خليل الحصري — المصحف المرتل",
+      "url": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary",
+      "country": "مصر",
+      "bitrate": 128
+    },
+    {
+      "name": "إذاعة القرآن الكريم — الكويت",
+      "url": "https://radio.mp3islam.com/listen/quran_radio/radio.mp3",
+      "country": "الكويت",
+      "bitrate": 64
+    },
+    {
+      "name": "إذاعة القرآن الكريم — الشارقة",
+      "url": "https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio",
+      "country": "الإمارات",
+      "bitrate": 56
+    },
+    {
+      "name": "حياة إف إم",
+      "url": "https://dc1.serverse.com/proxy/kjxwtpdt/stream",
+      "country": "الأردن",
+      "bitrate": 64
+    },
+    {
+      "name": "إذاعة القرآن الكريم ٩٣٫٣",
+      "url": "https://audio.osina.cloud:7987/stream",
+      "country": "لبنان",
+      "bitrate": 128
+    },
+    {
+      "name": "إذاعة الزيتونة للقرآن الكريم",
+      "url": "https://radio.radiotunisienne.tn/radiozaitouna",
+      "country": "تونس",
+      "bitrate": 192
+    },
+    {
+      "name": "إذاعة القرآن الكريم — الجزائر",
+      "url": "https://webradio1.tda.dz:8001/Coran_64K.mp3",
+      "country": "الجزائر",
+      "bitrate": 64
+    },
+    {
+      "name": "إذاعة أوّاب — الرباط",
+      "url": "https://awwabradio.com/rabat",
+      "country": "المغرب"
+    },
+    {
+      "name": "إذاعة أوّاب — الدوحة",
+      "url": "https://awwabradio.com/doha",
+      "country": "قطر"
     }
   ]
 }
